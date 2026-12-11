@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Qibla</title>
+<meta name="description" content="Jonli Qibla kompasi">
+<meta name="theme-color" content="#F5E9EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12080B" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Qibla">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--bg:#F5E9EC;--face1:#FFFFFF;--face2:#F8EEF1;--rim:#EAD6DC;--tick:#A88E96;--text:#2B1117;--muted:#8E737B;--acc:#8C1C3A;--acc2:#D9A5B5;--card:#FFFFFF;--ok:#2FA36B;
+  --fx:radial-gradient(120% 55% at 0% 0%,rgba(122,18,48,.20),transparent 60%),radial-gradient(90% 50% at 100% 18%,rgba(201,74,112,.16),transparent 62%),radial-gradient(110% 55% at 50% 112%,rgba(122,18,48,.12),transparent 60%);
+  --font:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#12080B;--face1:#2A1620;--face2:#1C0E14;--rim:#3B242D;--tick:#8A6E78;--text:#F7ECEF;--muted:#B0939C;--acc:#E2577E;--acc2:#6E2A40;--card:#22121A;--ok:#3DDC97;
+  --fx:radial-gradient(120% 55% at 0% 0%,rgba(150,26,62,.5),transparent 60%),radial-gradient(90% 50% at 100% 22%,rgba(214,90,128,.22),transparent 62%),radial-gradient(110% 55% at 50% 112%,rgba(120,20,50,.4),transparent 60%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--text);font-family:var(--font);-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+body{background:var(--fx),var(--bg)}
+.app{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,5vh,44px);padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 20px)}
+.dial{position:relative;width:min(92vw,62dvh,480px);aspect-ratio:1;margin:0 auto;cursor:pointer;touch-action:manipulation}
+.dial svg{width:100%;height:100%;display:block;overflow:visible}
+#rose{will-change:transform}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:22px;padding:16px 6px 14px;text-align:center;box-shadow:0 6px 22px rgba(110,18,42,.08)}
+.stat b{display:block;font-size:clamp(24px,7.4vw,32px);font-weight:900;letter-spacing:-.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:2px;font-size:clamp(10.5px,3.05vw,14px);letter-spacing:-.1px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hint{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+#mk{transition:fill .25s}
+.ok #mk{fill:var(--ok)}
+.ok #lab{fill:var(--ok)}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="dial" id="dial" role="img" aria-label="Qibla"><svg id="svg" viewBox="0 0 300 300"></svg></div>
+  <div class="stats">
+    <div class="stat"><b id="sq">—</b><span id="lq">Shimoldan</span></div>
+    <div class="stat"><b id="sd">—</b><span id="ld">km Makkagacha</span></div>
+    <div class="stat"><b id="ss">—</b><span id="ls">Quyosh</span></div>
+  </div>
+</main>
+<script>
+{
+const WMM_COF="1,0,-29351.8,0,12,0;1,1,-1410.8,4545.4,9.7,-21.5;2,0,-2556.6,0,-11.6,0;2,1,2951.1,-3133.6,-5.2,-27.7;2,2,1649.3,-815.1,-8,-12.1;3,0,1361,0,-1.3,0;3,1,-2404.1,-56.6,-4.2,4;3,2,1243.8,237.5,0.4,-0.3;3,3,453.6,-549.5,-15.6,-4.1;4,0,895,0,-1.6,0;4,1,799.5,278.6,-2.4,-1.1;4,2,55.7,-133.9,-6,4.1;4,3,-281.1,212,5.6,1.6;4,4,12.1,-375.6,-7,-4.4;5,0,-233.2,0,0.6,0;5,1,368.9,45.4,1.4,-0.5;5,2,187.2,220.2,0,2.2;5,3,-138.7,-122.9,0.6,0.4;5,4,-142,43,2.2,1.7;5,5,20.9,106.1,0.9,1.9;6,0,64.4,0,-0.2,0;6,1,63.8,-18.4,-0.4,0.3;6,2,76.9,16.8,0.9,-1.6;6,3,-115.7,48.8,1.2,-0.4;6,4,-40.9,-59.8,-0.9,0.9;6,5,14.9,10.9,0.3,0.7;6,6,-60.7,72.7,0.9,0.9;7,0,79.5,0,-0,0;7,1,-77,-48.9,-0.1,0.6;7,2,-8.8,-14.4,-0.1,0.5;7,3,59.3,-1,0.5,-0.8;7,4,15.8,23.4,-0.1,0;7,5,2.5,-7.4,-0.8,-1;7,6,-11.1,-25.1,-0.8,0.6;7,7,14.2,-2.3,0.8,-0.2;8,0,23.2,0,-0.1,0;8,1,10.8,7.1,0.2,-0.2;8,2,-17.5,-12.6,0,0.5;8,3,2,11.4,0.5,-0.4;8,4,-21.7,-9.7,-0.1,0.4;8,5,16.9,12.7,0.3,-0.5;8,6,15,0.7,0.2,-0.6;8,7,-16.8,-5.2,-0,0.3;8,8,0.9,3.9,0.2,0.2;9,0,4.6,0,-0,0;9,1,7.8,-24.8,-0.1,-0.3;9,2,3,12.2,0.1,0.3;9,3,-0.2,8.3,0.3,-0.3;9,4,-2.5,-3.3,-0.3,0.3;9,5,-13.1,-5.2,0,0.2;9,6,2.4,7.2,0.3,-0.1;9,7,8.6,-0.6,-0.1,-0.2;9,8,-8.7,0.8,0.1,0.4;9,9,-12.9,10,-0.1,0.1;10,0,-1.3,0,0.1,0;10,1,-6.4,3.3,0,0;10,2,0.2,0,0.1,-0;10,3,2,2.4,0.1,-0.2;10,4,-1,5.3,-0,0.1;10,5,-0.6,-9.1,-0.3,-0.1;10,6,-0.9,0.4,0,0.1;10,7,1.5,-4.2,-0.1,0;10,8,0.9,-3.8,-0.1,-0.1;10,9,-2.7,0.9,-0,0.2;10,10,-3.9,-9.1,-0,-0;11,0,2.9,0,0,0;11,1,-1.5,0,-0,-0;11,2,-2.5,2.9,0,0.1;11,3,2.4,-0.6,0,-0;11,4,-0.6,0.2,0,0.1;11,5,-0.1,0.5,-0.1,-0;11,6,-0.6,-0.3,0,-0;11,7,-0.1,-1.2,-0,0.1;11,8,1.1,-1.7,-0.1,-0;11,9,-1,-2.9,-0.1,0;11,10,-0.2,-1.8,-0.1,0;11,11,2.6,-2.3,-0.1,0;12,0,-2,0,0,0;12,1,-0.2,-1.3,0,-0;12,2,0.3,0.7,-0,0;12,3,1.2,1,-0,-0.1;12,4,-1.3,-1.4,-0,0.1;12,5,0.6,-0,-0,-0;12,6,0.6,0.6,0.1,-0;12,7,0.5,-0.1,-0,-0;12,8,-0.1,0.8,0,0;12,9,-0.4,0.1,0,-0;12,10,-0.2,-1,-0.1,-0;12,11,-1.3,0.1,-0,0;12,12,-0.7,0.2,-0.1,-0.1";
+function makeWMM(epoch,coefStr){
+  const MAX=12,a=6378.137,b=6356.7523142,re=6371.2,a2=a*a,b2=b*b,c2=a2-b2,a4=a2*a2,b4=b2*b2,c4=a4-b4;
+  const Z=()=>Array.from({length:13},()=>new Array(13).fill(0));
+  const c=Z(),cd=Z(),tc=Z(),dp=Z(),k=Z();const p=new Array(169).fill(0);const sp=new Array(13).fill(0),cp=new Array(13).fill(0),fn=new Array(13).fill(0),fm=new Array(13).fill(0);
+  for(const r of coefStr.split(';')){const[n,m,g,h,dg,dh]=r.split(',').map(Number);if(m<=n){c[m][n]=g;cd[m][n]=dg;if(m!==0){c[n][m-1]=h;cd[n][m-1]=dh}}}
+  p[0]=1;
+  for(let n=1;n<=MAX;n++){p[n]=p[n-1]*(2*n-1)/n;let j=2;
+    for(let m=0;m<=n;m++){k[m][n]=((n-1)*(n-1)-m*m)/((2*n-1)*(2*n-3));
+      if(m>0){const fl=((n-m+1)*j)/(n+m);p[n+m*13]=p[n+(m-1)*13]*Math.sqrt(fl);j=1;c[n][m-1]*=p[n+m*13];cd[n][m-1]*=p[n+m*13]}
+      c[m][n]*=p[n+m*13];cd[m][n]*=p[n+m*13]}
+    fn[n]=n+1;fm[n]=n}
+  k[1][1]=0;
+  return function declination(glat,glon,altKm,year){
+    const dt=year-epoch,D=Math.PI/180,rlat=glat*D,rlon=glon*D;
+    const srlon=Math.sin(rlon),srlat=Math.sin(rlat),crlon=Math.cos(rlon),crlat=Math.cos(rlat),srlat2=srlat*srlat,crlat2=crlat*crlat;
+    sp[0]=0;cp[0]=1;dp[0][0]=0;sp[1]=srlon;cp[1]=crlon;
+    const q=Math.sqrt(a2-c2*srlat2),q1=altKm*q,q2=((q1+a2)/(q1+b2))**2,ct=srlat/Math.sqrt(q2*crlat2+srlat2),st=Math.sqrt(1-ct*ct);
+    const r2=altKm*altKm+2*q1+(a4-c4*srlat2)/(q*q),r=Math.sqrt(r2),d=Math.sqrt(a2*crlat2+b2*srlat2),ca=(altKm+d)/r,sa=c2*crlat*srlat/(r*d);
+    for(let m=2;m<=MAX;m++){sp[m]=sp[1]*cp[m-1]+cp[1]*sp[m-1];cp[m]=cp[1]*cp[m-1]-sp[1]*sp[m-1]}
+    const aor=re/r;let ar=aor*aor,br=0,bt=0,bp=0;p[0]=1;
+    for(let n=1;n<=MAX;n++){ar*=aor;
+      for(let m=0;m<=n;m++){
+        if(n===m){p[n+m*13]=st*p[n-1+(m-1)*13];dp[m][n]=st*dp[m-1][n-1]+ct*p[n-1+(m-1)*13]}
+        else if(n===1&&m===0){p[n+m*13]=ct*p[n-1+m*13];dp[m][n]=ct*dp[m][n-1]-st*p[n-1+m*13]}
+        else if(n>1&&n!==m){if(m>n-2){p[n-2+m*13]=0;dp[m][n-2]=0}p[n+m*13]=ct*p[n-1+m*13]-k[m][n]*p[n-2+m*13];dp[m][n]=ct*dp[m][n-1]-st*p[n-1+m*13]-k[m][n]*dp[m][n-2]}
+        tc[m][n]=c[m][n]+dt*cd[m][n];if(m!==0)tc[n][m-1]=c[n][m-1]+dt*cd[n][m-1];
+        const par=ar*p[n+m*13];let t1,t2;
+        if(m===0){t1=tc[m][n]*cp[m];t2=tc[m][n]*sp[m]}else{t1=tc[m][n]*cp[m]+tc[n][m-1]*sp[m];t2=tc[m][n]*sp[m]-tc[n][m-1]*cp[m]}
+        bt-=ar*t1*dp[m][n];bp+=fm[m]*t2*par;br+=fn[n]*t1*par}}
+    bp/=st;const bx=-bt*ca-br*sa,by=bp;return Math.atan2(by,bx)/D};
+}
+
+
+const declAt=makeWMM(2025.0,WMM_COF);
+const D=Math.PI/180,KAABA=[21.4225,39.8262];
+const $=id=>document.getElementById(id);
+const LG=(navigator.language||'uz').toLowerCase().startsWith('ru')?'ru':(navigator.language||'').toLowerCase().startsWith('en')?'en':'uz';
+const TXT={uz:{n:'SHIMOL',e:'SHARQ',s:'JANUB',w:"G'ARB",q:'QIBLA',tap:'BOSING',lq:'Shimoldan',ld:'km Makkagacha',ls:'Quyosh'},
+  en:{n:'NORTH',e:'EAST',s:'SOUTH',w:'WEST',q:'QIBLA',tap:'TAP',lq:'From north',ld:'km to Makkah',ls:'Sun'},
+  ru:{n:'СЕВЕР',e:'ВОСТОК',s:'ЮГ',w:'ЗАПАД',q:'КИБЛА',tap:'НАЖМИТЕ',lq:'От севера',ld:'км до Мекки',ls:'Солнце'}}[LG];
+document.documentElement.lang=LG;$('lq').textContent=TXT.lq;$('ld').textContent=TXT.ld;$('ls').textContent=TXT.ls;
+const TZ={'Asia/Tashkent':[41.2995,69.2401],'Asia/Samarkand':[39.6542,66.9597],'Asia/Almaty':[43.2389,76.8897],'Asia/Bishkek':[42.8746,74.5698],'Asia/Dushanbe':[38.5598,68.787],'Europe/Moscow':[55.7558,37.6173],'Europe/Istanbul':[41.0082,28.9784],'Asia/Dubai':[25.2048,55.2708],'Asia/Riyadh':[24.7136,46.6753],'Asia/Seoul':[37.5665,126.978],'Europe/London':[51.5074,-0.1278],'America/New_York':[40.7128,-74.006]};
+const st={lat:null,lon:null,gps:false,q:null,decl:0,head:null,sx:0,sy:0,sm:false,ok:false,need:false,got:false};
+
+function bearing(a,o){const p1=a*D,p2=KAABA[0]*D,dl=(KAABA[1]-o)*D;return (Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))/D+360)%360}
+function dist(a,o){const p1=a*D,p2=KAABA[0]*D,dl=(KAABA[1]-o)*D,h=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return Math.round(6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)))}
+function decYear(){const n=new Date(),y=n.getFullYear();return y+(n-new Date(y,0,1))/(new Date(y+1,0,1)-new Date(y,0,1))}
+function sun(lat,lon){const n=Date.now()/864e5+2440587.5-2451545.0,L=(280.460+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*D,lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*D,eps=(23.439-0.0000004*n)*D,ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam)),gm=(280.46061837+360.98564736629*n)%360,ha=(gm+lon)*D-ra,ph=lat*D;
+  const el=Math.asin(Math.sin(ph)*Math.sin(dec)+Math.cos(ph)*Math.cos(dec)*Math.cos(ha)),az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(ph)-Math.sin(ph)*Math.cos(ha));return {az:(az/D+360)%360,el:el/D}}
+const diff=(t,c)=>((t-c+540)%360)-180;
+const P=(b,r)=>[+(150+r*Math.sin(b*D)).toFixed(2),+(150-r*Math.cos(b*D)).toFixed(2)];
+
+function draw(){
+  let t='';
+  for(let a=0;a<360;a+=5){const big=a%30===0,[x1,y1]=P(a,139),[x2,y2]=P(a,big?127:133);t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tick)" stroke-width="${big?2.6:1.3}" stroke-linecap="round" opacity="${big?.95:.75}"/>`}
+  for(const[a,s]of[[0,TXT.n],[90,TXT.e],[180,TXT.s],[270,TXT.w]]){const[x,y]=P(a,a%180?108:112);const[l1x,l1y]=P(a,139),[l2x,l2y]=P(a,128);
+    t+=`<line x1="${l1x}" y1="${l1y}" x2="${l2x}" y2="${l2y}" stroke="var(--tick)" stroke-width="2.6" stroke-linecap="round"/><text class="lbl" data-x="${x}" data-y="${y}" x="${x}" y="${y}" fill="${a===0?'var(--acc)':'var(--muted)'}" font-size="12.5" font-weight="900" text-anchor="middle" dominant-baseline="central">${s}</text>`}
+  let k='',sn='';
+  if(st.q!=null){const[x1,y1]=P(st.q,40),[xm,ym]=P(st.q,60),[x2,y2]=P(st.q,84),[kx,ky]=P(st.q,99);
+    k=`<line x1="${x1}" y1="${y1}" x2="${xm}" y2="${ym}" stroke="var(--acc2)" stroke-width="5" stroke-linecap="round"/><line x1="${xm}" y1="${ym}" x2="${x2}" y2="${y2}" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/>
+    <circle id="mk" cx="${kx}" cy="${ky}" r="18.5" fill="var(--acc)"/>
+    <g class="lbl" data-x="${kx}" data-y="${ky}"><g transform="translate(${kx} ${ky})"><path d="M-8.5 -6.5 L0 -9.5 L8.5 -6.5 L8.5 8 L0 10.5 L-8.5 8 Z" fill="#141414"/><path d="M-8.5 -6.5 L0 -3.5 L8.5 -6.5 L0 -9.5Z" fill="#3a3a3a"/><path d="M0 -3.5 L0 10.5" stroke="#000" stroke-width=".6"/><path d="M-8.5 -2.2 L0 0.8 L8.5 -2.2 L8.5 -0.2 L0 2.8 L-8.5 -0.2Z" fill="#D9B45A"/></g></g>`}
+  if(st.lat!=null){const s=sun(st.lat,st.lon);if(s.el>0){const[sx,sy]=P(s.az,113);sn=`<circle cx="${sx}" cy="${sy}" r="11.5" fill="#F5B82E" opacity=".22"/><g class="lbl" data-x="${sx}" data-y="${sy}"><circle cx="${sx}" cy="${sy}" r="5.2" fill="#F7B524"/>${[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*D),d=Math.sin(a*D);return `<line x1="${(sx+c*7.2).toFixed(2)}" y1="${(sy+d*7.2).toFixed(2)}" x2="${(sx+c*9.4).toFixed(2)}" y2="${(sy+d*9.4).toFixed(2)}" stroke="#F7B524" stroke-width="1.6" stroke-linecap="round"/>`}).join('')}</g>`}}
+  $('svg').innerHTML=`<defs><radialGradient id="face" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="var(--face1)"/><stop offset="1" stop-color="var(--face2)"/></radialGradient></defs>
+    <circle cx="150" cy="150" r="146" fill="url(#face)" stroke="var(--rim)" stroke-width="2.5"/>
+    <g id="rose">${t}${sn}${k}</g>
+    <path d="M150 -2 l9 15 h-18z" fill="var(--text)"/><line x1="150" y1="12" x2="150" y2="22" stroke="var(--text)" stroke-width="2.4"/>
+    <circle cx="150" cy="150" r="37" fill="var(--card)" stroke="var(--rim)" stroke-width="1.5"/>
+    <text x="150" y="150" fill="var(--text)" font-size="27" font-weight="900" text-anchor="middle" style="font-variant-numeric:tabular-nums">${st.q!=null?Math.round(st.q)+'°':'—'}</text>
+    <text id="lab" x="150" y="168" fill="var(--muted)" font-size="9" font-weight="900" text-anchor="middle" letter-spacing=".4">${TXT.q}</text>
+    ${st.need?`<text id="hint" x="150" y="181" fill="var(--acc)" font-size="7.5" font-weight="900" text-anchor="middle">${TXT.tap}</text>`:''}`;
+  rotate();
+}
+function rotate(){const r=$('rose');if(!r)return;const h=st.head==null?0:st.head;r.setAttribute('transform',`rotate(${(-h).toFixed(2)} 150 150)`);
+  document.querySelectorAll('#rose .lbl').forEach(e=>e.setAttribute('transform',`rotate(${h.toFixed(2)} ${e.dataset.x} ${e.dataset.y})`));
+  if(st.head!=null&&st.q!=null){const ok=Math.abs(diff(st.q,st.head))<=3;if(ok!==st.ok){st.ok=ok;$('app').classList.toggle('ok',ok);if(ok)try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}}}
+function stats(){if(st.q==null)return;$('sq').textContent=Math.round(st.q)+'°';$('sd').textContent=dist(st.lat,st.lon).toLocaleString('ru-RU');const s=sun(st.lat,st.lon);$('ss').textContent=s.el>0?Math.round(s.az)+'°':'—'}
+function setLoc(lat,lon,gps){const moved=st.lat==null||Math.abs(lat-st.lat)>0.002||Math.abs(lon-st.lon)>0.002;st.lat=lat;st.lon=lon;st.gps=gps;st.q=bearing(lat,lon);try{st.decl=declAt(lat,lon,0,decYear())}catch(e){st.decl=0}
+  if(gps)try{localStorage.setItem('qibla_loc',JSON.stringify({lat,lon,src:'gps',t:Date.now()}))}catch(e){}
+  if(moved)draw();stats()}
+
+let raf=0;
+function onOri(e){let h=null;
+  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+  else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
+  if(h==null)return;
+  const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+  h=(h+ang+st.decl+720)%360;
+  const rx=Math.sin(h*D),ry=Math.cos(h*D);
+  if(!st.sm){st.sx=rx;st.sy=ry;st.sm=true}else{st.sx+=(rx-st.sx)*.22;st.sy+=(ry-st.sy)*.22}
+  st.head=(Math.atan2(st.sx,st.sy)/D+360)%360;
+  if(!st.got){st.got=true;if(st.need){st.need=false;draw()}}
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;rotate()})}
+function listen(){if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOri);window.addEventListener('deviceorientation',onOri)}
+function askSensor(){
+  if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))return;
+  DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){try{localStorage.setItem('qibla_ok','1')}catch(e){}}listen()}).catch(()=>listen())}
+
+// boot
+(function(){
+  let c=null;try{c=JSON.parse(localStorage.getItem('qibla_loc'))}catch(e){}
+  if(c&&typeof c.lat==='number')setLoc(c.lat,c.lon,true);
+  else{let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}const t=TZ[z]||TZ['Asia/Tashkent'];setLoc(t[0],t[1],false)}
+  const ios=window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
+  if(ios){st.need=true;draw();
+    // ilgari ruxsat berilgan bo'lsa, so'rovsiz ham ishlaydi
+    DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')listen()}).catch(()=>{});
+    $('dial').addEventListener('click',askSensor);
+  }else listen();
+  if(navigator.geolocation)navigator.geolocation.watchPosition(p=>setLoc(p.coords.latitude,p.coords.longitude,true),()=>{},{enableHighAccuracy:true,maximumAge:120000,timeout:20000});
+  setInterval(()=>{if(st.lat!=null){draw();stats()}},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.lat!=null){draw();stats()}});
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
