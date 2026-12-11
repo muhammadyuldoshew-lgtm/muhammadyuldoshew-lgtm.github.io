@@ -1,0 +1,30 @@
+{
+  "name": "Odatlar",
+  "short_name": "Odatlar",
+  "description": "Odatlar, namoz vaqtlari, tasbeh va Qibla",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5E9EC",
+  "theme_color": "#8C1C3A",
+  "icons": [
+    {
+      "src": "icons/icon-burgundy-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-burgundy-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-burgundy-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
