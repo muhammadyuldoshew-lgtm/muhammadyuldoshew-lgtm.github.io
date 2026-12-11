@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odatlar</title>
+<meta name="apple-mobile-web-app-title" content="Odatlar">
+<meta name="theme-color" content="#E9F1F6">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+(function(){
+  var APP='https://claude.ai/artifact/H9zFnNnFsbUqeWMyNHpmDw';
+  var q=location.search;
+  // Bosh ekrandan ochilganda (?go=1 yoki web-app rejimi) darhol Odatlar'ga o'tadi
+  if(/[?&]go=1/.test(q)||navigator.standalone||matchMedia('(display-mode: standalone)').matches){location.replace(APP);return}
+  // Aks holda: shu sahifani bosh ekranga qo'shish uchun manzilni ?go=1 ga almashtiramiz
+  try{history.replaceState(null,'',location.pathname+'?go=1')}catch(e){}
+})();
+</script>
+<style>
+:root{--bg:#E9F1F6;--ink:#13222C;--muted:#5F7684;--acc:#2E6E96}
+@media (prefers-color-scheme:dark){:root{--bg:#081118;--ink:#EAF3F8;--muted:#8FA6B4;--acc:#7FBCE3}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 55% at 0% 0%,rgba(70,140,190,.28),transparent 60%),radial-gradient(90% 50% at 100% 18%,rgba(150,200,232,.35),transparent 62%),var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif}
+main{max-width:420px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px;text-align:center}
+img{width:112px;height:112px;border-radius:26px;box-shadow:0 14px 34px rgba(30,78,110,.35)}
+h1{margin:0;font-size:30px;font-weight:900;letter-spacing:-.4px}
+ol{margin:0;padding:18px 20px 18px 38px;text-align:left;background:rgba(255,255,255,.75);border-radius:20px;font-size:16px;line-height:1.55}
+@media (prefers-color-scheme:dark){ol{background:rgba(255,255,255,.07)}}
+li+li{margin-top:6px}
+a{color:var(--acc);font-weight:800}
+p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="Odatlar">
+  <h1>Odatlar</h1>
+  <ol>
+    <li>Pastdagi <b>Ulashish</b> tugmasini bosing.</li>
+    <li><b>Add to Home Screen</b> ni tanlang.</li>
+    <li><b>Open as Web App</b> chiqsa, uni <b>o'chiring</b>.</li>
+    <li><b>Add</b> ni bosing.</li>
+  </ol>
+  <p>Bosh ekrandagi belgi Odatlar'ni Safari'da, Claude hisobingiz bilan ochadi.</p>
+  <a href="https://claude.ai/artifact/H9zFnNnFsbUqeWMyNHpmDw">Odatlar'ni hozir ochish →</a>
+</main>
+</body>
+</html>
