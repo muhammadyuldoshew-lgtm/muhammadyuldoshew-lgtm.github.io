@@ -8,6 +8,7 @@ const T={load:['Loading…','Yuklanmoqda…','Загрузка…'],enterT:['Ent
  fs:['The test runs full screen. If you leave the page, your teacher sees it, and on the 3rd time the test stops.','Test to‘liq ekranda ishlaydi. Sahifadan chiqsangiz, ustozingiz ko‘radi, 3-martasida test to‘xtaydi.','Тест идёт на весь экран. Если вы выйдете со страницы, учитель это увидит, а на 3-й раз тест остановится.'],ai:['No AI, phone, other websites or screenshots. This link works on one device only.','AI, telefon, boshqa saytlar va skrinshot mumkin emas. Havola faqat bitta qurilmada ishlaydi.','Нельзя пользоваться ИИ, телефоном, другими сайтами и скриншотами. Ссылка работает только на одном устройстве.'],
  noai:['','Nazoratdagi imtihon, AI yordami taqiqlangan.','Контрольный экзамен, помощь ИИ запрещена.'],
  covT:['The problem is hidden','Misol yashirildi','Задача скрыта'],cov:['You left the test page. Your teacher can see this.','Siz test sahifasidan chiqdingiz. Ustozingiz buni ko‘rib turibdi.','Вы вышли со страницы теста. Учитель это видит.'],covB:['Back to the test','Testga qaytish','Вернуться к тесту'],cont:['Press to go on in full screen.','To‘liq ekranda davom etish uchun bosing.','Нажмите, чтобы продолжить на весь экран.'],
+ nofs:['Full screen did not open. Close AI extensions and other windows, then press the button again. If it does not help, call your teacher.','To‘liq ekran ochilmadi. AI kengaytmalari va boshqa oynalarni yopib, tugmani yana bosing. Yordam bermasa, ustozingizni chaqiring.','Полный экран не открылся. Закройте ИИ-расширения и другие окна и нажмите кнопку ещё раз. Если не поможет, позовите учителя.'],
  lockT:['The test is stopped','Test to‘xtatildi','Тест остановлен'],lock:['You left the page 3 times. Call your teacher.','Siz sahifadan 3 marta chiqdingiz. Ustozingizni chaqiring.','Вы вышли со страницы 3 раза. Позовите учителя.'],otherT:['This test is open on another device','Bu test boshqa qurilmada ochilgan','Этот тест открыт на другом устройстве'],other:['Your teacher has been told. If you changed computers, call your teacher.','Ustozingizga xabar berildi. Kompyuteringizni almashtirgan bo‘lsangiz, ustozingizni chaqiring.','Учителю сообщено. Если вы сменили компьютер, позовите учителя.'],
  waits:['','Test hali ochilmagan. Bu sahifani yopmang, ustozingiz ochganda test o‘zi chiqadi.','Тест ещё не открыт. Не закрывайте страницу: когда учитель откроет тест, он появится сам.'],net:['No connection, trying again…','Aloqa yo‘q, qayta urinilmoqda…','Нет связи, пробуем снова…'],dark:['Dark','Qorong‘u','Тёмная тема'],light:['Light','Yorug‘','Светлая тема']};
 const LN={uz:1,ru:2},lg=store('matest.lang'),cs=store('matest.code'),dv=store('matest.dev'),hb=store('matest.hb');
@@ -24,7 +25,7 @@ const net=on=>{show('net',!on);$('net').textContent=on?'':t2('net')};
 function take(s){S=s;t0=now();if(s.lang!==srvLang){if(srvLang!==null)picked=null;srvLang=s.lang}}
 async function load(){const my=++seq;try{const s=await rpc('mt2_state',{p_code:code,p_dev:dev_},1);if(my!==seq)return;net(true);if(!s){code='';S=null;if(cs.get())cs.set(null);history.replaceState(null,'',location.pathname);render();cerr('wrong');return}
   cs.set(code);take(s);render()}catch{if(my===seq)net(false)}finally{if(my===seq)plan()}}
-const plan=()=>{clearTimeout(timer);if(code)timer=setTimeout(load,S?(S.finished?20000:S.locked||S.other?3000:S.started?12000:3000):3000)};
+const plan=()=>{clearTimeout(timer);if(code)timer=setTimeout(load,S?(S.finished?20000:S.locked||S.other||Guard.told&&!S.nofs?3000:S.started?12000:3000):3000)};
 function render(){
  show('msg',false);show('stu',true);
  if(!S){part('enter');return words()}
@@ -79,17 +80,18 @@ const fromHash=()=>{const v=location.hash.slice(1).toUpperCase().replace(/[^A-Z0
 addEventListener('hashchange',()=>{const v=fromHash();if(v&&v!==code){code=v;S=null;picked=srvLang=null;load()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code&&!busy)load()});addEventListener('online',()=>{if(code&&!busy)load()});
 /* Exam protection. The problem is hidden the moment the page loses the screen; the server counts it and tells the teacher. */
-const canFull=()=>!!document.documentElement.requestFullscreen&&matchMedia('(pointer:fine)').matches;
+const canFull=()=>!S?.nofs&&!!document.documentElement.requestFullscreen&&matchMedia('(pointer:fine)').matches;
 const Guard={active:false,out:false,quiet:0,t:0,pend:[],busy:false,
- on(){if(!S.guard){Guard.off();return}if(Guard.active)return;Guard.active=true;if(canFull()&&!document.fullscreenElement&&!Guard.entering)Guard.cover('cont')},
+ on(){if(!S.guard){Guard.off();return}if(S.nofs&&!Guard.out&&!$('cover').hidden)Guard.clear();if(Guard.active)return;Guard.active=true;if(canFull()&&!document.fullscreenElement&&!Guard.entering)Guard.failed?Guard.nofs():Guard.cover('cont')},
+ nofs(){if(!Guard.told){Guard.told=true;Guard.push('nofull')}Guard.cover('nofs')},
  off(){Guard.active=false;Guard.out=false;clearTimeout(Guard.t);show('cover',false);$('quiz').inert=false;if(document.fullscreenElement&&(!S||S.finished||S.other||!S.started))document.exitFullscreen().catch(()=>{})},
- async full(){if(!S?.guard||!canFull()||document.fullscreenElement)return true;Guard.quiet=Date.now()+2000;Guard.entering=true;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});return true}catch{return false}finally{Guard.entering=false;Guard.quiet=Date.now()+1500}},
+ async full(){if(!S?.guard||!canFull()||document.fullscreenElement)return true;Guard.quiet=Date.now()+2000;Guard.entering=true;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});Guard.failed=false;return true}catch{Guard.failed=true;return false}finally{Guard.entering=false;Guard.quiet=Date.now()+1500}},
  cover(k){$('cover').dataset.k=k;show('cover',true);$('quiz').inert=true;Guard.text()},
- text(){const k=$('cover').dataset.k||'cov';$('covT').textContent=t2(k==='cont'?'covB':'covT');$('covE').textContent=T[k][0];$('covL').textContent=loc(k);$('covB').textContent=t2('covB');$('covN').textContent=k==='cov'&&S?.leaves?`${S.leaves} / 3`:''},
+ text(){const k=$('cover').dataset.k||'cov';$('covT').textContent=t2(k==='cov'?'covT':'covB');$('covE').textContent=T[k][0];$('covL').textContent=loc(k);$('covB').textContent=t2('covB');$('covN').textContent=k==='cov'&&S?.leaves?`${S.leaves} / 3`:''},
  leave(kind){if(!Guard.active||Date.now()<Guard.quiet)return;const first=!Guard.out;Guard.cover('cov');if(!first)return;Guard.out=true;clearTimeout(Guard.t);
   const send=()=>{Guard.sent=true;Guard.push(kind)};Guard.sent=false;if(kind==='leave'&&!document.hidden)Guard.t=setTimeout(()=>{if(Guard.out&&!document.hasFocus())send();else if(Guard.out){Guard.out=false;Guard.clear()}},700);else send()},
  clear(){if(!canFull()||document.fullscreenElement){show('cover',false);$('quiz').inert=false;last?.focus?.({preventScroll:true})}else Guard.cover('cont')},
- async back(){if(Guard.active&&!await Guard.full())return;if(Guard.out){Guard.out=false;clearTimeout(Guard.t);if(Guard.sent)Guard.push('back')}Guard.clear()},
+ async back(){if(Guard.active&&!await Guard.full()){if(Guard.out&&Guard.sent)Guard.push('back');Guard.out=false;Guard.nofs();return}if(Guard.out){Guard.out=false;clearTimeout(Guard.t);if(Guard.sent)Guard.push('back')}Guard.clear()},
  push(k){Guard.pend.push(k);Guard.flush()},
  async flush(){if(Guard.busy)return;Guard.busy=true;while(Guard.pend.length){try{const my=seq;const s=await rpc('mt2_event',{p_code:code,p_dev:dev_,p_kind:Guard.pend[0]},4,()=>net(false));Guard.pend.shift();net(true);if(s&&my===seq&&!busy){const q=S?.q;take(s);if(q&&s.q&&s.n===n){S.q=q;Guard.text()}else render()}}catch{await new Promise(r=>setTimeout(r,3000))}}Guard.busy=false},
  mark(){const t=`EXAM · NO AI HELP · IMTIHON · AI MUMKIN EMAS · ${S?.student||''}`,x=s=>s.replace(/[&<>"']/g,'');
