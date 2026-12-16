@@ -601,7 +601,7 @@ html.appwin #nav{top:40px}
 
 <script>
 "use strict";
-const APP_VER='v2026.12.16-5';
+const APP_VER='v2026.12.16-6';
 const SA=/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const APP_URL='https://muhammadyuldoshew-lgtm.github.io/odatlar/';
 /* ---------- constants ---------- */
@@ -706,10 +706,10 @@ function vibrate(n){try{navigator.vibrate&&navigator.vibrate(n||10)}catch(e){}}
 
 /* ---------- state ---------- */
 function emoOn(){return !S.settings||S.settings.emo!==false}
-const EMO_RE=/(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Emoji_Modifier}|\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3)*\s?/gu,EMO_KEEP=new Set(['✓','✔','✕','✖','↻','↺','⟲','©','®','™','↕','‼']);
-function stripEmo(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||p.closest('textarea,input,.moods,.bigmoods,.entry>.m,[data-emo-keep]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});const list=[];while(w.nextNode())list.push(w.currentNode);
-  for(const n of list){const v=n.nodeValue;if(!v)continue;const nv=v.replace(EMO_RE,m=>EMO_KEEP.has(m.trim().replace(/\uFE0F/g,''))?m:'');if(nv===v)continue;const pa=n.parentElement;if(!nv.trim()&&pa.closest('button,a,[data-act]')&&pa.textContent.trim()===v.trim())continue;n.nodeValue=nv}
-  root.querySelectorAll('.hrow>.e').forEach(e=>{if(!e.textContent.trim())e.style.display='none'})}
+const EMO_RE=/(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Emoji_Modifier}|\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3)*\s?/gu,EMO_KEEP=new Set(['✓','✔','✕','✖','↻','↺','⟲','©','®','™','‼']);
+function stripEmo(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||p.closest('textarea,input,.moods,.bigmoods,.emojis,[data-emo-keep]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});const list=[];while(w.nextNode())list.push(w.currentNode);
+  for(const n of list){const v=n.nodeValue;if(!v)continue;const nv=v.replace(EMO_RE,m=>EMO_KEEP.has(m.trim().replace(/\uFE0F/g,''))?m:'');if(nv===v)continue;const pa=n.parentElement,ctl=pa.closest('button,a');if(!nv.trim()&&ctl&&ctl.textContent.trim()===v.trim())continue;n.nodeValue=nv}
+  root.querySelectorAll('.hrow>.e,.entry>.m').forEach(e=>{if(!e.textContent.trim())e.style.display='none'})}
 function moodOn(){return !S.settings||S.settings.mood!==false}
 function blank(){return {habits:{},months:{},settings:{key:'settings',theme:'auto',pal:'burgundy',lang:'',prw:true,weekStart:1,quotes:true,pin:null,u:0},ib:blankIb()}}
 function blankIb(){return {key:'ibodat',sub:'namoz',pm:'uz',asr:'hanafi',hadj:0,pre:0,ntf:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true,sunrise:false,sahar:true,azm:false,aze:false},azv:{ar:true,tr:true,mn:true},azfs:1,prHabit:'',qazo:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0,vitr:0},mode:'cycle',target:33,count:0,laps:0,inf:0,dz:0,auto:false,sound:true,haptic:true,habit:'',custom:'',liveUrl:'',city:'auto',cityManual:false,lat:null,lon:null,u:0}}
@@ -810,7 +810,7 @@ function renderSheet(){
   const sig=UI.sheet.type+(UI.sheet.id||'');const fresh=sig!==lastSheet;
   const ob=w.querySelector('.sheet-body');const st=(!fresh&&ob)?ob.scrollTop:0;
   const html=({detail:shDetail,edit:shEdit,settings:shSettings,pin:shPin,backup:shBackup,ptable:shPTable})[UI.sheet.type]();
-  w.innerHTML=`<div class="ov" data-act="close"></div><div class="sheet ${fresh?'anim':''}">${html}</div>`;trDom(w);
+  w.innerHTML=`<div class="ov" data-act="close"></div><div class="sheet ${fresh?'anim':''}">${html}</div>`;trDom(w);if(!emoOn())stripEmo(w);
   const nb=w.querySelector('.sheet-body');if(nb)nb.scrollTop=st;lastSheet=sig;
 }
 function ring(p,size,stroke,color){size=size||34;stroke=stroke||3.2;color=color||'var(--accent)';const r=(size-stroke)/2,c=2*Math.PI*r;
@@ -881,7 +881,7 @@ function vDiary(){
   const notes=habitsList().concat(habitsList(true)).map(h=>[h,getNote(h,s)]).filter(x=>x[1]);
   if(notes.length)html+=`<div class="box"><h4>Odat izohlari</h4>${notes.map(([h,n])=>`<div class="entry" data-act="open" data-id="${h.id}"><div class="m">${esc(h.emoji)}</div><div><div class="d">${esc(h.name)}</div><div class="tx">${esc(n)}</div></div></div>`).join('')}</div>`;
   // recent entries
-  let ent='';let d=t;for(let i=0;i<60;i++){const mo=moodOn()?getMood(d):0,di=getDiary(d);if((mo||di)&&d!==s){ent+=`<div class="entry" data-act="pickdate" data-d="${d}"><div class="m">${mo?MOODS[mo-1][0]:'📝'}</div><div style="flex:1;min-width:0"><div class="d">${esc(dateLabel(d))} · ${DOW[pd(d).getDay()]}</div><div class="tx">${esc(di||L(MOODS[mo-1][1]+' kayfiyat'))}</div></div></div>`}d=addD(d,-1)}
+  let ent='';let d=t;for(let i=0;i<60;i++){const mo=moodOn()?getMood(d):0,di=getDiary(d);if((mo||di)&&d!==s){ent+=`<div class="entry" data-act="pickdate" data-d="${d}"><div class="m" ${mo?'data-emo-keep':''}>${mo?MOODS[mo-1][0]:'📝'}</div><div style="flex:1;min-width:0"><div class="d">${esc(dateLabel(d))} · ${DOW[pd(d).getDay()]}</div><div class="tx">${esc(di||L(MOODS[mo-1][1]+' kayfiyat'))}</div></div></div>`}d=addD(d,-1)}
   if(ent)html+=`<div class="sec-h">Oxirgi yozuvlar</div><div class="box">${ent}</div>`;
   // mood summary last 30
   let cnt=[0,0,0,0,0];d=t;for(let i=0;i<30;i++){const mo=getMood(d);if(mo)cnt[mo-1]++;d=addD(d,-1)}
