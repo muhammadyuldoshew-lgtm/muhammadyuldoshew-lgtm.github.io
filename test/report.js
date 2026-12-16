@@ -18,11 +18,12 @@ const Report={
   const cw=W/20;d.rows.forEach((r,i)=>{const x=L+i*cw;pdf.setDrawColor(...ink);pdf.setLineWidth(.25);if(r.ok==null)pdf.rect(x,40,cw,cw);else{pdf.setFillColor(...(r.ok?ink:red));pdf.rect(x,40,cw,cw,'FD')}T(String(r.n),x+cw/2,40+cw/2+1.3,{a:'center',z:9.5,b:r.ok!=null,c:r.ok==null?dim:[255,255,255]})});
   d.figs.forEach(([l,v],i)=>{const x=L+i%3*W/3,y=59+Math.floor(i/3)*12;T(v,x,y,{b:1,z:i?12.5:16});T(l,x,y+4.6,{c:dim,z:8.5})});
   pdf.autoTable({startY:80,margin:{left:L,right:L,top:16,bottom:15},rowPageBreak:'avoid',theme:'plain',head:[[...['№','Mavzu','O‘quvchi javobi','To‘g‘ri javob'].map(content=>({content,rowSpan:2,styles:{valign:'bottom'}})),{content:'Natija',colSpan:2},{content:'Vaqt',colSpan:3}],['Testda','Platformada','Testda','Platf.','Koef.']],
-   body:d.rows.map(r=>[r.n,S(r.topic)+' · '+S(r.place),S(r.ans)+(r.paste?'\n(nusxa qo‘yilgan)':''),S(r.right),r.ok==null?'–':r.ok?'✓ To‘g‘ri':'✗ Noto‘g‘ri',r.pok==null?'–':r.pok?'✓ To‘g‘ri':'✗ Noto‘g‘ri',r.time,r.ref,r.koef]),
+   body:d.rows.map(r=>[r.n,S(r.topic)+' · '+S(r.place),String(r.ans).split('\n').map(S).join('\n')+(r.paste?'\n(nusxa qo‘yilgan)':''),S(r.right),r.ok==null?'–':r.ok?'✓ To‘g‘ri':'✗ Noto‘g‘ri',r.pok==null?'–':r.pok?'✓ To‘g‘ri':'✗ Noto‘g‘ri',r.time,r.ref,r.koef]),
    styles:{font:'DJ',fontSize:7.8,textColor:ink,cellPadding:{top:1.15,bottom:1.15,left:1.1,right:1.1},lineColor:[200,210,230],valign:'middle',overflow:'linebreak'},headStyles:{fontStyle:'bold',textColor:dim,lineWidth:{bottom:.35},lineColor:ink},bodyStyles:{lineWidth:{bottom:.15}},
    columnStyles:{0:{cellWidth:7,fontStyle:'bold'},1:{cellWidth:60},2:{cellWidth:23},3:{cellWidth:20.5},4:{cellWidth:18.5,fontStyle:'bold'},5:{cellWidth:21},6:{cellWidth:12},7:{cellWidth:9.5},8:{cellWidth:10.5}},
    didParseCell:c=>{if(c.section==='body'&&c.column.index===4&&d.rows[c.row.index].ok===false)c.cell.styles.textColor=red}});
   let y=pdf.lastAutoTable.finalY+6;if(y>280){pdf.addPage();y=20}
+  if(d.flags?.length){T('Diqqat: '+d.flags.join(', ')+'.',L,y,{b:1,z:9,c:red,w:W});y+=6}
   T('Natija koeffitsienti = testdagi to‘g‘ri javoblar ÷ platformadagi to‘g‘ri javoblar (1,00 – natija bir xil). Vaqt koeffitsienti = testdagi vaqt ÷ platformadagi vaqt. Platforma – Math Academy.',L,y,{c:dim,z:8,w:W});
   const N=pdf.getNumberOfPages();for(let i=1;i<=N;i++){pdf.setPage(i);T(`${d.student}, ${d.day}`,L,290,{c:dim,z:8,w:130});T(`${i} / ${N}`,L+W,290,{c:dim,z:8,a:'right'})}
   return pdf.output('blob')}

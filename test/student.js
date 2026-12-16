@@ -1,32 +1,39 @@
 {
 const T={load:['Loading…','Yuklanmoqda…','Загрузка…'],enterT:['Enter your code','Ustozingiz yuborgan havoladagi kodni yozing.','Введите код из ссылки, которую прислал учитель.'],codeL:['Code','Kirish kodi','Код входа'],open:['Open','Ochish','Открыть'],digits:['The code has 8 characters','Kodda 8 ta belgi bo‘ladi','В коде 8 символов'],wrong:['Wrong code','Kod noto‘g‘ri','Неверный код'],
- start:['Start','Boshlash','Начать'],cont:['Continue','Davom etish','Продолжить'],retry:['Try again','Saqlanmadi, qayta bosing','Не сохранилось, нажмите ещё раз'],twenty:['20 problems','20 ta misol','20 задач'],
+ start:['Start','Boshlash','Начать'],retry:['Try again','Saqlanmadi, qayta bosing','Не сохранилось, нажмите ещё раз'],twenty:['20 problems','20 ta misol','20 задач'],
  paper:['You may work on paper.','Qog‘ozda hisoblashingiz mumkin.','Можно решать на бумаге.'],sees:['Your teacher sees your answers and the time per problem.','Ustozingiz javoblaringizni va har bir misolga ketgan vaqtni ko‘radi.','Учитель видит ваши ответы и время на каждую задачу.'],
  answer:['Answer','Javob','Ответ'],send:['Submit','Yuborish','Отправить'],skip:['I don’t know','Bilmayman','Не знаю'],left:['left','qoldi','осталось'],frac:['Fraction','kasr','дробь'],mixed:['Mixed number','aralash son','смешанное число'],root:['Root','ildiz','корень'],
  choose:['Choose an answer.','Variantni tanlang.','Выберите вариант.'],sign:['Choose <, ≤, > or ≥.','Belgini tanlang.','Выберите знак.'],fill:['Fill in the answer.','Javobni to‘liq yozing.','Введите ответ полностью.'],nosave:['Not saved. Check the internet and press again.','Saqlanmadi. Internetni tekshirib, qayta bosing.','Не сохранилось. Проверьте интернет и нажмите ещё раз.'],
  done:['Test finished','Test tugadi. Javoblaringiz saqlandi.','Тест завершён. Ваши ответы сохранены.'],noload:['Could not load. Refresh the page.','Javoblarni o‘qib bo‘lmadi. Sahifani yangilang.','Не удалось загрузить ответы. Обновите страницу.'],lost:['Connection lost. Refresh the page.','Aloqa uzildi. Sahifani yangilang.','Связь прервалась. Обновите страницу.'],
+ fs:['The test runs full screen. If you leave the page, your teacher sees it, and on the 3rd time the test stops.','Test to‘liq ekranda ishlaydi. Sahifadan chiqsangiz, ustozingiz ko‘radi, 3-martasida test to‘xtaydi.','Тест идёт на весь экран. Если вы выйдете со страницы, учитель это увидит, а на 3-й раз тест остановится.'],ai:['No AI, phone, other websites or screenshots. This link works on one device only.','AI, telefon, boshqa saytlar va skrinshot mumkin emas. Havola faqat bitta qurilmada ishlaydi.','Нельзя пользоваться ИИ, телефоном, другими сайтами и скриншотами. Ссылка работает только на одном устройстве.'],
+ noai:['','Nazoratdagi imtihon, AI yordami taqiqlangan.','Контрольный экзамен, помощь ИИ запрещена.'],
+ covT:['The problem is hidden','Misol yashirildi','Задача скрыта'],cov:['You left the test page. Your teacher can see this.','Siz test sahifasidan chiqdingiz. Ustozingiz buni ko‘rib turibdi.','Вы вышли со страницы теста. Учитель это видит.'],covB:['Back to the test','Testga qaytish','Вернуться к тесту'],cont:['Press to go on in full screen.','To‘liq ekranda davom etish uchun bosing.','Нажмите, чтобы продолжить на весь экран.'],
+ lockT:['The test is stopped','Test to‘xtatildi','Тест остановлен'],lock:['You left the page 3 times. Call your teacher.','Siz sahifadan 3 marta chiqdingiz. Ustozingizni chaqiring.','Вы вышли со страницы 3 раза. Позовите учителя.'],otherT:['This test is open on another device','Bu test boshqa qurilmada ochilgan','Этот тест открыт на другом устройстве'],other:['Your teacher has been told. If you changed computers, call your teacher.','Ustozingizga xabar berildi. Kompyuteringizni almashtirgan bo‘lsangiz, ustozingizni chaqiring.','Учителю сообщено. Если вы сменили компьютер, позовите учителя.'],
  waits:['','Test hali ochilmagan. Bu sahifani yopmang, ustozingiz ochganda test o‘zi chiqadi.','Тест ещё не открыт. Не закрывайте страницу: когда учитель откроет тест, он появится сам.'],net:['No connection, trying again…','Aloqa yo‘q, qayta urinilmoqda…','Нет связи, пробуем снова…'],dark:['Dark','Qorong‘u','Тёмная тема'],light:['Light','Yorug‘','Светлая тема']};
-const LN={uz:1,ru:2},lg=store('matest.lang'),cs=store('matest.code');
+const LN={uz:1,ru:2},lg=store('matest.lang'),cs=store('matest.code'),dv=store('matest.dev'),hb=store('matest.hb');
+let dev_=dv.get();if(!dev_||dev_.length<16){dev_=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');dv.set(dev_)}
 let S=null,code='',n=0,rel='',last=null,paste=0,busy=false,t0=0,dev=LN[lg.get()]?lg.get():'uz',picked=null,srvLang=null,timer=0,seq=0;
 const lang=()=>picked||(S&&LN[S.lang]?S.lang:dev),loc=k=>T[k][LN[lang()]],t2=k=>T[k][0]+' / '+loc(k);
 const RUO={'haqiqiy son emas':'не действительное число','yechim yo‘q':'нет решений','aniqlanmagan':'не определён','kesmaydi':'не пересекает'};
 const optS=t=>{const m=/^\\text\{([^{}]*) \/ ([^{}]*)\}$/.exec(t);return m&&lang()==='ru'?esc(m[1]+' / '+(RUO[m[2]]||m[2])):optK(t)};
-const now=()=>performance.now()/1000,part=w=>{for(const i of['wait','enter','intro','quiz','done'])show(i,i===w);show('bar',w==='quiz'||w==='done');show('clock',w==='quiz')};
+const now=()=>performance.now()/1000,part=w=>{for(const i of['wait','enter','intro','quiz','done','locked','other'])show(i,i===w);show('bar',w==='quiz'||w==='done');show('clock',w==='quiz')};
 const cerr=k=>{$('codeerr').dataset.k=k;$('codeerr').textContent=k?t2(k):''};
 const net=on=>{show('net',!on);$('net').textContent=on?'':t2('net')};
 
 /* The server decides everything: which problem is next, how much time is left, when the test is over. */
 function take(s){S=s;t0=now();if(s.lang!==srvLang){if(srvLang!==null)picked=null;srvLang=s.lang}}
-async function load(){const my=++seq;try{const s=await rpc('mt_state',{p_code:code},1);if(my!==seq)return;net(true);if(!s){code='';S=null;if(cs.get())cs.set(null);history.replaceState(null,'',location.pathname);render();cerr('wrong');return}
+async function load(){const my=++seq;try{const s=await rpc('mt2_state',{p_code:code,p_dev:dev_},1);if(my!==seq)return;net(true);if(!s){code='';S=null;if(cs.get())cs.set(null);history.replaceState(null,'',location.pathname);render();cerr('wrong');return}
   cs.set(code);take(s);render()}catch{if(my===seq)net(false)}finally{if(my===seq)plan()}}
-const plan=()=>{clearTimeout(timer);if(code)timer=setTimeout(load,S?(S.finished?20000:S.started?12000:3000):3000)};
+const plan=()=>{clearTimeout(timer);if(code)timer=setTimeout(load,S?(S.finished?20000:S.locked||S.other?3000:S.started?12000:3000):3000)};
 function render(){
  show('msg',false);show('stu',true);
  if(!S){part('enter');return words()}
  $('st').textContent=S.course+' test';document.title=S.course+' test';
  $('bar').innerHTML=Array.from({length:S.total},(_,i)=>`<i class="${i+1<S.n?'d':i+1===S.n&&!S.finished?'c':''}"></i>`).join('');
- if(S.finished){n=0;part('done');return words()}
- if(!S.started){n=0;part(S.open?'intro':'wait');return words()}
+ if(S.finished){n=0;Guard.off();part('done');return words()}
+ if(!S.started){n=0;Guard.off();part(S.open?'intro':'wait');return words()}
+ if(S.other||S.locked){n=0;Guard.off();part(S.other?'other':'locked');return words()}
+ Guard.on();
  if(n!==S.n||$('quiz').hidden)ask();else tick()}
 function rules(){const f=S.typed,N=S.total,c=S.calc,ru=lang()==='ru';
  $('r1').textContent=`${N} problems, ${S.lim} minutes. ${f?`${N-f} are multiple choice, ${f} need${f>1?'':'s'} a typed answer.`:'All are multiple choice.'} You cannot go back.`;
@@ -37,8 +44,8 @@ function rules(){const f=S.typed,N=S.total,c=S.calc,ru=lang()==='ru';
 function words(){const l=lang();document.documentElement.lang=l;
  for(const b of document.querySelectorAll('#lang [data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l);
  for(const e of document.querySelectorAll('#stu [data-t]'))e.textContent=loc(e.dataset.t);for(const e of document.querySelectorAll('#stu [data-t2]'))e.textContent=t2(e.dataset.t2);
- $('code').setAttribute('aria-label',t2('codeL'));cerr($('codeerr').dataset.k||'');Theme.apply();if(!$('net').hidden)$('net').textContent=t2('net');
- if(!S)return;$('hello').textContent=$('whello').textContent=S.student;rules();$('start').textContent=t2('start');
+ $('code').setAttribute('aria-label',t2('codeL'));cerr($('codeerr').dataset.k||'');Theme.apply();if(!$('cover').hidden)Guard.text();if(!$('net').hidden)$('net').textContent=t2('net');
+ if(!S)return;$('hello').textContent=$('whello').textContent=S.student;rules();for(const e of document.querySelectorAll('[data-g]'))e.hidden=!S.guard;Guard.mark();$('start').textContent=t2('start');
  if(n&&S.q){head();const p=S.q;if(p.c)document.querySelectorAll('#fields .opt>span').forEach((e,i)=>e.innerHTML=optS(p.c[i]));const a=$('fields').querySelector('[data-a]');if(a)a.textContent=t2('answer');
   $('hint').textContent=`${t2('frac')}: 3/4.  ${t2('mixed')}: 2 3/4.`;$('err').textContent='';tick()}}
 Theme.label=d=>loc(d?'light':'dark');
@@ -59,17 +66,46 @@ $('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!
 async function submit(skip){if(busy||!S?.q)return;const a=skip?[]:vals();
  if(!skip&&a.some(x=>!x)){$('err').textContent=t2(S.q.c?'choose':S.q.f[0].rel&&!rel?'sign':'fill');return}
  busy=true;$('send').disabled=$('skip').disabled=true;$('err').textContent='';const my=++seq;clearTimeout(timer);
- try{const s=await rpc('mt_answer',{p_code:code,p_n:n,p_a:a.map(x=>x.slice(0,80)),p_c:S.q.c&&!skip?+pickd().value:null,p_skip:!!skip,p_paste:paste},8,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}
+ try{const s=await rpc('mt2_answer',{p_code:code,p_dev:dev_,p_n:n,p_a:a.map(x=>x.slice(0,80)),p_c:S.q.c&&!skip?+pickd().value:null,p_skip:!!skip,p_paste:paste},8,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}
  catch{$('err').textContent=t2('nosave')}
  busy=false;$('send').disabled=$('skip').disabled=false;plan()}
 $('quiz').addEventListener('submit',e=>{e.preventDefault();submit(false)});$('skip').addEventListener('click',()=>submit(true));
-$('start').addEventListener('click',async()=>{$('start').disabled=true;const my=++seq;clearTimeout(timer);try{const s=await rpc('mt_start',{p_code:code},6,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}catch{$('start').textContent=t2('retry')}$('start').disabled=false;plan()});
+$('start').addEventListener('click',async()=>{$('start').disabled=true;Guard.full();const my=++seq;clearTimeout(timer);try{const s=await rpc('mt2_start',{p_code:code,p_dev:dev_},6,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}catch{$('start').textContent=t2('retry')}$('start').disabled=false;plan()});
 $('enter').addEventListener('submit',e=>{e.preventDefault();const v=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==8)return cerr('digits');cerr('');code=v;history.replaceState(null,'','#'+v);load()});
 $('lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===lang())return;picked=dev=b.dataset.l;lg.set(dev);words();if(S){srvLang=picked;S.lang=picked;rpc('mt_lang',{p_code:code,p_lang:picked}).catch(()=>{})}});
-function tick(){if(!S?.q||$('quiz').hidden)return;const d=now()-t0,left=S.left-d;$('clock').innerHTML=`<b>${mmss(S.spent+d)}</b> <span class="dim">| ${mmss(left)} ${esc(loc('left'))}</span>`;if(left<=0&&!busy){S.q=null;load()}}
+function tick(){if(!S?.q||$('quiz').hidden)return;if(Guard.active&&canFull()&&!document.fullscreenElement&&!Guard.entering&&Date.now()>Guard.quiet&&$('cover').hidden)Guard.cover('cont');const d=now()-t0,left=S.left-d;$('clock').innerHTML=`<b>${mmss(S.spent+d)}</b> <span class="dim">| ${mmss(left)} ${esc(loc('left'))}</span>`;if(left<=0&&!busy){S.q=null;load()}}
 setInterval(tick,1000);
 const fromHash=()=>{const v=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,'');return v.length===8?v:''};
 addEventListener('hashchange',()=>{const v=fromHash();if(v&&v!==code){code=v;S=null;picked=srvLang=null;load()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code&&!busy)load()});addEventListener('online',()=>{if(code&&!busy)load()});
+/* Exam protection. The problem is hidden the moment the page loses the screen; the server counts it and tells the teacher. */
+const canFull=()=>!!document.documentElement.requestFullscreen&&matchMedia('(pointer:fine)').matches;
+const Guard={active:false,out:false,quiet:0,t:0,pend:[],busy:false,
+ on(){if(!S.guard){Guard.off();return}if(Guard.active)return;Guard.active=true;if(canFull()&&!document.fullscreenElement&&!Guard.entering)Guard.cover('cont')},
+ off(){Guard.active=false;Guard.out=false;clearTimeout(Guard.t);show('cover',false);$('quiz').inert=false;if(document.fullscreenElement&&(!S||S.finished||S.other||!S.started))document.exitFullscreen().catch(()=>{})},
+ async full(){if(!S?.guard||!canFull()||document.fullscreenElement)return true;Guard.quiet=Date.now()+2000;Guard.entering=true;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});return true}catch{return false}finally{Guard.entering=false;Guard.quiet=Date.now()+1500}},
+ cover(k){$('cover').dataset.k=k;show('cover',true);$('quiz').inert=true;Guard.text()},
+ text(){const k=$('cover').dataset.k||'cov';$('covT').textContent=t2(k==='cont'?'covB':'covT');$('covE').textContent=T[k][0];$('covL').textContent=loc(k);$('covB').textContent=t2('covB');$('covN').textContent=k==='cov'&&S?.leaves?`${S.leaves} / 3`:''},
+ leave(kind){if(!Guard.active||Date.now()<Guard.quiet)return;const first=!Guard.out;Guard.cover('cov');if(!first)return;Guard.out=true;clearTimeout(Guard.t);
+  const send=()=>{Guard.sent=true;Guard.push(kind)};Guard.sent=false;if(kind==='leave'&&!document.hidden)Guard.t=setTimeout(()=>{if(Guard.out&&!document.hasFocus())send();else if(Guard.out){Guard.out=false;Guard.clear()}},700);else send()},
+ clear(){if(!canFull()||document.fullscreenElement){show('cover',false);$('quiz').inert=false;last?.focus?.({preventScroll:true})}else Guard.cover('cont')},
+ async back(){if(Guard.active&&!await Guard.full())return;if(Guard.out){Guard.out=false;clearTimeout(Guard.t);if(Guard.sent)Guard.push('back')}Guard.clear()},
+ push(k){Guard.pend.push(k);Guard.flush()},
+ async flush(){if(Guard.busy)return;Guard.busy=true;while(Guard.pend.length){try{const my=seq;const s=await rpc('mt2_event',{p_code:code,p_dev:dev_,p_kind:Guard.pend[0]},4,()=>net(false));Guard.pend.shift();net(true);if(s&&my===seq&&!busy){const q=S?.q;take(s);if(q&&s.q&&s.n===n){S.q=q;Guard.text()}else render()}}catch{await new Promise(r=>setTimeout(r,3000))}}Guard.busy=false},
+ mark(){const t=`EXAM · NO AI HELP · IMTIHON · AI MUMKIN EMAS · ${S?.student||''}`,x=s=>s.replace(/[&<>"']/g,'');
+  $('quiz').style.setProperty('--wm',S?.guard?`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='680' height='190'><text x='16' y='100' transform='rotate(-9 340 95)' font-family='sans-serif' font-size='17' font-weight='600' fill='#7d86ad' fill-opacity='.2'>${x(t)}</text></svg>`)}")`:'none')}};
+$('covB').addEventListener('click',()=>Guard.back());
+/* A quick reload is not leaving. A page that was closed for more than 10 seconds is. */
+addEventListener('beforeunload',()=>{Guard.quiet=Date.now()+3000});
+let seen0=hb.get();setInterval(()=>{if(!Guard.active)return;if(seen0!=null){const[c,t]=String(seen0).split('|');seen0=null;if(c===code&&Date.now()-t>10000){Guard.push('leave');Guard.push('back')}}hb.set(code+'|'+Date.now())},1000);
+addEventListener('blur',()=>Guard.leave('leave'));document.addEventListener('visibilitychange',()=>{if(document.hidden)Guard.leave('leave')});
+addEventListener('focus',()=>{if(Guard.out&&!Guard.sent){clearTimeout(Guard.t);Guard.out=false;Guard.clear()}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&canFull())Guard.leave('full')});
+/* Screenshot keys: Cmd+Shift+3/4/5, Win+Shift+S, PrintScreen. The first two keys already hide the problem. */
+addEventListener('keydown',e=>{if(!Guard.active)return;if((e.metaKey&&e.shiftKey)||e.key==='PrintScreen'){Guard.leave('shot');return}
+ if((e.metaKey||e.ctrlKey)&&/^[pscaufgPSCAUFG]$/.test(e.key)&&!(e.target.matches?.('input')&&/^[ac]$/i.test(e.key))){e.preventDefault();if(/^[psc]$/i.test(e.key))Guard.push('copy')}},true);
+addEventListener('keyup',e=>{if(Guard.active&&e.key==='PrintScreen')Guard.leave('shot')},true);
+for(const k of['copy','cut','contextmenu','dragstart'])document.addEventListener(k,e=>{if(!Guard.active||(e.target.matches?.('input')&&k!=='contextmenu'))return;e.preventDefault();if(k==='copy')Guard.push('copy')});
+addEventListener('beforeprint',()=>Guard.leave('shot'));
 Theme.init();code=fromHash()||cs.get()||'';if(code){if(!location.hash)history.replaceState(null,'','#'+code);load()}else render();
 }
