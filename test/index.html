@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math test</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="Math test page for students.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317245c'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem('matest.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css?v=1"></head><body><main>
+<p id="net" role="status" hidden></p>
+<p id="msg" class="sheet" style="max-width:760px;margin:auto">Loading… / Yuklanmoqda…</p>
+<section id="stu" hidden>
+<div style="display:grid;gap:12px"><div class="top"><h1 id="st">Math test</h1><button type="button" class="ic" id="theme"></button></div><div class="row sp"><div class="seg" id="lang" role="group" aria-label="Til / Язык"><button type="button" data-l="uz" aria-pressed="true" lang="uz">O‘zbekcha</button><button type="button" data-l="ru" aria-pressed="false" lang="ru">Русский</button></div><span class="num" id="clock" hidden></span></div></div>
+<div id="bar" hidden aria-hidden="true"></div>
+<div class="sheet" id="wait" hidden><h2 id="whello"></h2><p style="margin-top:6px"><b>The test is not open yet.</b> Keep this page open, it starts by itself.</p><p class="dim" data-t="waits"></p></div>
+<form class="sheet" id="enter" hidden autocomplete="off"><h2>Enter your code</h2><p class="dim" data-t="enterT"></p><div class="row" style="margin-top:16px"><input id="code" maxlength="9" autocapitalize="characters" spellcheck="false" aria-label="Code / Kirish kodi" style="width:200px;font-size:22px;text-transform:uppercase;letter-spacing:.06em"><button class="go" data-t2="open"></button><span class="red" id="codeerr" role="alert"></span></div></form>
+<div class="sheet" id="intro" hidden><h2 id="hello"></h2>
+<ul id="rules"><li><span id="r1"></span><br><span class="dim" id="r1u"></span></li><li>Show your working on paper. Hand it in at the end.<br><span class="dim" data-t="paper"></span></li><li><span id="r3"></span><br><span class="dim" id="r3u"></span></li><li>Your teacher sees your answers and the time per problem.<br><span class="dim" data-t="sees"></span></li></ul>
+<button class="go" id="start"></button></div>
+<form class="sheet" id="quiz" tabindex="-1" hidden autocomplete="off"><div id="q"></div><div id="fields"></div><div id="pv" aria-live="polite"></div><div id="keys"></div>
+<p class="dim" id="hint" style="font-size:14px;margin:12px 0 20px"></p>
+<div class="row sp"><button class="go" id="send" data-t2="send"></button><button type="button" class="txt" id="skip" data-t2="skip"></button></div><p class="red" id="err" role="alert" style="margin-top:10px"></p></form>
+<div class="sheet" id="done" hidden><h2>Test finished</h2><p data-t="done"></p></div>
+
+</section>
+</main>
+<script src="katex/katex.min.js"></script><script src="config.js?v=1"></script><script src="math.js?v=1"></script><script src="common.js?v=1"></script><script src="student.js?v=1"></script></body></html>

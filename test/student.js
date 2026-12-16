@@ -1,0 +1,75 @@
+{
+const T={load:['Loading…','Yuklanmoqda…','Загрузка…'],enterT:['Enter your code','Ustozingiz yuborgan havoladagi kodni yozing.','Введите код из ссылки, которую прислал учитель.'],codeL:['Code','Kirish kodi','Код входа'],open:['Open','Ochish','Открыть'],digits:['The code has 8 characters','Kodda 8 ta belgi bo‘ladi','В коде 8 символов'],wrong:['Wrong code','Kod noto‘g‘ri','Неверный код'],
+ start:['Start','Boshlash','Начать'],cont:['Continue','Davom etish','Продолжить'],retry:['Try again','Saqlanmadi, qayta bosing','Не сохранилось, нажмите ещё раз'],twenty:['20 problems','20 ta misol','20 задач'],
+ paper:['Show your working on paper. Hand it in at the end.','Yechimni qog‘ozga yozing va oxirida topshiring.','Записывайте решение на бумаге и сдайте её в конце.'],sees:['Your teacher sees your answers and the time per problem.','Ustozingiz javoblaringizni va har bir misolga ketgan vaqtni ko‘radi.','Учитель видит ваши ответы и время на каждую задачу.'],
+ answer:['Answer','Javob','Ответ'],send:['Submit','Yuborish','Отправить'],skip:['I don’t know','Bilmayman','Не знаю'],left:['left','qoldi','осталось'],frac:['Fraction','kasr','дробь'],mixed:['Mixed number','aralash son','смешанное число'],root:['Root','ildiz','корень'],
+ choose:['Choose an answer.','Variantni tanlang.','Выберите вариант.'],sign:['Choose <, ≤, > or ≥.','Belgini tanlang.','Выберите знак.'],fill:['Fill in the answer.','Javobni to‘liq yozing.','Введите ответ полностью.'],nosave:['Not saved. Check the internet and press again.','Saqlanmadi. Internetni tekshirib, qayta bosing.','Не сохранилось. Проверьте интернет и нажмите ещё раз.'],
+ done:['Test finished','Test tugadi. Qog‘ozdagi yechimlaringizni ustozingizga topshiring.','Тест завершён. Сдайте учителю листы с решениями.'],noload:['Could not load. Refresh the page.','Javoblarni o‘qib bo‘lmadi. Sahifani yangilang.','Не удалось загрузить ответы. Обновите страницу.'],lost:['Connection lost. Refresh the page.','Aloqa uzildi. Sahifani yangilang.','Связь прервалась. Обновите страницу.'],
+ waits:['','Test hali ochilmagan. Bu sahifani yopmang, ustozingiz ochganda test o‘zi chiqadi.','Тест ещё не открыт. Не закрывайте страницу: когда учитель откроет тест, он появится сам.'],net:['No connection, trying again…','Aloqa yo‘q, qayta urinilmoqda…','Нет связи, пробуем снова…'],dark:['Dark','Qorong‘u','Тёмная тема'],light:['Light','Yorug‘','Светлая тема']};
+const LN={uz:1,ru:2},lg=store('matest.lang'),cs=store('matest.code');
+let S=null,code='',n=0,rel='',last=null,paste=0,busy=false,t0=0,dev=LN[lg.get()]?lg.get():'uz',picked=null,srvLang=null,timer=0,seq=0;
+const lang=()=>picked||(S&&LN[S.lang]?S.lang:dev),loc=k=>T[k][LN[lang()]],t2=k=>T[k][0]+' / '+loc(k);
+const RUO={'haqiqiy son emas':'не действительное число','yechim yo‘q':'нет решений','aniqlanmagan':'не определён','kesmaydi':'не пересекает'};
+const optS=t=>{const m=/^\\text\{([^{}]*) \/ ([^{}]*)\}$/.exec(t);return m&&lang()==='ru'?esc(m[1]+' / '+(RUO[m[2]]||m[2])):optK(t)};
+const now=()=>performance.now()/1000,part=w=>{for(const i of['wait','enter','intro','quiz','done'])show(i,i===w);show('bar',w==='quiz'||w==='done');show('clock',w==='quiz')};
+const cerr=k=>{$('codeerr').dataset.k=k;$('codeerr').textContent=k?t2(k):''};
+const net=on=>{show('net',!on);$('net').textContent=on?'':t2('net')};
+
+/* The server decides everything: which problem is next, how much time is left, when the test is over. */
+function take(s){S=s;t0=now();if(s.lang!==srvLang){if(srvLang!==null)picked=null;srvLang=s.lang}}
+async function load(){const my=++seq;try{const s=await rpc('mt_state',{p_code:code},1);if(my!==seq)return;net(true);if(!s){code='';S=null;if(cs.get())cs.set(null);history.replaceState(null,'',location.pathname);render();cerr('wrong');return}
+  cs.set(code);take(s);render()}catch{if(my===seq)net(false)}finally{if(my===seq)plan()}}
+const plan=()=>{clearTimeout(timer);if(code)timer=setTimeout(load,S?(S.finished?20000:S.started?12000:3000):3000)};
+function render(){
+ show('msg',false);show('stu',true);
+ if(!S){part('enter');return words()}
+ $('st').textContent=S.course+' test';document.title=S.course+' test';
+ $('bar').innerHTML=Array.from({length:S.total},(_,i)=>`<i class="${i+1<S.n?'d':i+1===S.n&&!S.finished?'c':''}"></i>`).join('');
+ if(S.finished){n=0;part('done');return words()}
+ if(!S.started){n=0;part(S.open?'intro':'wait');return words()}
+ if(n!==S.n||$('quiz').hidden)ask();else tick()}
+function rules(){const f=S.typed,N=S.total,c=S.calc,ru=lang()==='ru';
+ $('r1').textContent=`${N} problems, ${S.lim} minutes. ${f?`${N-f} are multiple choice, ${f} need${f>1?'':'s'} a typed answer.`:'All are multiple choice.'} You cannot go back.`;
+ $('r1u').textContent=ru?`${N} задач, ${S.lim} минут. ${f?`С вариантами ответа: ${N-f}, с вводом ответа: ${f}.`:'Все с вариантами ответа.'} Вернуться назад нельзя.`:`${N} ta misol, ${S.lim} daqiqa. ${f?`${N-f} tasi variantli, ${f} tasining javobi yoziladi.`:'Hammasi variantli.'} Orqaga qaytib bo‘lmaydi.`;
+ $('r3').textContent=c.length?`No calculator, except in problem${c.length>1?'s':''} ${c.join(' and ')}.`:'No calculator.';
+ $('r3u').textContent=ru?(c.length?`Калькулятор можно использовать только в ${c.length>1?'задачах':'задаче'} ${c.join(' и ')}.`:'Калькулятором пользоваться нельзя.'):c.length?`Kalkulyator faqat ${c.length>1?c.slice(0,-1).map(x=>x+'-').join(', ')+' va '+c.at(-1)+'-misollarda':c[0]+'-misolda'} mumkin.`:'Kalkulyator ishlatilmaydi.'}
+/* Every word on the page; safe in the middle of a problem, the answer stays. */
+function words(){const l=lang();document.documentElement.lang=l;
+ for(const b of document.querySelectorAll('#lang [data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l);
+ for(const e of document.querySelectorAll('#stu [data-t]'))e.textContent=loc(e.dataset.t);for(const e of document.querySelectorAll('#stu [data-t2]'))e.textContent=t2(e.dataset.t2);
+ $('code').setAttribute('aria-label',t2('codeL'));cerr($('codeerr').dataset.k||'');Theme.apply();if(!$('net').hidden)$('net').textContent=t2('net');
+ if(!S)return;$('hello').textContent=$('whello').textContent=S.student;rules();$('start').textContent=t2('start');
+ if(n&&S.q){head();const p=S.q;if(p.c)document.querySelectorAll('#fields .opt>span').forEach((e,i)=>e.innerHTML=optS(p.c[i]));const a=$('fields').querySelector('[data-a]');if(a)a.textContent=t2('answer');
+  $('hint').textContent=`${t2('frac')}: 3/4.  ${t2('mixed')}: 2 3/4.`;$('err').textContent='';tick()}}
+Theme.label=d=>loc(d?'light':'dark');
+const head=()=>{const p=S.q;$('q').innerHTML=`<p class="en"><b>${n}.</b> ${rich(p.en)}</p><p class="dim" lang="${lang()}">${rich(p[lang()]||p.uz)}</p>${p.tex?`<div id="tex">${K(R`\displaystyle `+p.tex)}</div>`:''}`};
+function ask(){const p=S.q;if(!p)return;n=S.n;rel='';paste=0;last=null;$('err').textContent='';part('quiz');
+ $('fields').className=p.c?'mc':'';for(const i of['pv','keys','hint'])show(i,!p.c);
+ if(p.c)$('fields').innerHTML=p.c.map((t,i)=>`<label class="opt"><input type="radio" name="opt" value="${i}"><b>${AZ[i]}</b><span>${optS(t)}</span></label>`).join('');
+ else{$('fields').innerHTML=(p.f[0].rel?`<div class="f"><span>${K(p.f[0].v)}</span><span class="rel">${['<','≤','>','≥'].map(r=>`<button type="button" data-r="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('')}</span><input id="a1" aria-label="Number" spellcheck="false" autocomplete="off"></div>`
+   :p.f.map((f,i)=>`<div class="f ${f.s?'s':''}"><label for="a${i}" ${f.l?'':'data-a'}>${f.l?K(f.l):esc(t2('answer'))}</label><input id="a${i}" spellcheck="false" autocapitalize="off" autocomplete="off"></div>`).join(''));
+  $('keys').innerHTML=['/','−'].map(k=>`<button type="button" data-k="${k}" aria-label="${k}">${k==='/'?'a/b':k}</button>`).join('');last=$('fields').querySelector('input');pv()}
+ words();scrollTo(0,0);if(matchMedia('(pointer:fine)').matches)(last||$('quiz')).focus({preventScroll:true})}
+const pickd=()=>$('fields').querySelector('input[name=opt]:checked');
+const vals=()=>{const p=S.q;if(p.c)return[pickd()?AZ[+pickd().value]:''];return p.f[0].rel?[rel,$('a1').value.trim()]:p.f.map((_,i)=>$('a'+i).value.trim())};
+const pv=()=>{if(S.q.c)return;const a=vals();$('pv').innerHTML=a.some(x=>x&&x!==rel)?K(texA(S.q,a.map((x,i)=>x||(S.q.f[0].rel&&!i?'':'?')))):''};
+$('fields').addEventListener('input',pv);$('fields').addEventListener('focusin',e=>{if(e.target.matches('input'))last=e.target});$('fields').addEventListener('paste',()=>paste++);
+$('fields').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rel=b.dataset.r;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);pv();$('a1').focus()});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!last)return;last.setRangeText(b.dataset.k,last.selectionStart,last.selectionEnd,'end');last.focus();pv()});
+async function submit(skip){if(busy||!S?.q)return;const a=skip?[]:vals();
+ if(!skip&&a.some(x=>!x)){$('err').textContent=t2(S.q.c?'choose':S.q.f[0].rel&&!rel?'sign':'fill');return}
+ busy=true;$('send').disabled=$('skip').disabled=true;$('err').textContent='';const my=++seq;clearTimeout(timer);
+ try{const s=await rpc('mt_answer',{p_code:code,p_n:n,p_a:a.map(x=>x.slice(0,80)),p_c:S.q.c&&!skip?+pickd().value:null,p_skip:!!skip,p_paste:paste},8,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}
+ catch{$('err').textContent=t2('nosave')}
+ busy=false;$('send').disabled=$('skip').disabled=false;plan()}
+$('quiz').addEventListener('submit',e=>{e.preventDefault();submit(false)});$('skip').addEventListener('click',()=>submit(true));
+$('start').addEventListener('click',async()=>{$('start').disabled=true;const my=++seq;clearTimeout(timer);try{const s=await rpc('mt_start',{p_code:code},6,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}catch{$('start').textContent=t2('retry')}$('start').disabled=false;plan()});
+$('enter').addEventListener('submit',e=>{e.preventDefault();const v=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==8)return cerr('digits');cerr('');code=v;history.replaceState(null,'','#'+v);load()});
+$('lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===lang())return;picked=dev=b.dataset.l;lg.set(dev);words();if(S){srvLang=picked;S.lang=picked;rpc('mt_lang',{p_code:code,p_lang:picked}).catch(()=>{})}});
+function tick(){if(!S?.q||$('quiz').hidden)return;const d=now()-t0,left=S.left-d;$('clock').innerHTML=`<b>${mmss(S.spent+d)}</b> <span class="dim">| ${mmss(left)} ${esc(loc('left'))}</span>`;if(left<=0&&!busy){S.q=null;load()}}
+setInterval(tick,1000);
+const fromHash=()=>{const v=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,'');return v.length===8?v:''};
+addEventListener('hashchange',()=>{const v=fromHash();if(v&&v!==code){code=v;S=null;picked=srvLang=null;load()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code&&!busy)load()});addEventListener('online',()=>{if(code&&!busy)load()});
+Theme.init();code=fromHash()||cs.get()||'';if(code){if(!location.hash)history.replaceState(null,'','#'+code);load()}else render();
+}
