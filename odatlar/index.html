@@ -1012,12 +1012,14 @@ function vReport(){
     html+=`<table class="grid"><tr><th></th>${days.map(s=>`<th style="${s===t?'color:var(--accent)':''}">${DOW[pd(s).getDay()]}</th>`).join('')}<th></th></tr>`;
     const st=pStats(days,hs);
     hs.forEach(h=>{const p=st.per[h.id];html+=`<tr><td class="hn">${esc(h.emoji)} ${esc(h.name)}</td>${days.map(s=>`<td>${dot(h,s,t)}</td>`).join('')}<td class="pc">${p.sch?Math.round(p.done/p.sch*100)+'%':'–'}</td></tr>`});
-    if(moodOn())html+=`<tr><td class="hn" style="color:var(--muted)">Kayfiyat</td>${days.map(s=>{const m=getMood(s);return `<td style="font-size:15px">${m?MOODS[m-1][0]:''}</td>`}).join('')}<td></td></tr></table>`;
+    if(moodOn())html+=`<tr><td class="hn" style="color:var(--muted)">Kayfiyat</td>${days.map(s=>{const m=getMood(s);return `<td style="font-size:15px">${m?MOODS[m-1][0]:''}</td>`}).join('')}<td></td></tr>`;
+    html+='</table>';
     html+=bigStats(st,' '+L('kun'));
   }else if(R.mode==='month'){
     html+=`<div class="mscroll"><table class="grid mgrid"><tr><th></th>${days.map(s=>`<th style="font-size:9px;${s===t?'color:var(--accent)':''}">${pd(s).getDate()}</th>`).join('')}</tr>`;
     hs.forEach(h=>{html+=`<tr><td class="hn">${esc(h.emoji)} ${esc(h.name)}</td>${days.map(s=>`<td>${dot(h,s,t)}</td>`).join('')}</tr>`});
-    html+=(moodOn()?`<tr><td class="hn" style="color:var(--muted)">Kayfiyat</td>`:'<tr style="display:none"><td>')+`${days.map(s=>{const m=getMood(s);return `<td style="font-size:10px">${m?MOODS[m-1][0]:''}</td>`}).join('')}</tr></table></div>`;
+    if(moodOn())html+=`<tr><td class="hn" style="color:var(--muted)">Kayfiyat</td>${days.map(s=>{const m=getMood(s);return `<td style="font-size:10px">${m?MOODS[m-1][0]:''}</td>`}).join('')}</tr>`;
+    html+='</table></div>';
     const st=pStats(days,hs);html+=bigStats(st,' '+L('kun'));days=P.days;
   }else{
     const y=P.year;
