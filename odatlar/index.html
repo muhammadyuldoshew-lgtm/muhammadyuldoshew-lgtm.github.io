@@ -588,6 +588,7 @@ html.appwin #nav{top:40px}
 
 <script>
 "use strict";
+const APP_VER='v2026.12.16-3';
 const SA=/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const APP_URL='https://muhammadyuldoshew-lgtm.github.io/odatlar/';
 /* ---------- constants ---------- */
@@ -1106,7 +1107,7 @@ function shSettings(){
    <div class="box"><h4>☁️ Saqlash va zaxira</h4><div class="set-row">Holat ${syncBadge()}</div><p class="hint">${SA?'Ma\'lumotlar faqat shu telefonda saqlanadi. Vaqti-vaqti bilan “Faylga saqlash” yoki “Nusxa olish” orqali zaxira oling.':UI.sync==='ro'?'Bu ulashilgan nusxada bulutga yozish huquqi yo\'q, shuning uchun ma\'lumotlar faqat shu qurilmada saqlanadi. Vaqti-vaqti bilan Eksport qilib, nusxa saqlab qo\'ying.':'Ma\'lumotlar telefoningizda va Claude hisobingizda (faqat sizga ko\'rinadigan joyda) saqlanadi — boshqa qurilmadan ochsangiz ham chiqadi.'}</p>
     <div class="row" style="margin-top:10px"><button class="btnfull ghost" style="background:var(--surface2)" data-act="backup">Eksport / Import</button></div></div>
    <button class="btnfull danger" data-act="wipe">Barcha ma'lumotlarni o'chirish</button>
-   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px"><img src="${drawIcon(st.pal||'burgundy')}" alt="" width="72" height="72" style="display:block"><p class="hint" style="text-align:center;margin:0">Odatlar · shaxsiy habit tracker</p></div>
+   <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px"><img src="${drawIcon(st.pal||'burgundy')}" alt="" width="72" height="72" style="display:block"><p class="hint" style="text-align:center;margin:0">Odatlar · shaxsiy habit tracker</p><p class="hint" style="text-align:center;margin:0;opacity:.6" data-notr>${APP_VER}</p></div>
   </div>`;
 }
 function importText(raw){return ACT._imp(raw)}
@@ -1826,7 +1827,9 @@ initSync();
 initDesktop();
 qInit();
 if(SA&&S.ib.gps)startGPS();
-if(SA&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(SA&&'serviceWorker' in navigator&&location.protocol==='https:'){const hadC=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const up=()=>{try{r.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});setTimeout(up,3000)}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadC&&!rl&&!UI.sheet){rl=true;location.reload()}})}
 if(SA&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 </body>
