@@ -4,14 +4,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317245c'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem('matest.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css?v=2"></head><body><main>
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css?v=5"></head><body><main>
 <p id="net" role="status" hidden></p>
 <form class="sheet" id="login" hidden style="max-width:520px;margin:auto"><h1>Nazorat paneli</h1><p class="dim" style="margin:8px 0 16px">Ustoz kalitini kiriting. Shu brauzer uni eslab qoladi.</p><div class="row"><input id="tk" type="password" autocomplete="current-password" aria-label="Ustoz kaliti" style="flex:1 1 240px"><button class="go">Kirish</button></div><p class="red" id="lerr" role="alert" style="margin-top:10px"></p></form>
 <section id="tea" hidden>
 <div class="top"><h1>Nazorat paneli</h1><div class="row" style="flex-wrap:nowrap"><button class="txt" id="out">Chiqish</button><button type="button" class="ic" id="theme"></button></div></div>
 <p class="sheet" id="none" hidden>Hali test yo‘q. Pastdagi tugma bilan testlar faylini yuklang.</p>
 <div id="panel" hidden style="display:grid;gap:22px">
-<div class="row"><button class="go" id="all">Hammaga ochish</button><button id="allc">Hammaga yopish</button><button id="links">Barcha havolalarni nusxalash</button><button id="gd" aria-pressed="true"></button></div>
+<div class="sheet" id="alerts" role="alert" hidden></div>
+<div class="row"><button class="go" id="all">Hammaga ochish</button><button id="allc">Hammaga yopish</button><button id="links">Barcha havolalarni nusxalash</button><button id="gd" aria-pressed="true"></button><button id="snd" aria-pressed="true"></button></div>
 <p class="dim" id="allt" style="font-size:14px"></p>
 <div class="sheet" style="padding-block:14px"><table id="ls"><thead><tr><th>O‘quvchi</th><th>Holati</th><th>To‘g‘ri</th><th>Natija koef.</th><th>Vaqt koef.</th><th></th></tr></thead><tbody id="lt"></tbody></table></div>
 <div class="sheet"><div class="row sp" style="align-items:end"><div><h2 id="who"></h2><p id="crs" class="dim"></p><p id="state" class="dim"></p></div><div style="text-align:right"><span id="score" class="num"></span><div class="dim">to‘g‘ri / javob berilgan</div></div></div>
@@ -21,4 +22,4 @@
 <div class="sheet" style="padding-block:14px"><table><thead><tr><th>№</th><th>Mavzu</th><th>O‘quvchi javobi</th><th>To‘g‘ri javob</th><th>Testda</th><th>Platformada</th><th>Vaqt farqi</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div><p class="red" id="terr" role="alert"></p><p class="dim" style="font-size:14px"><label>Yangi testlar fayli (.json): <input type="file" id="imp" accept="application/json,.json" style="border:0;padding:8px 0;font-size:14px"></label></p></section>
 </main>
-<script src="katex/katex.min.js"></script><script src="config.js?v=1"></script><script src="math.js?v=1"></script><script src="report.js?v=2"></script><script src="common.js?v=1"></script><script src="panel.js?v=3"></script></body></html>
+<script src="katex/katex.min.js"></script><script src="config.js?v=1"></script><script src="math.js?v=1"></script><script src="report.js?v=2"></script><script src="common.js?v=5"></script><script src="panel.js?v=5"></script></body></html>

@@ -49,3 +49,5 @@ button.sm{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500}
 .flag{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border:1px solid var(--red);border-radius:4px;color:var(--red);font-size:13px;font-weight:600;white-space:nowrap}
 @media print{body{display:none}}
 .noai{font-size:13px;color:var(--dim);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#alerts{position:sticky;top:8px;z-index:3;border:2.5px solid var(--red);padding:14px 20px;display:grid;gap:4px;max-height:60vh;overflow:auto;box-shadow:0 8px 28px rgb(20 30 80/.18)}#alerts h2{color:var(--red)}
+.al{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--rule)}.al>div:first-child{flex:1 1 320px}

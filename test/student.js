@@ -71,7 +71,7 @@ async function submit(skip){if(busy||!S?.q)return;const a=skip?[]:vals();
  catch{$('err').textContent=t2('nosave')}
  busy=false;$('send').disabled=$('skip').disabled=false;plan()}
 $('quiz').addEventListener('submit',e=>{e.preventDefault();submit(false)});$('skip').addEventListener('click',()=>submit(true));
-$('start').addEventListener('click',async()=>{$('start').disabled=true;Guard.full();const my=++seq;clearTimeout(timer);try{const s=await rpc('mt2_start',{p_code:code,p_dev:dev_},6,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}catch{$('start').textContent=t2('retry')}$('start').disabled=false;plan()});
+$('start').addEventListener('click',async()=>{$('start').disabled=true;seen0=null;Guard.full();const my=++seq;clearTimeout(timer);try{const s=await rpc('mt2_start',{p_code:code,p_dev:dev_},6,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}catch{$('start').textContent=t2('retry')}$('start').disabled=false;plan()});
 $('enter').addEventListener('submit',e=>{e.preventDefault();const v=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==8)return cerr('digits');cerr('');code=v;history.replaceState(null,'','#'+v);load()});
 $('lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===lang())return;picked=dev=b.dataset.l;lg.set(dev);words();if(S){srvLang=picked;S.lang=picked;rpc('mt_lang',{p_code:code,p_lang:picked}).catch(()=>{})}});
 function tick(){if(!S?.q||$('quiz').hidden)return;if(Guard.active&&canFull()&&!document.fullscreenElement&&!Guard.entering&&Date.now()>Guard.quiet&&$('cover').hidden)Guard.cover('cont');const d=now()-t0,left=S.left-d;$('clock').innerHTML=`<b>${mmss(S.spent+d)}</b> <span class="dim">| ${mmss(left)} ${esc(loc('left'))}</span>`;if(left<=0&&!busy){S.q=null;load()}}
@@ -99,7 +99,7 @@ const Guard={active:false,out:false,quiet:0,t:0,pend:[],busy:false,
 $('covB').addEventListener('click',()=>Guard.back());
 /* A quick reload is not leaving. A page that was closed for more than 10 seconds is. */
 addEventListener('beforeunload',()=>{Guard.quiet=Date.now()+3000});
-let seen0=hb.get();setInterval(()=>{if(!Guard.active)return;if(seen0!=null){const[c,t]=String(seen0).split('|');seen0=null;if(c===code&&Date.now()-t>10000){Guard.push('leave');Guard.push('back')}}hb.set(code+'|'+Date.now())},1000);
+let seen0=hb.get();setInterval(()=>{if(!S)return;if(!S.started||S.finished||S.locked||S.other)seen0=null;if(S.started&&!S.finished&&!S.other&&!Guard.active)hb.set(code+'|'+Date.now());if(!Guard.active)return;if(seen0!=null){const[c,t]=String(seen0).split('|');seen0=null;if(c===code&&Date.now()-t>10000){Guard.push('leave');Guard.push('back')}}hb.set(code+'|'+Date.now())},1000);
 addEventListener('blur',()=>Guard.leave('leave'));document.addEventListener('visibilitychange',()=>{if(document.hidden)Guard.leave('leave')});
 addEventListener('focus',()=>{if(Guard.out&&!Guard.sent){clearTimeout(Guard.t);Guard.out=false;Guard.clear()}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&canFull())Guard.leave('full')});
@@ -109,5 +109,5 @@ addEventListener('keydown',e=>{if(!Guard.active)return;if((e.metaKey&&e.shiftKey
 addEventListener('keyup',e=>{if(Guard.active&&e.key==='PrintScreen')Guard.leave('shot')},true);
 for(const k of['copy','cut','contextmenu','dragstart'])document.addEventListener(k,e=>{if(!Guard.active||(e.target.matches?.('input')&&k!=='contextmenu'))return;e.preventDefault();if(k==='copy')Guard.push('copy')});
 addEventListener('beforeprint',()=>Guard.leave('shot'));
-Theme.init();code=fromHash()||cs.get()||'';if(code){if(!location.hash)history.replaceState(null,'','#'+code);load()}else render();
+Theme.init();fresh(()=>!S?.started||S.finished);code=fromHash()||cs.get()||'';if(code){if(!location.hash)history.replaceState(null,'','#'+code);load()}else render();
 }
