@@ -549,7 +549,7 @@ html.noemo .nm-ring .ic{display:none}html.noemo .nm-ring .pc{display:flex;positi
 .mus-hd{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#8A6D35;padding:8px 14px 2px;direction:ltr}
 .mus-b{padding:4px 12px 2px;font-size:20px}
 .mus-ln{display:flex;justify-content:space-between;align-items:center;direction:rtl;white-space:nowrap;line-height:1.95;height:1.95em}
-.mus-ln.c,.mus-b.cen .mus-ln{justify-content:center;gap:.25em}
+.mus-ln.c,.mus-b.cen .mus-ln{justify-content:center;gap:var(--wg,.2em)}
 .mus-ln>span{display:inline-block}
 .mus-ln>.mus-shf{display:flex;justify-content:center;align-items:center;text-align:center}
 .mus-ln.sh{justify-content:center}
@@ -823,7 +823,7 @@ html.appwin #nav{top:40px}
 
 <script>
 "use strict";
-const APP_VER='v2026.12.17-9';
+const APP_VER='v2026.12.17-10';
 const SA=/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const APP_URL='https://muhammadyuldoshew-lgtm.github.io/odatlar/';
 /* ---------- constants ---------- */
@@ -2318,8 +2318,13 @@ function qMusSlideReady(g){if(UI.tab!=='quran'||UI.qview!=='mushaf')return;const
   const isCur=qPair(UI.qp)[0]===g[0];const keepX=m.scrollLeft;sl.outerHTML=qSlideHtml(g);qMusFit();if(isCur){qMusCenter();qMusInfo();qHL();if(UI.qsel)qMusSel(UI.qsel)}else m.scrollLeft=keepX;if(QR.on&&QR.buf)qRecAlign()}
 function qMusFit(){const m=$('#mus');if(!m)return;const full=document.documentElement.classList.contains('qfull');MS.nat=MS.nat||{};
   m.querySelectorAll('.mus-pg').forEach(pg=>{const b=pg.querySelector('.mus-b');if(!b)return;pg.style.maxWidth='';const p=pg.dataset.p;let mx=MS.nat[p];
-    if(!mx){b.style.fontSize='20px';mx=0;b.querySelectorAll('.mus-ln:not(.c):not(.sh)').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s)});
-      if(!mx)b.querySelectorAll('.mus-ln').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s*1.25)});mx=mx||300;MS.nat[p]=mx}
+    MS.sc=MS.sc||{};MS.wg=MS.wg||{};
+    if(!mx){b.style.fontSize='20px';mx=0;const ms=[];b.querySelectorAll('.mus-ln:not(.c):not(.sh)').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;ms.push([l,s,l.children.length]);mx=Math.max(mx,s)});
+      if(!mx)b.querySelectorAll('.mus-ln').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s*1.25)});mx=mx||300;MS.nat[p]=mx;
+      const all=[...b.querySelectorAll('.mus-ln')],sc=[];let gs=0,gn=0;
+      ms.forEach(([l,s,n])=>{if(s<mx*.9)sc.push(all.indexOf(l));else if(n>1){gs+=(mx/.985-s)/(n-1);gn++}});
+      MS.sc[p]=sc;MS.wg[p]=gn?Math.max(.04,Math.min(.4,gs/gn/20)):.15}
+    if(MS.sc[p]){const all=b.querySelectorAll('.mus-ln');MS.sc[p].forEach(i=>{if(all[i])all[i].classList.add('c')});b.style.setProperty('--wg',MS.wg[p].toFixed(3)+'em')}
     const cs=getComputedStyle(b),padB=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),W=b.clientWidth-padB;let fs=20*W/mx*.985;
     if(full){const H=m.clientHeight,n=b.querySelectorAll('.mus-ln').length||15,hd=pg.querySelector('.mus-hd'),ft=pg.querySelector('.mus-ft'),pcs=getComputedStyle(pg);
       const extra=(hd?hd.offsetHeight:0)+(ft?ft.offsetHeight:0)+parseFloat(pcs.paddingTop)+parseFloat(pcs.paddingBottom)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
