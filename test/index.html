@@ -4,7 +4,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317245c'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem('matest.theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css?v=6"></head><body><main>
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css?v=7"></head><body><main>
 <p id="net" role="status" hidden></p>
 <p id="msg" class="sheet" style="max-width:760px;margin:auto">Loading… / Yuklanmoqda…</p>
 <section id="stu" hidden>
@@ -13,16 +13,16 @@
 <div class="sheet" id="wait" hidden><h2 id="whello"></h2><p style="margin-top:6px"><b>The test is not open yet.</b> Keep this page open, it starts by itself.</p><p class="dim" data-t="waits"></p></div>
 <form class="sheet" id="enter" hidden autocomplete="off"><h2>Enter your code</h2><p class="dim" data-t="enterT"></p><div class="row" style="margin-top:16px"><input id="code" maxlength="9" autocapitalize="characters" spellcheck="false" aria-label="Code / Kirish kodi" style="width:200px;font-size:22px;text-transform:uppercase;letter-spacing:.06em"><button class="go" data-t2="open"></button><span class="red" id="codeerr" role="alert"></span></div></form>
 <div class="sheet" id="intro" hidden><h2 id="hello"></h2>
-<ul id="rules"><li><span id="r1"></span><br><span class="dim" id="r1u"></span></li><li>You may work on paper.<br><span class="dim" data-t="paper"></span></li><li data-g hidden>The test runs full screen. If you leave the page, your teacher sees it, and on the 3rd time the test stops.<br><span class="dim" data-t="fs"></span></li><li data-g hidden><b>No AI, phone, other websites or screenshots.</b> This link works on one device only.<br><span class="dim" data-t="ai"></span></li><li data-g hidden><b>Open the link in a Chrome Guest window.</b> Browser extensions are not allowed; if one touches the page, the test stops.<br><span class="dim" data-t="guest"></span></li><li><span id="r3"></span><br><span class="dim" id="r3u"></span></li><li>Your teacher sees your answers and the time per problem.<br><span class="dim" data-t="sees"></span></li></ul>
-<div id="gate" role="alert" hidden><b class="red">A browser extension is changing this page.</b><p>Open a Guest window in Chrome: click the profile icon at the top right, choose Guest, and paste the link there.</p><p class="dim" data-t="gate"></p></div><button class="go" id="start"></button></div>
+<ul id="rules"><li><span id="r1"></span><br><span class="dim" id="r1u"></span></li><li>You may work on paper.<br><span class="dim" data-t="paper"></span></li><li data-g hidden>The test runs full screen. If you leave the page, your teacher sees it, and on the 3rd time the test stops.<br><span class="dim" data-t="fs"></span></li><li data-g hidden><b>No AI, phone, other websites or screenshots.</b> This link works on one device only.<br><span class="dim" data-t="ai"></span></li><li data-g hidden><b>Turn off your browser extensions before you start.</b> If one touches the page, the test stops.<br><span class="dim" data-t="exts"></span></li><li><span id="r3"></span><br><span class="dim" id="r3u"></span></li><li>Your teacher sees your answers and the time per problem.<br><span class="dim" data-t="sees"></span></li></ul>
+<div id="gate" role="alert" hidden><b class="red">A browser extension is changing this page.</b><p>Turn off your extensions (menu ⋮ → Extensions → Manage extensions), then refresh this page. If it does not help, write to your teacher.</p><p class="dim" data-t="gate"></p></div><button class="go" id="start"></button></div>
 <form class="sheet" id="quiz" tabindex="-1" hidden autocomplete="off"><p class="noai" data-g hidden>Supervised exam. AI help is not allowed. <span data-t="noai"></span></p><div id="q"></div><div id="fields"></div><div id="pv" aria-live="polite"></div><div id="keys"></div>
 <p class="dim" id="hint" style="font-size:14px;margin:12px 0 20px"></p>
 <div class="row sp"><button class="go" id="send" data-t2="send"></button><button type="button" class="txt" id="skip" data-t2="skip"></button></div><p class="red" id="err" role="alert" style="margin-top:10px"></p></form>
 <div class="sheet" id="locked" hidden><h2 class="red">The test is stopped</h2><p id="lockE"></p><p class="dim" id="lockL"></p></div>
-<div class="sheet" id="other" hidden><h2>This test is open on another device</h2><p>Your teacher has been told. If you changed computers, call your teacher.</p><p class="dim" data-t="other"></p></div>
+<div class="sheet" id="other" hidden><h2>This test is open on another device</h2><p>Your teacher has been told. If you changed computers, write to your teacher.</p><p class="dim" data-t="other"></p></div>
 <div class="sheet" id="done" hidden><h2>Test finished</h2><p>Your answers are saved.</p><p class="dim" data-t="done"></p></div>
 
 </section>
 <div id="cover" role="alertdialog" aria-labelledby="covT" hidden><div class="sheet"><h2 id="covT"></h2><p id="covE" style="margin-top:8px"></p><p class="dim" id="covL"></p><div class="row" style="margin-top:20px"><button class="go" id="covB"></button><b class="red num" id="covN"></b></div></div></div>
 </main>
-<script src="katex/katex.min.js"></script><script src="config.js?v=1"></script><script src="math.js?v=1"></script><script src="common.js?v=6"></script><script src="student.js?v=6"></script></body></html>
+<script src="katex/katex.min.js"></script><script src="config.js?v=1"></script><script src="math.js?v=1"></script><script src="common.js?v=7"></script><script src="student.js?v=7"></script></body></html>

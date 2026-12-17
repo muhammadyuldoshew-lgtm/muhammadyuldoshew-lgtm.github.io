@@ -18,5 +18,5 @@ const Theme={s:store('matest.theme'),dark:()=>{const t=Theme.s.get();return t?t=
 const texA=(p,a)=>{if(!a)return'';const t=s=>{try{return MathIn.tex(MathIn.parse(s))}catch{return R`\text{`+String(s).replace(/[\\{}$%#&_^~]/g,' ')+'}'}};
  const f=p.f||[{}];if(f[0].rel)return f[0].v+({'≤':'\\le ','≥':'\\ge '}[a[0]]||a[0]||'?')+t(a[1]||'?');return f.length>1?f.map((x,i)=>x.l+' '+t(a[i])).join(',~'):t(a[0])};
 /* A page that was opened before an update reloads itself. `idle` says when a reload disturbs nobody. */
-const VER=6;
+const VER=7;
 const fresh=idle=>{const k='matest.up',f=async()=>{if(!document.hidden)try{const v=(await(await fetch('version.json?'+Date.now(),{cache:'no-store'})).json()).v;if(v>VER&&idle()&&sessionStorage.getItem(k)!==String(v)){sessionStorage.setItem(k,v);location.replace(location.pathname+'?v='+v+location.hash)}}catch{}};f();setInterval(f,30000);document.addEventListener('visibilitychange',f)};
