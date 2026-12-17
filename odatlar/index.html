@@ -499,7 +499,8 @@ html.noemo .nm-ring .ic{display:none}html.noemo .nm-ring .pc{display:flex;positi
 .q-row .pc{font-weight:900;color:var(--ok);font-size:14px}
 .q-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .q-stat div{background:var(--surface);border-radius:18px;padding:12px 8px;text-align:center}.q-stat b{display:block;font-size:22px;font-weight:900;color:var(--accent)}.q-stat span{font-size:12px;font-weight:700;color:var(--muted)}
-.q-top{display:flex;align-items:center;gap:10px;height:44px;margin-bottom:8px;position:sticky;top:0;z-index:5;background:var(--bg);margin-top:-4px;padding-top:4px}
+.q-top{display:flex;align-items:center;gap:10px;min-height:52px;margin:-4px -6px 8px;padding:4px 6px;position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;border-radius:26px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 4px 18px rgba(var(--arg),.08)}
+[data-theme=dark] .q-top{background:rgba(30,20,24,.6)}
 .q-top .t{flex:1;text-align:center;min-width:0}.q-top .t b{display:block;font-size:18px;font-weight:900}.q-top .t small{font-size:12px;color:var(--muted);font-weight:700}
 .q-tools{display:flex;gap:8px;align-items:center;margin-bottom:12px}.q-tools .seg{flex:1}
 .q-mic{flex:none;height:36px;border-radius:18px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:13px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -541,14 +542,15 @@ html.noemo .nm-ring .ic{display:none}html.noemo .nm-ring .pc{display:flex;positi
 .qhide1 .qw .r,.qhide2 .qw .r{display:none}
 .q-basm{font-size:calc(var(--qfs) * 1.05)}
 .q-tools .seg.qv{flex:1}
-.mus{display:flex;justify-content:center;gap:14px;flex-direction:row-reverse;-webkit-user-select:none;user-select:none;touch-action:pan-y}
-.mus-pg{flex:1;max-width:560px;background:#FFFCF2;color:#1d1a16;border-radius:10px;padding:8px;box-shadow:0 6px 24px rgba(60,40,10,.12);position:relative}
+.mus{width:100%;max-width:100%;overflow:hidden;display:flex;justify-content:center;gap:14px;flex-direction:row-reverse;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.mus-pg{flex:1 1 0;min-width:0;max-width:560px;overflow:hidden;background:#FFFCF2;color:#1d1a16;border-radius:10px;padding:8px;box-shadow:0 6px 24px rgba(60,40,10,.12);position:relative}
 .mus-pg::before{content:'';position:absolute;inset:5px;border:1.5px solid #C8A867;border-radius:6px;pointer-events:none;box-shadow:inset 0 0 0 3px #FFFCF2,inset 0 0 0 4.5px #E3CF9F}
 .mus-hd{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#8A6D35;padding:8px 14px 2px;direction:ltr}
 .mus-b{padding:4px 12px 2px;font-size:20px}
 .mus-ln{display:flex;justify-content:space-between;align-items:center;direction:rtl;white-space:nowrap;line-height:1.95;height:1.95em}
 .mus-ln.c,.mus-b.cen .mus-ln{justify-content:center;gap:.25em}
 .mus-ln>span{display:inline-block}
+.mus-ln>.mus-shf{display:flex;justify-content:center;align-items:center;text-align:center}
 .mus-ln.sh{justify-content:center}
 .mus-shf{display:inline-flex;align-items:center;justify-content:center;width:100%;height:1.6em;border:1.5px solid #C8A867;border-radius:8px;background:linear-gradient(90deg,#F3E6C4,#FFF8E6 30%,#FFF8E6 70%,#F3E6C4);font-size:.95em;box-shadow:inset 0 0 0 2px #FFFCF2,inset 0 0 0 3px #E3CF9F}
 .mus-ft{text-align:center;font-size:13px;font-weight:800;color:#8A6D35;padding:0 0 6px}
@@ -744,7 +746,7 @@ html.appwin #nav{top:40px}
 
 <script>
 "use strict";
-const APP_VER='v2026.12.17-3';
+const APP_VER='v2026.12.17-4';
 const SA=/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const APP_URL='https://muhammadyuldoshew-lgtm.github.io/odatlar/';
 /* ---------- constants ---------- */
@@ -2203,7 +2205,7 @@ function qPageHtml(d){const p=d.page,cen=p<=2;const sur=d.surahs[d.surahs.length
 async function qMusLoad(pair){const key=pair.join(',');if(MS.loading===key)return;MS.loading=key;MS.err=null;
   try{const ps=await qcfPages(pair.concat(pair[pair.length-1]<604?[pair[pair.length-1]+1]:[]));ps.forEach(d=>MS.data[d.page]={ok:1,d});MS.loading=null;if(UI.tab==='quran'&&UI.qview==='mushaf')render()}
   catch(e){MS.loading=null;MS.err=SA?L("Internetga ulanib bo'lmadi. Bir marta ochilgan suralar keyin internetsiz ham o'qiladi."):L("Qur'on bo'limi GitHub'dagi ilovada ishlaydi (Claude ichida tashqi manbalarga ulanish yopiq).");if(UI.tab==='quran')render()}}
-function qMusFit(){document.querySelectorAll('.mus-pg').forEach(pg=>{const b=pg.querySelector('.mus-b');if(!b)return;b.style.fontSize='20px';const W=b.clientWidth;let mx=0;
+function qMusFit(){document.querySelectorAll('.mus-pg').forEach(pg=>{const b=pg.querySelector('.mus-b');if(!b)return;b.style.fontSize='20px';const cs=getComputedStyle(b),W=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let mx=0;
   b.querySelectorAll('.mus-ln:not(.c):not(.sh)').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s)});
   if(!mx)b.querySelectorAll('.mus-ln').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s*1.25)});
   if(mx)b.style.fontSize=(20*W/mx*.985).toFixed(2)+'px'})}
