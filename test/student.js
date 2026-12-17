@@ -6,6 +6,10 @@ const T={load:['Loading…','Yuklanmoqda…','Загрузка…'],enterT:['Ent
  choose:['Choose an answer.','Variantni tanlang.','Выберите вариант.'],sign:['Choose <, ≤, > or ≥.','Belgini tanlang.','Выберите знак.'],fill:['Fill in the answer.','Javobni to‘liq yozing.','Введите ответ полностью.'],nosave:['Not saved. Check the internet and press again.','Saqlanmadi. Internetni tekshirib, qayta bosing.','Не сохранилось. Проверьте интернет и нажмите ещё раз.'],
  done:['Test finished','Test tugadi. Javoblaringiz saqlandi.','Тест завершён. Ваши ответы сохранены.'],noload:['Could not load. Refresh the page.','Javoblarni o‘qib bo‘lmadi. Sahifani yangilang.','Не удалось загрузить ответы. Обновите страницу.'],lost:['Connection lost. Refresh the page.','Aloqa uzildi. Sahifani yangilang.','Связь прервалась. Обновите страницу.'],
  fs:['The test runs full screen. If you leave the page, your teacher sees it, and on the 3rd time the test stops.','Test to‘liq ekranda ishlaydi. Sahifadan chiqsangiz, ustozingiz ko‘radi, 3-martasida test to‘xtaydi.','Тест идёт на весь экран. Если вы выйдете со страницы, учитель это увидит, а на 3-й раз тест остановится.'],ai:['No AI, phone, other websites or screenshots. This link works on one device only.','AI, telefon, boshqa saytlar va skrinshot mumkin emas. Havola faqat bitta qurilmada ishlaydi.','Нельзя пользоваться ИИ, телефоном, другими сайтами и скриншотами. Ссылка работает только на одном устройстве.'],
+ guest:['','Havolani Chrome’ning «Mehmon» (Guest) oynasida oching. Kengaytmalar mumkin emas: birortasi sahifaga aralashsa, test to‘xtaydi.','Откройте ссылку в гостевом окне Chrome (Гость). Расширения запрещены: если одно из них вмешается в страницу, тест остановится.'],
+ gate:['','Brauzeringizdagi kengaytma sahifaga aralashyapti. Chrome’da o‘ng yuqoridagi profil belgisini bosing, «Mehmon» (Guest) ni tanlang va havolani o‘sha oynada oching.','Расширение браузера вмешивается в страницу. В Chrome нажмите на значок профиля справа вверху, выберите «Гость» и откройте ссылку в этом окне.'],
+ ext:['Another program touched the test page. Your teacher has been told.','Test sahifasiga boshqa dastur aralashdi. Ustozingizga xabar berildi.','В страницу теста вмешалась другая программа. Учителю сообщено.'],
+ lockx:['An extension or another program touched the test page. Call your teacher. To go on, open your link in a Chrome Guest window.','Test sahifasiga kengaytma yoki boshqa dastur aralashdi. Ustozingizni chaqiring. Davom etish uchun havolangizni Chrome’ning «Mehmon» (Guest) oynasida oching.','В страницу теста вмешалось расширение или другая программа. Позовите учителя. Чтобы продолжить, откройте свою ссылку в гостевом окне Chrome (Гость).'],
  noai:['','Nazoratdagi imtihon, AI yordami taqiqlangan.','Контрольный экзамен, помощь ИИ запрещена.'],
  covT:['The problem is hidden','Misol yashirildi','Задача скрыта'],cov:['You left the test page. Your teacher can see this.','Siz test sahifasidan chiqdingiz. Ustozingiz buni ko‘rib turibdi.','Вы вышли со страницы теста. Учитель это видит.'],covB:['Back to the test','Testga qaytish','Вернуться к тесту'],cont:['Press to go on in full screen.','To‘liq ekranda davom etish uchun bosing.','Нажмите, чтобы продолжить на весь экран.'],
  nofs:['Full screen did not open. Close AI extensions and other windows, then press the button again. If it does not help, call your teacher.','To‘liq ekran ochilmadi. AI kengaytmalari va boshqa oynalarni yopib, tugmani yana bosing. Yordam bermasa, ustozingizni chaqiring.','Полный экран не открылся. Закройте ИИ-расширения и другие окна и нажмите кнопку ещё раз. Если не поможет, позовите учителя.'],
@@ -46,26 +50,27 @@ function words(){const l=lang();document.documentElement.lang=l;
  for(const b of document.querySelectorAll('#lang [data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l);
  for(const e of document.querySelectorAll('#stu [data-t]'))e.textContent=loc(e.dataset.t);for(const e of document.querySelectorAll('#stu [data-t2]'))e.textContent=t2(e.dataset.t2);
  $('code').setAttribute('aria-label',t2('codeL'));cerr($('codeerr').dataset.k||'');Theme.apply();if(!$('cover').hidden)Guard.text();if(!$('net').hidden)$('net').textContent=t2('net');
- if(!S)return;$('hello').textContent=$('whello').textContent=S.student;rules();for(const e of document.querySelectorAll('[data-g]'))e.hidden=!S.guard;Guard.mark();$('start').textContent=t2('start');
+ if(!S)return;$('hello').textContent=$('whello').textContent=S.student;rules();for(const e of document.querySelectorAll('[data-g]'))e.hidden=!S.guard;Guard.mark();const lk=ALIEN.includes(S.why)?'lockx':'lock';$('lockE').textContent=T[lk][0];$('lockL').textContent=loc(lk);$('start').textContent=t2('start');
  if(n&&S.q){head();const p=S.q;if(p.c)document.querySelectorAll('#fields .opt>span').forEach((e,i)=>e.innerHTML=optS(p.c[i]));const a=$('fields').querySelector('[data-a]');if(a)a.textContent=t2('answer');
-  $('hint').textContent=`${t2('frac')}: 3/4.  ${t2('mixed')}: 2 3/4.`;$('err').textContent='';tick()}}
+  $('hint').textContent=`${t2('frac')}: 3/4.  ${t2('mixed')}: 2 3/4.`;$('err').textContent='';tick();Watch.own()}}
 Theme.label=d=>loc(d?'light':'dark');
 const head=()=>{const p=S.q;$('q').innerHTML=`<p class="en"><b>${n}.</b> ${rich(p.en)}</p><p class="dim" lang="${lang()}">${rich(p[lang()]||p.uz)}</p>${p.tex?`<div id="tex">${K(R`\displaystyle `+p.tex)}</div>`:''}`};
-function ask(){const p=S.q;if(!p)return;n=S.n;rel='';paste=0;last=null;$('err').textContent='';part('quiz');
+function ask(){const p=S.q;if(!p)return;n=S.n;Watch.real=null;rel='';paste=0;last=null;$('err').textContent='';part('quiz');
  $('fields').className=p.c?'mc':'';for(const i of['pv','keys','hint'])show(i,!p.c);
  if(p.c)$('fields').innerHTML=p.c.map((t,i)=>`<label class="opt"><input type="radio" name="opt" value="${i}"><b>${AZ[i]}</b><span>${optS(t)}</span></label>`).join('');
  else{$('fields').innerHTML=(p.f[0].rel?`<div class="f"><span>${K(p.f[0].v)}</span><span class="rel">${['<','≤','>','≥'].map(r=>`<button type="button" data-r="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('')}</span><input id="a1" aria-label="Number" spellcheck="false" autocomplete="off"></div>`
    :p.f.map((f,i)=>`<div class="f ${f.s?'s':''}"><label for="a${i}" ${f.l?'':'data-a'}>${f.l?K(f.l):esc(t2('answer'))}</label><input id="a${i}" spellcheck="false" autocapitalize="off" autocomplete="off"></div>`).join(''));
   $('keys').innerHTML=['/','−'].map(k=>`<button type="button" data-k="${k}" aria-label="${k}">${k==='/'?'a/b':k}</button>`).join('');last=$('fields').querySelector('input');pv()}
- words();scrollTo(0,0);if(matchMedia('(pointer:fine)').matches)(last||$('quiz')).focus({preventScroll:true})}
+ words();scrollTo(0,0);if(matchMedia('(pointer:fine)').matches)(last||$('quiz')).focus({preventScroll:true});Watch.own()}
 const pickd=()=>$('fields').querySelector('input[name=opt]:checked');
 const vals=()=>{const p=S.q;if(p.c)return[pickd()?AZ[+pickd().value]:''];return p.f[0].rel?[rel,$('a1').value.trim()]:p.f.map((_,i)=>$('a'+i).value.trim())};
 const pv=()=>{if(S.q.c)return;const a=vals();$('pv').innerHTML=a.some(x=>x&&x!==rel)?K(texA(S.q,a.map((x,i)=>x||(S.q.f[0].rel&&!i?'':'?')))):''};
 $('fields').addEventListener('input',pv);$('fields').addEventListener('focusin',e=>{if(e.target.matches('input'))last=e.target});$('fields').addEventListener('paste',()=>paste++);
 $('fields').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rel=b.dataset.r;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);pv();$('a1').focus()});
-$('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!last)return;last.setRangeText(b.dataset.k,last.selectionStart,last.selectionEnd,'end');last.focus();pv()});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!last)return;last.setRangeText(b.dataset.k,last.selectionStart,last.selectionEnd,'end');last.focus();Watch.keep();pv()});
 async function submit(skip){if(busy||!S?.q)return;const a=skip?[]:vals();
  if(!skip&&a.some(x=>!x)){$('err').textContent=t2(S.q.c?'choose':S.q.f[0].rel&&!rel?'sign':'fill');return}
+ if(!skip&&Watch.forged()){Guard.alien('bot','value');return}
  busy=true;$('send').disabled=$('skip').disabled=true;$('err').textContent='';const my=++seq;clearTimeout(timer);
  try{const s=await rpc('mt2_answer',{p_code:code,p_dev:dev_,p_n:n,p_a:a.map(x=>x.slice(0,80)),p_c:S.q.c&&!skip?+pickd().value:null,p_skip:!!skip,p_paste:paste},8,()=>net(false));if(my===seq&&s){net(true);take(s);render()}}
  catch{$('err').textContent=t2('nosave')}
@@ -84,18 +89,50 @@ const canFull=()=>!S?.nofs&&!!document.documentElement.requestFullscreen&&matchM
 const Guard={active:false,out:false,quiet:0,t:0,pend:[],busy:false,
  on(){if(!S.guard){Guard.off();return}if(S.nofs&&!Guard.out&&!$('cover').hidden)Guard.clear();if(Guard.active)return;Guard.active=true;if(canFull()&&!document.fullscreenElement&&!Guard.entering)Guard.failed?Guard.nofs():Guard.cover('cont')},
  nofs(){if(!Guard.told){Guard.told=true;Guard.push('nofull')}Guard.cover('nofs')},
- off(){Guard.active=false;Guard.out=false;clearTimeout(Guard.t);show('cover',false);$('quiz').inert=false;if(document.fullscreenElement&&(!S||S.finished||S.other||!S.started))document.exitFullscreen().catch(()=>{})},
+ off(){Guard.active=false;Guard.out=Guard.hit=false;clearTimeout(Guard.t);show('cover',false);$('quiz').inert=false;if(document.fullscreenElement&&(!S||S.finished||S.other||!S.started))document.exitFullscreen().catch(()=>{})},
  async full(){if(!S?.guard||!canFull()||document.fullscreenElement)return true;Guard.quiet=Date.now()+2000;Guard.entering=true;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});Guard.failed=false;return true}catch{Guard.failed=true;return false}finally{Guard.entering=false;Guard.quiet=Date.now()+1500}},
- cover(k){$('cover').dataset.k=k;show('cover',true);$('quiz').inert=true;Guard.text()},
- text(){const k=$('cover').dataset.k||'cov';$('covT').textContent=t2(k==='cov'?'covT':'covB');$('covE').textContent=T[k][0];$('covL').textContent=loc(k);$('covB').textContent=t2('covB');$('covN').textContent=k==='cov'&&S?.leaves?`${S.leaves} / 3`:''},
+ cover(k){if(Guard.hit)k='ext';$('cover').dataset.k=k;show('cover',true);$('quiz').inert=true;Guard.text()},
+ text(){const k=$('cover').dataset.k||'cov';$('covT').textContent=t2(k==='cov'||k==='ext'?'covT':'covB');$('covB').hidden=k==='ext';$('covE').textContent=T[k][0];$('covL').textContent=loc(k);$('covB').textContent=t2('covB');$('covN').textContent=k==='cov'&&S?.leaves?`${S.leaves} / 3`:''},
  leave(kind){if(!Guard.active||Date.now()<Guard.quiet)return;const first=!Guard.out;Guard.cover('cov');if(!first)return;Guard.out=true;clearTimeout(Guard.t);
   const send=()=>{Guard.sent=true;Guard.push(kind)};Guard.sent=false;if(kind==='leave'&&!document.hidden)Guard.t=setTimeout(()=>{if(Guard.out&&!document.hasFocus())send();else if(Guard.out){Guard.out=false;Guard.clear()}},700);else send()},
- clear(){if(!canFull()||document.fullscreenElement){show('cover',false);$('quiz').inert=false;last?.focus?.({preventScroll:true})}else Guard.cover('cont')},
+ clear(){if(Guard.hit)return;if(!canFull()||document.fullscreenElement){show('cover',false);$('quiz').inert=false;last?.focus?.({preventScroll:true})}else Guard.cover('cont')},
  async back(){if(Guard.active&&!await Guard.full()){if(Guard.out&&Guard.sent)Guard.push('back');Guard.out=false;Guard.nofs();return}if(Guard.out){Guard.out=false;clearTimeout(Guard.t);if(Guard.sent)Guard.push('back')}Guard.clear()},
+ /* An extension, a side panel or a script that answers instead of the student: hide the problem, the server stops the test at once. */
+ alien(kind,note){if(!Guard.active||Guard.hit||S.extok)return;Guard.hit=true;Guard.cover('ext');Guard.push(kind+(note?':'+note:''))},
  push(k){Guard.pend.push(k);Guard.flush()},
  async flush(){if(Guard.busy)return;Guard.busy=true;while(Guard.pend.length){try{const my=seq;const s=await rpc('mt2_event',{p_code:code,p_dev:dev_,p_kind:Guard.pend[0]},4,()=>net(false));Guard.pend.shift();net(true);if(s&&my===seq&&!busy){const q=S?.q;take(s);if(q&&s.q&&s.n===n){S.q=q;Guard.text()}else render()}}catch{await new Promise(r=>setTimeout(r,3000))}}Guard.busy=false},
  mark(){const t=`EXAM · NO AI HELP · IMTIHON · AI MUMKIN EMAS · ${S?.student||''}`,x=s=>s.replace(/[&<>"']/g,'');
   $('quiz').style.setProperty('--wm',S?.guard?`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='680' height='190'><text x='16' y='100' transform='rotate(-9 340 95)' font-family='sans-serif' font-size='17' font-weight='600' fill='#7d86ad' fill-opacity='.2'>${x(t)}</text></svg>`)}")`:'none')}};
+/* What belongs to this page is known exactly, so anything else in it was put there by an extension. */
+const ALIEN=['ext','panel','bot'];
+const Watch={base:new WeakSet([...document.querySelectorAll('main,main *')]),zones:['q','fields','pv','bar','keys','clock','theme'].map($),real:null,gate:false,since:0,
+ name:e=>(e.tagName.toLowerCase()+(e.id?'#'+e.id:typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/)[0]:'')).slice(0,60),
+ mine(e){const u=String(e.src||e.href||'');if(/^https?:\/\/[\w.-]*kaspersky-labs\.com\//.test(u))return true;
+  if(e.parentNode===document.head)return/^(META|TITLE)$/.test(e.tagName)||(e.tagName==='LINK'&&/^(data:|https:\/\/fonts\.googleapis\.com\/)/.test(u))||(/^(LINK|SCRIPT)$/.test(e.tagName)&&(u?new URL(u).origin===location.origin:e.textContent.startsWith("try{const t=localStorage")));
+  if(e.parentNode===document.body)return e.tagName==='MAIN'||(e.tagName==='SCRIPT'&&!!e.src&&new URL(e.src).origin===location.origin);
+  return e===document.head||e===document.body},
+ found(){const L=[...document.documentElement.children,...document.head.children,...document.body.children].filter(e=>!Watch.mine(e));
+  for(const e of document.querySelectorAll('main *'))if(!Watch.base.has(e)&&!Watch.zones.some(z=>z.contains(e)&&z!==e))L.push(e);
+  for(const e of document.querySelectorAll('#pv>:not([class^=katex]),#bar>:not(i),#clock>:not(b,span),#theme>:not(svg),#keys>:not(button)'))L.push(e);
+  /* Answers shown through added styles, without any new element. */
+  if(!L.length)for(const e of[document.documentElement,document.body,document.querySelector('main'),$('q'),$('fields'),...document.querySelectorAll('.opt,.opt>*')])for(const x of['::before','::after'])if(!/^(none|normal)$/.test(getComputedStyle(e,x).content)){Watch.css=1;L.push(document.createElement('style'));return L}
+  return L},
+ marks:()=>[...document.documentElement.attributes].filter(a=>!/^(lang|translate|data-theme)$/.test(a.name)).concat([...document.body.attributes]),
+ sweep(){if(!S?.guard||S.extok){Watch.gated(false);return}
+  if(!S.started){const L=Watch.found(),m=Watch.marks();Watch.gated(S.open&&(L.length||m.length)>0);if(Watch.gate&&!Watch.said){Watch.said=true;Guard.push('ext0:'+(L[0]?Watch.name(L[0]):m[0].name))}return}
+  if(!Guard.active)return;const L=Watch.found();if(L.length){const t=Watch.name(L[0]);for(const e of L)e.remove();Guard.alien('ext',t);return}
+  /* Full screen with a narrower page: a side panel or developer tools share the screen. Zoom does not change the ratio. */
+  if(document.fullscreenElement&&!document.hidden&&Date.now()>Guard.quiet+1500){const r=innerWidth/innerHeight/(screen.width/screen.height);if(r<.93||r>1.18){if(!Watch.since)Watch.since=Date.now();else if(Date.now()-Watch.since>900){Watch.since=0;Guard.alien('panel',innerWidth+'x'+innerHeight+'/'+screen.width+'x'+screen.height)}}else Watch.since=0}else Watch.since=0},
+ gated(v){Watch.gate=!!v;if($('gate').hidden===!!v){show('gate',v);show('start',!v)}},
+ own(){Watch.zone.takeRecords();Watch.keep()},
+ keep(){if(!S?.q||!$('fields').firstChild)return;Watch.real=S.q.c?(pickd()?.value??''):vals().join('\n')},
+ forged(){const v=S.q.c?(pickd()?.value??''):vals().join('\n');return Guard.active&&!S.extok&&v!==Watch.real}};
+/* The problem and the answer choices never change by themselves between two of our own drawings. */
+Watch.zone=new MutationObserver(R=>{const r=R.find(r=>r.type!=='attributes'||!/^(aria-pressed|value|disabled)$/.test(r.attributeName));if(r&&n&&S?.guard)Guard.alien('ext','misol '+(r.addedNodes[0]?.tagName?Watch.name(r.addedNodes[0]):r.type))});
+for(const z of['q','fields'])Watch.zone.observe($(z),{subtree:true,childList:true,characterData:true,attributes:true});
+new MutationObserver(()=>Watch.sweep()).observe(document.documentElement,{childList:true,subtree:true});setInterval(Watch.sweep,500);
+for(const k of['click','input','change','keydown'])addEventListener(k,e=>{if(!e.isTrusted&&Guard.active&&!S.extok&&$('quiz').contains(e.target)){e.stopImmediatePropagation();e.preventDefault();Guard.alien('bot',k)}},true);
+for(const k of['input','change','click'])$('fields').addEventListener(k,e=>{if(e.isTrusted)Watch.keep()});
 $('covB').addEventListener('click',()=>Guard.back());
 /* A quick reload is not leaving. A page that was closed for more than 10 seconds is. */
 addEventListener('beforeunload',()=>{Guard.quiet=Date.now()+3000});
