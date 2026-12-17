@@ -570,6 +570,21 @@ html.noemo .nm-ring .ic{display:none}html.noemo .nm-ring .pc{display:flex;positi
 .mp-b{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.mp-b button{height:36px;border-radius:18px;border:0;background:var(--surface2);color:var(--text);font:inherit;font-weight:800;font-size:13px;padding:0 12px;cursor:pointer}.mp-b button.ok{color:var(--ok)}.mp-b button.on{background:rgba(var(--arg),.18)}
 .q-jz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.q-jz button{height:40px;border-radius:12px;border:0;background:var(--surface2);color:var(--text);font:inherit;font-weight:800;cursor:pointer}
 @media (min-width:900px){.mus-pop{bottom:20px}}
+
+.mus.mus-sc{display:flex;flex-direction:row;justify-content:flex-start;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -16px;width:auto;max-width:none;touch-action:pan-x pan-y;-webkit-touch-callout:none}
+.mus.mus-sc::-webkit-scrollbar{display:none}
+.mus-sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center;align-items:flex-start;gap:14px;padding:0 16px;box-sizing:border-box;min-width:0}
+.mus-sl .q-load{width:100%;min-height:60vh}
+.mus-ln{height:var(--lh,1.95em);line-height:var(--lh,1.95em)}
+.mus-hd .pn{display:none}
+html.qfull #nav,html.qfull .q-top,html.qfull .q-tools,html.qfull .seg.qh,html.qfull .mus-nav{display:none!important}
+html.qfull #view{position:fixed!important;inset:0!important;z-index:20;max-width:none!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;overflow:hidden!important}
+html.qfull .mus.mus-sc{margin:0;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+html.qfull .mus-sl{padding:0 6px;align-items:stretch}
+html.qfull .mus-pg{max-width:620px;height:100%;box-shadow:none;display:flex;flex-direction:column;justify-content:space-between}
+html.qfull .mus-hd .pn{display:inline}
+html.qfull .q-bar{bottom:calc(14px + env(safe-area-inset-bottom))}html.qfull .mus-pop{bottom:calc(14px + env(safe-area-inset-bottom))}
+@media (min-width:900px){html.qfull .q-side,html.qfull aside{display:none}}
 /* more page */
 .mhead{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:10px}
 .mhead h1{font-size:28px;font-weight:900;margin:0;letter-spacing:-.5px}
@@ -746,7 +761,7 @@ html.appwin #nav{top:40px}
 
 <script>
 "use strict";
-const APP_VER='v2026.12.17-4';
+const APP_VER='v2026.12.17-5';
 const SA=/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const APP_URL='https://muhammadyuldoshew-lgtm.github.io/odatlar/';
 /* ---------- constants ---------- */
@@ -949,6 +964,7 @@ function render(){
   trDom($('#view'));trDom($('#nav'));if(!emoOn())stripEmo($('#view'));
   if(UI.tab==='ibodat'&&S.ib.sub==='qibla'){_qht='';qRotate();qHint()}
   if(UI.tab==='quran'&&UI.qn)setTimeout(qAfter,0);
+  if((UI.tab!=='quran'||!UI.qn||UI.qview!=='mushaf')&&UI.qfull)qFullSet(false);
 }
 function renderSheet(){
   const w=$('#sheet-wrap');
@@ -2186,31 +2202,51 @@ function vQRead(){const n=UI.qn,c=qCfg();UI.qview=UI.qview||c.view||'mushaf';if(
 const MS={p:0,data:{},since:0};
 function qSpread(){return window.innerWidth>=900}
 function qPair(p){if(!qSpread())return [p];const a=p%2?p:p-1;return a+1<=604?[a,a+1]:[a]}
-function vMushaf(hide){const c=qCfg();if(!UI.qp)UI.qp=QCH[(UI.qn||1)-1][0];const p=UI.qp,pair=qPair(p);
-  const ready=pair.every(x=>MS.data[x]&&MS.data[x].ok);if(!ready)qMusLoad(pair);
-  const pd=ready?MS.data[pair[0]].d:null,sur=pd?pd.surahs[pd.surahs.length-1].id:UI.qn;
+function qWin(p){const out=[];if(qSpread()){const a=qPair(p)[0];for(let k=-2;k<=2;k++){const x=a+2*k;if(x>=1&&x<=604)out.push(qPair(x))}}else for(let k=-2;k<=2;k++){const x=p+k;if(x>=1&&x<=604)out.push([x])}return out}
+function qSlideHtml(pair){const ok=pair.every(x=>MS.data[x]&&MS.data[x].ok);return `<div class="mus-sl" data-p="${pair[0]}">${ok?pair.map(x=>qPageHtml(MS.data[x].d)).join(''):`<div class="q-load"><span class="spin"></span></div>`}</div>`}
+function vMushaf(hide){if(!UI.qp)UI.qp=QCH[(UI.qn||1)-1][0];const p=UI.qp,pair=qPair(p);
+  const win=qWin(p),need=win.flat().filter(x=>!(MS.data[x]&&MS.data[x].ok));if(need.length)qMusLoad(need);
+  const pd=MS.data[pair[0]]&&MS.data[pair[0]].d,sur=pd?pd.surahs[pd.surahs.length-1].id:UI.qn;
   let html=`<div class="q-top"><button class="iconbtn" data-act="qback" aria-label="Orqaga">‹</button><div class="t"><b>${esc(qName(sur||UI.qn))}</b><small>${esc(L('{0}-bet',p))} · ${esc(L('{0}-pora',pageJuz(p)))}</small></div><button class="iconbtn" data-act="qset" aria-label="Sozlamalar">${ICON.gear}</button></div>`+qToolsHtml(hide);
-  if(!ready)return html+(MS.err?`<div class="box hint">${esc(MS.err)}</div>`:`<div class="q-load"><span class="spin"></span>${esc(L('Yuklanmoqda…'))}</div>`);
-  html+=`<div class="mus ${pair.length>1?'two':''} q-read qhide${hide}" id="mus" data-notr data-emo-keep>`+[...pair].reverse().reverse().map(x=>qPageHtml(MS.data[x].d)).join('')+`</div>`;
+  if(MS.err&&!pd)return html+`<div class="box hint">${esc(MS.err)}</div>`;
+  html+=`<div class="mus mus-sc q-read qhide${hide} ${pair.length>1?'two':''}" id="mus" dir="rtl" data-notr data-emo-keep>`+win.map(qSlideHtml).join('')+`</div>`;
   html+=`<div class="mus-nav"><button data-act="qpg" data-d="1" ${pair[pair.length-1]>=604?'disabled':''}>‹ ${esc(L('Keyingi'))}</button><button class="pgno" data-act="qpgjump">${pair.join('–')} / 604</button><button data-act="qpg" data-d="-1" ${pair[0]<=1?'disabled':''}>${esc(L('Oldingi'))} ›</button></div>`;
   html+=`<div class="mus-pop" id="muspop"></div>`;
   return html+qBarHtml()}
+function qMusRebuild(){const m=$('#mus');if(!m)return;const win=qWin(UI.qp);const need=win.flat().filter(x=>!(MS.data[x]&&MS.data[x].ok));if(need.length)qMusLoad(need);
+  m.innerHTML=win.map(qSlideHtml).join('');qMusFit();qMusCenter();qMusInfo();if(UI.qsel)qMusSel(UI.qsel);qHL();if(QR.on&&QR.buf)qRecAlign()}
+function qMusCenter(smooth){const m=$('#mus');if(!m)return;const a=qPair(UI.qp)[0];const sl=m.querySelector(`.mus-sl[data-p="${a}"]`);if(!sl)return;MS.lock=true;
+  const d=sl.getBoundingClientRect().left-m.getBoundingClientRect().left;m.scrollTo({left:m.scrollLeft+d,behavior:smooth?'smooth':'instant'});setTimeout(()=>{MS.lock=false},smooth?450:60)}
+function qMusInfo(){const p=UI.qp,pair=qPair(p),pd=MS.data[pair[0]]&&MS.data[pair[0]].d;const t=$('.q-top .t');if(t&&pd){const sur=pd.surahs[pd.surahs.length-1].id;t.innerHTML=`<b>${esc(qName(sur))}</b><small>${esc(L('{0}-bet',p))} · ${esc(L('{0}-pora',pageJuz(p)))}</small>`}
+  const pg=$('.mus-nav .pgno');if(pg)pg.textContent=pair.join('–')+' / 604';document.querySelectorAll('.mus-nav [data-act=qpg]').forEach(b=>{b.disabled=+b.dataset.d>0?pair[pair.length-1]>=604:pair[0]<=1})}
+function qMusSettle(){const m=$('#mus');if(!m||MS.lock)return;const r=m.getBoundingClientRect();let best=null,bd=1e9;m.querySelectorAll('.mus-sl').forEach(sl=>{const d=Math.abs(sl.getBoundingClientRect().left-r.left);if(d<bd){bd=d;best=sl}});
+  if(!best)return;const np=+best.dataset.p,cur=qPair(UI.qp)[0];if(np===cur)return;const fwd=np>cur;const pair=qPair(UI.qp);if(fwd&&Date.now()-MS.since>6000)pair.forEach(qMarkPage);
+  qMusSel(null);UI.qp=np;MS.since=Date.now();MS.sinceP=np;const pd=MS.data[np]&&MS.data[np].d;if(pd&&!QA.on){const sid=pd.surahs[pd.surahs.length-1].id;if(sid!==UI.qn)UI.qn=sid}
+  const w=pd&&pd.lines.flatMap(l=>l.words).find(w=>w.verse_key);if(w){S.ib.qm.last=w.verse_key.split(':').map(Number);touch('ibodat')}qMusRebuild()}
+function qFullSet(on){const was=!!UI.qfull;UI.qfull=on;document.documentElement.classList.toggle('qfull',!!on);if(on)qMusSel(null);if(was===!!on||!$('#mus'))return;const fix=()=>{qMusFit();qMusCenter()};requestAnimationFrame(()=>requestAnimationFrame(fix));setTimeout(fix,250)}
 function qPageHtml(d){const p=d.page,cen=p<=2;const sur=d.surahs[d.surahs.length-1];
-  let h=`<div class="mus-pg" data-p="${p}"><div class="mus-hd"><span>${esc(L('{0}-pora',pageJuz(p)))}</span><span>${esc(qName(sur.id))}</span></div><div class="mus-b ${cen?'cen':''}">`;
+  let h=`<div class="mus-pg" data-p="${p}"><div class="mus-hd"><span>${esc(L('{0}-pora',pageJuz(p)))}</span><span class="pn">${esc(L('{0}-bet',p))}</span><span>${esc(qName(sur.id))}</span></div><div class="mus-b ${cen?'cen':''}">`;
   for(const ln of d.lines){const w0=ln.words[0]||{};
     if(w0.type==='surah_header'){h+=`<div class="mus-ln sh"><span class="mus-shf"><span style="font-family:QCF4_QBSML">${w0.char}</span></span></div>`;continue}
     if(w0.type==='bismillah'){h+=`<div class="mus-ln c"><span style="font-family:${w0.font}">${w0.char}</span></div>`;continue}
     h+=`<div class="mus-ln ${cen?'c':''}">`+ln.words.map(w=>{const [ss,aa]=(w.verse_key||'0:0').split(':').map(Number);return qWordHtml({c:w.char,f:w.font,t:w.text,ty:w.type,pos:w.position},ss,aa)}).join('')+`</div>`}
   return h+`</div><div class="mus-ft">${arNum(p)}</div></div>`}
 async function qMusLoad(pair){const key=pair.join(',');if(MS.loading===key)return;MS.loading=key;MS.err=null;
-  try{const ps=await qcfPages(pair.concat(pair[pair.length-1]<604?[pair[pair.length-1]+1]:[]));ps.forEach(d=>MS.data[d.page]={ok:1,d});MS.loading=null;if(UI.tab==='quran'&&UI.qview==='mushaf')render()}
+  try{const ps=await qcfPages(pair);ps.forEach(d=>MS.data[d.page]={ok:1,d});MS.loading=null;if(UI.tab==='quran'&&UI.qview==='mushaf'){if($('#mus'))qMusRebuild();else render()}}
   catch(e){MS.loading=null;MS.err=SA?L("Internetga ulanib bo'lmadi. Bir marta ochilgan suralar keyin internetsiz ham o'qiladi."):L("Qur'on bo'limi GitHub'dagi ilovada ishlaydi (Claude ichida tashqi manbalarga ulanish yopiq).");if(UI.tab==='quran')render()}}
-function qMusFit(){document.querySelectorAll('.mus-pg').forEach(pg=>{const b=pg.querySelector('.mus-b');if(!b)return;b.style.fontSize='20px';const cs=getComputedStyle(b),W=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let mx=0;
-  b.querySelectorAll('.mus-ln:not(.c):not(.sh)').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s)});
-  if(!mx)b.querySelectorAll('.mus-ln').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s*1.25)});
-  if(mx)b.style.fontSize=(20*W/mx*.985).toFixed(2)+'px'})}
-function qTurn(d){const pair=qPair(UI.qp);if(d>0&&Date.now()-MS.since>6000)pair.forEach(qMarkPage);const np=d>0?pair[pair.length-1]+1:pair[0]-1;if(np<1||np>604)return;qMusSel(null);UI.qp=np;
-  const pd=MS.data[np]&&MS.data[np].d;if(pd){const s=pd.surahs[pd.surahs.length-1].id;if(s!==UI.qn&&!QA.on){UI.qn=s}}render();$('#view').scrollTop=0}
+function qMusFit(){const m=$('#mus');if(!m)return;const full=document.documentElement.classList.contains('qfull');MS.nat=MS.nat||{};
+  m.querySelectorAll('.mus-pg').forEach(pg=>{const b=pg.querySelector('.mus-b');if(!b)return;pg.style.maxWidth='';const p=pg.dataset.p;let mx=MS.nat[p];
+    if(!mx){b.style.fontSize='20px';mx=0;b.querySelectorAll('.mus-ln:not(.c):not(.sh)').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s)});
+      if(!mx)b.querySelectorAll('.mus-ln').forEach(l=>{let s=0;for(const ch of l.children)s+=ch.getBoundingClientRect().width;mx=Math.max(mx,s*1.25)});mx=mx||300;MS.nat[p]=mx}
+    const cs=getComputedStyle(b),padB=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),W=b.clientWidth-padB;let fs=20*W/mx*.985;
+    if(full){const H=m.clientHeight,n=b.querySelectorAll('.mus-ln').length||15,hd=pg.querySelector('.mus-hd'),ft=pg.querySelector('.mus-ft'),pcs=getComputedStyle(pg);
+      const extra=(hd?hd.offsetHeight:0)+(ft?ft.offsetHeight:0)+parseFloat(pcs.paddingTop)+parseFloat(pcs.paddingBottom)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+      const fsH=(H-extra-6)/(n*1.75);if(fsH<fs){fs=fsH;pg.style.maxWidth=(mx*fs/20/.985+padB+parseFloat(pcs.paddingLeft)+parseFloat(pcs.paddingRight)+2).toFixed(0)+'px'}
+      b.style.fontSize=fs.toFixed(2)+'px';const lh=Math.max(fs*1.6,Math.min(fs*2.9,(H-extra-6)/n));b.style.setProperty('--lh',lh.toFixed(1)+'px')}
+    else{b.style.fontSize=fs.toFixed(2)+'px';b.style.removeProperty('--lh')}})}
+function qTurn(d){const m=$('#mus');const cur=qPair(UI.qp);const np=d>0?cur[cur.length-1]+1:cur[0]-1;if(np<1||np>604)return;const a=qPair(np)[0];
+  const sl=m&&m.querySelector(`.mus-sl[data-p="${a}"]`);if(sl){const dd=sl.getBoundingClientRect().left-m.getBoundingClientRect().left;m.scrollTo({left:m.scrollLeft+dd,behavior:'smooth'});return}
+  qMusSel(null);UI.qp=np;render()}
 async function qAyahPage(s,a){if(QS.n===s&&QS.ar&&QS.ar[a-1]&&QS.ar[a-1].p)return QS.ar[a-1].p;const [r0,r1]=QCH[s-1];for(let p=r0;p<=r1;p++){try{const d=await qcfPage(p);if(d.lines.some(l=>l.words.some(w=>w.verse_key===s+':'+a)))return p}catch(e){break}}return r0}
 function qMusSel(vk){document.querySelectorAll('.mus .sel').forEach(e=>e.classList.remove('sel'));const pop=$('#muspop');if(!vk){if(pop)pop.classList.remove('on');UI.qsel=null;return}
   UI.qsel=vk;document.querySelectorAll(`.mus [data-vk="${vk}"],.mus .qe[data-k="${vk}"]`).forEach(e=>e.classList.add('sel'));const [s,a]=vk.split(':').map(Number);const mem=qMem(s,a),bm=S.ib.qm.bm.some(x=>x[0]===s&&x[1]===a);
@@ -2220,7 +2256,13 @@ function qMusSel(vk){document.querySelectorAll('.mus .sel').forEach(e=>e.classLi
 let _qObs=null;
 function qAfter(){if(UI.tab!=='quran'||!UI.qn)return;
   if(UI.qview==='mushaf'){const m=$('#mus');if(!m)return;qMusFit();qHL();qBar();if(UI.qsel)qMusSel(UI.qsel);
-    if(!m._sw){m._sw=1;let x0=0,y0=0;m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});m.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)qTurn(dx>0?1:-1)},{passive:true})}
+    qMusCenter();if(!m._sw){m._sw=1;let to;m.addEventListener('scroll',()=>{clearTimeout(to);to=setTimeout(qMusSettle,110)},{passive:true});
+      let t0=0,x0=0,y0=0,lp=null,moved=false,long=false;
+      m.addEventListener('pointerdown',e=>{t0=Date.now();x0=e.clientX;y0=e.clientY;moved=false;long=false;clearTimeout(lp);const w=e.target.closest('.qw,.qe');lp=setTimeout(()=>{if(moved||!w)return;long=true;const vk=w.dataset.vk||w.dataset.k;if(vk){if(UI.qfull)qFullSet(false);qMusSel(vk);buzz(12)}},450)});
+      m.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0)>10){moved=true;clearTimeout(lp)}});
+      m.addEventListener('pointerup',e=>{clearTimeout(lp);if(moved||long||Date.now()-t0>450)return;const w=e.target.closest('.qw');const hid=!m.classList.contains('qhide0');
+        if(hid&&w){w.classList.toggle('rv');return}if(UI.qsel){qMusSel(null);return}qFullSet(!UI.qfull)});
+      m.addEventListener('contextmenu',e=>e.preventDefault())}
     if(UI.qa){const el=document.querySelector(`.mus [data-vk="${UI.qn}:${UI.qa}"]`);if(el){el.scrollIntoView({block:'center'});qMusSel(UI.qn+':'+UI.qa)}UI.qa=0}
     const pg=MS.data[UI.qp]&&MS.data[UI.qp].d;if(pg){const w=pg.lines.flatMap(l=>l.words).find(w=>w.verse_key);if(w){const [ss,aa]=w.verse_key.split(':').map(Number);const L0=S.ib.qm.last;if(!L0||L0[0]!==ss||L0[1]!==aa){S.ib.qm.last=[ss,aa];touch('ibodat')}}}
     if(!MS.since||MS.sinceP!==UI.qp){MS.since=Date.now();MS.sinceP=UI.qp}if(QR.on&&QR.buf)qRecAlign();return}
@@ -2252,14 +2294,14 @@ Object.assign(ACT,{
   qtab(el){UI.qtab=el.dataset.v;render()},
   async qopen(el){qRecStop();const n=+el.dataset.n,a=+(el.dataset.a||0);UI.qn=n;UI.qa=a;UI.qsel=null;if(el.dataset.h)UI.qhide=+el.dataset.h;else UI.qhide=null;UI.tab='quran';UI.qview=UI.qview||qCfg().view||'mushaf';UI.qp=QCH[n-1][0];
     if(UI.qview==='mushaf'&&a>1){render();UI.qp=await qAyahPage(n,a)}render();$('#view').scrollTop=0;setTimeout(qAfter,40)},
-  qview(el){const v=el.dataset.v;qRecStop();const c=qCfg();c.view=v;touch('ibodat');if(v==='mushaf'){const vis=[...document.querySelectorAll('.qa')].find(e=>e.getBoundingClientRect().top>60);if(vis&&QS.ar){UI.qp=QS.ar[+vis.id.slice(2)].p}else UI.qp=UI.qp||QCH[UI.qn-1][0]}else{const pd=MS.data[UI.qp]&&MS.data[UI.qp].d;const w=pd&&pd.lines.flatMap(l=>l.words).find(w=>w.verse_key&&+w.verse_key.split(':')[0]===UI.qn);UI.qa=w?+w.verse_key.split(':')[1]:0}UI.qview=v;render();$('#view').scrollTop=0},
+  qview(el){const v=el.dataset.v;qRecStop();qFullSet(false);const c=qCfg();c.view=v;touch('ibodat');if(v==='mushaf'){const vis=[...document.querySelectorAll('.qa')].find(e=>e.getBoundingClientRect().top>60);if(vis&&QS.ar){UI.qp=QS.ar[+vis.id.slice(2)].p}else UI.qp=UI.qp||QCH[UI.qn-1][0]}else{const pd=MS.data[UI.qp]&&MS.data[UI.qp].d;const w=pd&&pd.lines.flatMap(l=>l.words).find(w=>w.verse_key&&+w.verse_key.split(':')[0]===UI.qn);UI.qa=w?+w.verse_key.split(':')[1]:0}UI.qview=v;render();$('#view').scrollTop=0},
   qpg(el){qTurn(+el.dataset.d)},
   qpgjump(){UI.sheet={type:'qjump'};render()},
   qjumpgo(el){const p=Math.max(1,Math.min(604,+el.dataset.p||1));UI.sheet=null;qMusSel(null);UI.qp=p;let s=1;for(let i=0;i<114;i++)if(QCH[i][0]<=p)s=i+1;if(!QA.on)UI.qn=s;render();$('#view').scrollTop=0},
   qmsx(){qMusSel(null)},
   qjumpinp(){const v=$('#qjp');ACT.qjumpgo({dataset:{p:v?v.value:1}})},
   async qmplay(el){const s=+el.dataset.s,i=+el.dataset.i;if(QS.n!==s||!QS.ar){UI.qn=s;await qLoad(s,true)}qPlay(i)},
-  qback(){qRecStop();qStopAudio();qMusSel(null);UI.qn=0;UI.qhide=null;render();$('#view').scrollTop=0},
+  qback(){qRecStop();qStopAudio();qMusSel(null);qFullSet(false);UI.qn=0;UI.qhide=null;render();$('#view').scrollTop=0},
   qset(){UI.sheet={type:'qset'};render()},
   qhide(el){UI.qhide=+el.dataset.v;qMusSel(null);const r=$('.q-read');if(r){r.className=r.className.replace(/qhide\d/,'qhide'+UI.qhide);r.querySelectorAll('.qw.rv').forEach(e=>e.classList.remove('rv'))}document.querySelectorAll('[data-act=qhide]').forEach(b=>b.classList.toggle('on',+b.dataset.v===UI.qhide))},
   qrev(el){const ws=document.querySelectorAll(`.q-read .qw[data-vk="${el.dataset.k}"]`),all=[...ws].every(w=>w.classList.contains('rv'));ws.forEach(w=>w.classList.toggle('rv',!all))},
@@ -2280,7 +2322,7 @@ Object.assign(ACT,{
 Object.assign(CHG,{qviewdef(el){qCfg().view=el.value;UI.qview=el.value;touch('ibodat')},qed(el){qCfg().ed=el.value;touch('ibodat');QS.key=''},qrec(el){qCfg().rec=el.value;touch('ibodat');QS.au=null;QS.key=''},qhab(el){qCfg().hab=el.value;touch('ibodat')},qhidedef(el){qCfg().hide=+el.value;UI.qhide=null;touch('ibodat')}});
 INP.qsearch=el=>{UI.qq=el.value;const l=$('#qlist');if(l){l.innerHTML=qListHtml();trDom(l)}};
 
-document.addEventListener('click',e=>{const w=e.target.closest('.q-read .qw');if(!w||e.target.closest('[data-act]'))return;const r=w.closest('.q-read');if(r.classList.contains('qhide0')){if(r.id==='mus')qMusSel(UI.qsel===w.dataset.vk?null:w.dataset.vk)}else w.classList.toggle('rv')});
+document.addEventListener('click',e=>{const w=e.target.closest('.q-read .qw');if(!w||e.target.closest('[data-act]')||w.closest('#mus'))return;const r=w.closest('.q-read');if(!r.classList.contains('qhide0'))w.classList.toggle('rv')});
 window.addEventListener('resize',()=>{if(UI.tab==='quran'&&UI.qview==='mushaf'){clearTimeout(window._qrz);window._qrz=setTimeout(()=>render(),200)}});
 INP.allabel=el=>{if(UI.sheet&&UI.sheet.a)UI.sheet.a.label=el.value.slice(0,40)};
 const prFired=new Set();
