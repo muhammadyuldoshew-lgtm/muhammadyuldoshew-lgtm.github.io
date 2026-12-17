@@ -52,3 +52,4 @@ button.sm{min-height:36px;padding:4px 12px;font-size:14px;font-weight:500}
 #alerts{position:sticky;top:8px;z-index:3;border:2.5px solid var(--red);padding:14px 20px;display:grid;gap:4px;max-height:60vh;overflow:auto;box-shadow:0 8px 28px rgb(20 30 80/.18)}#alerts h2{color:var(--red)}
 .al{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--rule)}.al>div:first-child{flex:1 1 320px}
 #gate{margin:16px 0;padding:14px 16px;border:1px solid var(--red);border-radius:6px;display:grid;gap:6px}
+.sx b.no{font-family:"Golos Text",system-ui,sans-serif}.lead{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;pointer-events:none;white-space:nowrap}

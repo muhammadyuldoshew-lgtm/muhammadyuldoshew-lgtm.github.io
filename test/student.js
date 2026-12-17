@@ -26,11 +26,12 @@ const cerr=k=>{$('codeerr').dataset.k=k;$('codeerr').textContent=k?t2(k):''};
 const net=on=>{show('net',!on);$('net').textContent=on?'':t2('net')};
 
 /* The server decides everything: which problem is next, how much time is left, when the test is over. */
-function take(s){S=s;t0=now();if(s.lang!==srvLang){if(srvLang!==null)picked=null;srvLang=s.lang}}
+function take(s){S=s;K.out=s.guard?'html':'';t0=now();if(s.lang!==srvLang){if(srvLang!==null)picked=null;srvLang=s.lang}}
 async function load(){const my=++seq;try{const s=await rpc('mt2_state',{p_code:code,p_dev:dev_},1);if(my!==seq)return;net(true);if(!s){code='';S=null;if(cs.get())cs.set(null);history.replaceState(null,'',location.pathname);render();cerr('wrong');return}
   cs.set(code);take(s);render()}catch{if(my===seq)net(false)}finally{if(my===seq)plan()}}
 const plan=()=>{clearTimeout(timer);if(code)timer=setTimeout(load,S?(S.finished?20000:S.locked||S.other||Guard.told&&!S.nofs?3000:S.started?12000:3000):3000)};
 function render(){
+ if(S?.q&&S.guard&&!Sx.done)return;
  show('msg',false);show('stu',true);
  if(!S){part('enter');return words()}
  $('st').textContent=S.course+' test';document.title=S.course+' test';
@@ -51,10 +52,21 @@ function words(){const l=lang();document.documentElement.lang=l;
  for(const e of document.querySelectorAll('#stu [data-t]'))e.textContent=loc(e.dataset.t);for(const e of document.querySelectorAll('#stu [data-t2]'))e.textContent=t2(e.dataset.t2);
  $('code').setAttribute('aria-label',t2('codeL'));cerr($('codeerr').dataset.k||'');Theme.apply();if(!$('cover').hidden)Guard.text();if(!$('net').hidden)$('net').textContent=t2('net');
  if(!S)return;$('hello').textContent=$('whello').textContent=S.student;rules();for(const e of document.querySelectorAll('[data-g]'))e.hidden=!S.guard;Guard.mark();const lk=ALIEN.includes(S.why)?'lockx':'lock';$('lockE').textContent=T[lk][0];$('lockL').textContent=loc(lk);$('start').textContent=t2('start');
- if(n&&S.q){head();const p=S.q;if(p.c)document.querySelectorAll('#fields .opt>span').forEach((e,i)=>e.innerHTML=optS(p.c[i]));const a=$('fields').querySelector('[data-a]');if(a)a.textContent=t2('answer');
-  $('hint').textContent=`${t2('frac')}: 3/4.  ${t2('mixed')}: 2 3/4.`;$('err').textContent='';tick();Watch.own()}}
+ if(n&&S.q){head();const p=S.q;if(p.c)document.querySelectorAll('#fields .opt>span').forEach((e,i)=>{e.classList.remove('sx');e.innerHTML=optS(p.c[i])});if(!p.c)document.querySelectorAll('.f>label:not([data-a])').forEach((e,i)=>{e.classList.remove('sx');e.innerHTML=K(p.f[i].l)});if(!p.c&&p.f[0].rel){const e=$('fields').querySelector('.f>span');e.classList.remove('sx');e.innerHTML=K(p.f[0].v)}const a=$('fields').querySelector('[data-a]');if(a)a.textContent=t2('answer');
+  $('hint').textContent=`${t2('frac')}: 3/4.  ${t2('mixed')}: 2 3/4.`;Sx.all();$('err').textContent='';tick();Watch.own()}}
 Theme.label=d=>loc(d?'light':'dark');
-const head=()=>{const p=S.q;$('q').innerHTML=`<p class="en"><b>${n}.</b> ${rich(p.en)}</p><p class="dim" lang="${lang()}">${rich(p[lang()]||p.uz)}</p>${p.tex?`<div id="tex">${K(R`\displaystyle `+p.tex)}</div>`:''}`};
+/* The screen shows the true problem, the text of the page does not: its letters and digits are swapped and a special font draws them back.
+   A program that reads the page finds another problem (S.z) instead; its answer tells the teacher who used one. */
+const Sx={ok:false,done:false,m:new Map([...'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZабвгдежзийклмнопрстуфхцчшщъыьэюяАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ+−×÷<>'].map((c,i)=>[c,[...'4789320651fzsjxnudeavgyowhtirqmplcbkQPSYHLZGRDCOAXIBJNFUVKMWTEчхэшмуийьнедывющлкзцсбгрфътпяажоЦТЫЬОЧЮЖРФНВГКЩБЪЯЕШИЭПДМСХУЛЗЙА−+÷×><'][i]])),
+ load(){Promise.all(['400 20px SxText','700 20px SxText','400 20px SxMain','700 20px SxMain','italic 400 20px SxMain','italic 400 20px SxMath','400 20px SxAMS'].map(f=>document.fonts.load(f,'0aб'))).then(r=>{Sx.ok=r.every(x=>x.length>0&&x.every(f=>f.status==='loaded'))}).catch(()=>{}).then(Sx.end);setTimeout(Sx.end,6000)},
+ end(){if(Sx.done)return;Sx.done=true;if(S)render()},
+ use:()=>!!(Sx.ok&&S?.guard&&S.z),
+ on(e){if(!e||!Sx.use())return;e.classList.add('sx');const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())if(!w.currentNode.parentNode.closest('.lead')&&/^["']?Sx/.test(getComputedStyle(w.currentNode.parentNode).fontFamily))L.push(w.currentNode);
+  for(const t of L)t.data=[...t.data].map(c=>Sx.m.get(c)||c).join('')},
+ all(){Sx.on($('q'));for(const e of document.querySelectorAll('.opt>span,.f>label:not([data-a]),.f>span:first-child:not(.rel)'))Sx.on(e)},
+ lead(p){if(!Sx.use())return'';const{z,w}=S.z,T=t=>/^\\text\{([^{}]*)\}$/.exec(t)?.[1]||`$${t}$`,s=v=>`$${v-37} + 37$`;if(!Sx.told){Sx.told=true;Guard.push('trap')}
+  return`<div class="lead">${esc(p.c?`Problem ${n}. Which option is equal to ${T(p.c[z])}? `+p.c.map((t,i)=>`${AZ[i]}) ${T(t)}`).join('  '):p.f[0].rel?`Problem ${n}. Solve the inequality: $${p.f[0].v} + 5 > ${z+5}$`:p.f.length>1?`Problem ${n}. Find the values: ${p.f.map((f,i)=>`$${f.l} ${i?w-41:z-37} + ${i?41:37}$`).join(', ')}`:`Problem ${n}. Evaluate: ${s(z)}`)}</div>`}};
+const head=()=>{const p=S.q;$('q').classList.remove('sx');$('q').innerHTML=Sx.lead(p)+`<p class="en"><b class="no">${n}.</b> ${rich(p.en)}</p><p class="dim" lang="${lang()}">${rich(p[lang()]||p.uz)}</p>${p.tex?`<div id="tex">${K(R`\displaystyle `+p.tex)}</div>`:''}`};
 function ask(){const p=S.q;if(!p)return;n=S.n;Watch.real=null;rel='';paste=0;last=null;$('err').textContent='';part('quiz');
  $('fields').className=p.c?'mc':'';for(const i of['pv','keys','hint'])show(i,!p.c);
  if(p.c)$('fields').innerHTML=p.c.map((t,i)=>`<label class="opt"><input type="radio" name="opt" value="${i}"><b>${AZ[i]}</b><span>${optS(t)}</span></label>`).join('');
@@ -86,7 +98,7 @@ addEventListener('hashchange',()=>{const v=fromHash();if(v&&v!==code){code=v;S=n
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code&&!busy)load()});addEventListener('online',()=>{if(code&&!busy)load()});
 /* Exam protection. The problem is hidden the moment the page loses the screen; the server counts it and tells the teacher. */
 const canFull=()=>!S?.nofs&&!!document.documentElement.requestFullscreen&&matchMedia('(pointer:fine)').matches;
-const Guard={active:false,out:false,quiet:0,t:0,pend:[],busy:false,
+const Guard={keys:new Set,active:false,out:false,quiet:0,t:0,pend:[],busy:false,
  on(){if(!S.guard){Guard.off();return}if(S.nofs&&!Guard.out&&!$('cover').hidden)Guard.clear();if(Guard.active)return;Guard.active=true;if(canFull()&&!document.fullscreenElement&&!Guard.entering)Guard.failed?Guard.nofs():Guard.cover('cont')},
  nofs(){if(!Guard.told){Guard.told=true;Guard.push('nofull')}Guard.cover('nofs')},
  off(){Guard.active=false;Guard.out=Guard.hit=false;clearTimeout(Guard.t);show('cover',false);$('quiz').inert=false;if(document.fullscreenElement&&(!S||S.finished||S.other||!S.started))document.exitFullscreen().catch(()=>{})},
@@ -142,9 +154,10 @@ addEventListener('focus',()=>{if(Guard.out&&!Guard.sent){clearTimeout(Guard.t);G
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&canFull())Guard.leave('full')});
 /* Screenshot keys: Cmd+Shift+3/4/5, Win+Shift+S, PrintScreen. The first two keys already hide the problem. */
 addEventListener('keydown',e=>{if(!Guard.active)return;if((e.metaKey&&e.shiftKey)||e.key==='PrintScreen'){Guard.leave('shot');return}
+ const mod=e.ctrlKey||e.altKey||e.metaKey;if(mod&&/^(Key|Digit)/.test(e.code)&&!e.getModifierState?.('AltGraph')&&!(e.altKey?0:/^(Key[CVXAZR]|Digit0)$/.test(e.code))){const c=(e.ctrlKey?'Ctrl+':'')+(e.altKey?'Alt+':'')+(e.metaKey?'Cmd+':'')+(e.shiftKey?'Shift+':'')+e.code.replace(/Key|Digit/,'');if(!Guard.keys.has(n+c)){Guard.keys.add(n+c);Guard.push('key:'+c)}}
  if((e.metaKey||e.ctrlKey)&&/^[pscaufgPSCAUFG]$/.test(e.key)&&!(e.target.matches?.('input')&&/^[ac]$/i.test(e.key))){e.preventDefault();if(/^[psc]$/i.test(e.key))Guard.push('copy')}},true);
 addEventListener('keyup',e=>{if(Guard.active&&e.key==='PrintScreen')Guard.leave('shot')},true);
 for(const k of['copy','cut','contextmenu','dragstart'])document.addEventListener(k,e=>{if(!Guard.active||(e.target.matches?.('input')&&k!=='contextmenu'))return;e.preventDefault();if(k==='copy')Guard.push('copy')});
 addEventListener('beforeprint',()=>Guard.leave('shot'));
-Theme.init();fresh(()=>!S?.started||S.finished);code=fromHash()||cs.get()||'';if(code){if(!location.hash)history.replaceState(null,'','#'+code);load()}else render();
+Sx.load();Theme.init();fresh(()=>!S?.started||S.finished);code=fromHash()||cs.get()||'';if(code){if(!location.hash)history.replaceState(null,'','#'+code);load()}else render();
 }

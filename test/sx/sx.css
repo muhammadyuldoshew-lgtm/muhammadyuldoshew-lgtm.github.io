@@ -1,0 +1,16 @@
+@font-face{font-family:SxMain;src:url(Main-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:SxMain;src:url(Main-Bold.woff2) format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:SxMain;src:url(Main-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:SxMath;src:url(Math-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:SxAMS;src:url(AMS-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:SxText;src:url(latin.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:SxText;src:url(cyrillic.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+.sx,.sx p,.sx span.sxt{font-family:SxText,'Golos Text',system-ui,sans-serif}
+.sx .katex{font-family:SxMain,KaTeX_Main}
+.sx .katex .textrm{font-family:SxMain,KaTeX_Main}
+.sx .katex .mathnormal{font-family:SxMath,KaTeX_Math}
+.sx .katex .mathit{font-family:SxMain,KaTeX_Main}
+.sx .katex .mathbf{font-family:SxMain,KaTeX_Main}
+.sx .katex .boldsymbol{font-family:SxMath,KaTeX_Math}
+.sx .katex .amsrm,.sx .katex .mathbb,.sx .katex .textbb{font-family:SxAMS,KaTeX_AMS}
+.sx .katex .mainrm{font-family:SxMain,KaTeX_Main}
