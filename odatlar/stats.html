@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Odatlar — statistika</title>
+<link rel="icon" href="icons/icon-burgundy-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7eef0,#170b0f);--card:light-dark(#fff,#241419);--ink:light-dark(#2a0d16,#f6e9ec);--mut:light-dark(#8b6b74,#b59aa2);--acc:#8e1b3a;--acc2:light-dark(#f3dfe5,#3a1c25);--line:light-dark(#efe1e5,#34202a);--new:#e08a1e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,.num{font-family:Outfit,Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--acc);color:#fff;padding:22px 18px 70px}
+.wrap{max-width:1000px;margin:0 auto}
+.top .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:30px;line-height:1.05;margin:0;flex:1}
+.top p{margin:6px 0 0;opacity:.85;font-size:14px}
+.btn{border:0;border-radius:12px;height:44px;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+.btn:focus-visible{outline:3px solid #ffd2dd;outline-offset:2px}
+.hero{display:flex;align-items:flex-end;gap:14px;margin-top:22px;flex-wrap:wrap}
+.hero .num{font-size:76px;font-weight:800;line-height:.9}
+.hero span{font-size:16px;opacity:.9;padding-bottom:8px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="row"><h1>Odatlar statistikasi</h1><button class="btn" id="rf" type="button">Yangilash</button></div>
+  <p id="upd">Yuklanmoqda…</p>
+  <div class="hero"><div class="num" id="total">—</div><span>qurilmada ilova ishlatilgan</span></div>
+</div></header>
+
+<style>
+main{max-width:1000px;margin:-48px auto 0;padding:0 14px 40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 6px 20px rgba(60,10,25,.07)}
+.k b{display:block;font:800 32px/1.1 Outfit,sans-serif}
+.k small{color:var(--mut);font-weight:600;font-size:13px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 6px 20px rgba(60,10,25,.06)}
+.card h2{font-size:19px;margin:0 0 2px}
+.card .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line);padding-top:8px}
+.chart i{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.chart i u{display:block;background:var(--acc);border-radius:3px 3px 0 0;min-height:0}
+.chart i s{display:block;background:var(--new);border-radius:2px;margin-top:1px}
+.chart i:hover u{opacity:.75}
+.axis{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:6px}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mut);font-weight:600;margin-top:8px}
+.leg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--acc)}
+.leg span.n::before{background:var(--new)}
+#tip{min-height:20px;font-size:13px;font-weight:600;margin-top:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.grid2 .card{margin-top:12px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14px}
+.bar em{font-style:normal;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar div{height:12px;border-radius:6px;background:var(--acc2);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);font-size:14px}
+.note{color:var(--mut);font-size:13px;line-height:1.5;margin-top:16px}
+</style>
+<main>
+  <div class="kpis">
+    <div class="k"><b id="dau">—</b><small>Bugun faol</small></div>
+    <div class="k"><b id="wau">—</b><small>Oxirgi 7 kunda faol</small></div>
+    <div class="k"><b id="mau">—</b><small>Oxirgi 30 kunda faol</small></div>
+    <div class="k"><b id="new7">—</b><small>Yangi (7 kun)</small></div>
+    <div class="k"><b id="ret">—</b><small>Qaytib kelganlar</small></div>
+    <div class="k"><b id="pwa">—</b><small>Bosh ekranga o'rnatgan</small></div>
+  </div>
+
+  <section class="card">
+    <h2>Kunlik faol qurilmalar</h2>
+    <p class="sub">Oxirgi 60 kun · ustunga bosing yoki sichqonchani olib boring</p>
+    <div class="chart" id="chart"></div>
+    <div class="axis"><span id="ax0"></span><span id="ax1"></span></div>
+    <div class="leg"><span>Faol</span><span class="n">Yangi qo'shilgan</span></div>
+    <div id="tip"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><h2>Bo'limlar</h2><p class="sub">30 kunda nechta qurilma ochgan</p><div class="bars" id="tabs"></div></section>
+    <section class="card"><h2>Qurilma turi</h2><p class="sub">30 kun</p><div class="bars" id="plat"></div></section>
+    <section class="card"><h2>Til</h2><p class="sub">30 kun</p><div class="bars" id="lang"></div></section>
+    <section class="card"><h2>Ilova versiyasi</h2><p class="sub">Har qurilmaning oxirgi versiyasi</p><div class="bars" id="ver"></div></section>
+  </div>
+  <p class="note" id="hc"></p>
+  <p class="note">Ilova har qurilmada kuniga bir marta anonim belgi yuboradi: tasodifiy qurilma raqami, til, qurilma turi va ochilgan bo'limlar. Odatlar, yozuvlar va ismlar yuborilmaydi. Statistikani o'chirib qo'ygan foydalanuvchilar bu yerda ko'rinmaydi.</p>
+</main>
+
+<style>
+#gate{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#gate form{background:var(--card);border-radius:22px;padding:22px;width:min(380px,100%);box-shadow:0 10px 40px rgba(60,10,25,.15)}
+#gate h2{margin:0 0 6px;font-size:22px}
+#gate p{color:var(--mut);font-size:14px;margin:0 0 14px}
+#gate input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+#gate input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+#gate button{width:100%;margin-top:10px;height:48px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+#gerr{color:#d6453d;font-size:13px;min-height:18px;margin-top:8px}
+</style>
+<div id="gate"><form id="gf">
+  <h2>Statistika kaliti</h2>
+  <p>Bu sahifa faqat ilova egasi uchun. Kalitni bir marta kiritsangiz, shu qurilmada eslab qolinadi.</p>
+  <input id="kin" type="password" autocomplete="off" placeholder="Kalit" aria-label="Statistika kaliti">
+  <button type="submit">Kirish</button>
+  <div id="gerr"></div>
+</form></div>
+
+<script>
+{
+const URL='https://alyjffdpcmeulkavhinf.supabase.co/rest/v1/rpc/odatlar_stats';
+const KEY='sb_publishable_8bhjf_3FHxBFWRCCF2O7qQ_JtvQYtPE';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAB={today:'Bugun',diary:'Kundalik',report:'Hisobot',more:"Ko'proq",ibodat:'Namoz va ibodat',timer:'Taymer',zikr:'Zikr / tasbeh',quran:"Qur'on"};
+const PLAT={ios:'iPhone / iPad',android:'Android',mac:'Mac',windows:'Windows',linux:'Linux',other:'Boshqa'};
+const LANG={uz:"O'zbek",en:'English',ru:'Русский'};
+const MON=['yan','fev','mar','apr','may','iyun','iyul','avg','sen','okt','noy','dek'];
+const fd=s=>{const [y,m,d]=s.split('-').map(Number);return d+'-'+MON[m-1]};
+let key=null,timer=0,series=[];
+try{const u=new URLSearchParams(location.search).get('k');if(u){localStorage.setItem('odat_stats_key',u);history.replaceState(null,'',location.pathname)}key=localStorage.getItem('odat_stats_key')}catch(e){}
+
+function bars(el,obj,map){const arr=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(x=>x[1]));
+  $(el).innerHTML=arr.length?arr.map(([k,v])=>`<div class="bar"><em>${esc(map&&map[k]||k)}</em><div><i style="width:${(v/mx*100).toFixed(1)}%"></i></div><b>${v}</b></div>`).join(''):'<p class="empty">Hali ma\'lumot yo\'q</p>'}
+function tip(i){const s=series[i];if(s)$('tip').textContent=`${fd(s.d)}: ${s.a} ta faol qurilma${s.n?`, ${s.n} tasi yangi`:''}`}
+function draw(r){
+  $('total').textContent=r.total;$('dau').textContent=r.dau;$('wau').textContent=r.wau;$('mau').textContent=r.mau;$('new7').textContent=r.new7;
+  $('ret').textContent=r.ret_base?Math.round(r.ret_act/r.ret_base*100)+'%':'—';
+  $('pwa').textContent=r.mau?Math.round(r.pwa/r.mau*100)+'%':'—';
+  series=r.series||[];const mx=Math.max(1,...series.map(s=>s.a));
+  $('chart').innerHTML=series.map((s,i)=>`<i data-i="${i}" title="${esc(fd(s.d))}: ${s.a}"><u style="height:${((s.a-s.n)/mx*100).toFixed(1)}%"></u>${s.n?`<s style="height:${(s.n/mx*100).toFixed(1)}%"></s>`:''}</i>`).join('');
+  if(series.length){$('ax0').textContent=fd(series[0].d);$('ax1').textContent=fd(series[series.length-1].d);tip(series.length-1)}
+  bars('tabs',r.tabs,TAB);bars('plat',r.plat,PLAT);bars('lang',r.lang,LANG);bars('ver',r.ver);
+  $('hc').textContent=r.hc!=null?`Bir qurilmada o'rtacha ${r.hc} ta odat qo'shilgan (30 kun).`:'';
+  const n=new Date();$('upd').textContent=`Yangilandi: ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')} · har daqiqada o'zi yangilanadi`}
+async function load(){if(!key){gate();return}
+  try{const r=await fetch(URL,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
+    if(r.status===401||r.status===403||r.status===400){const t=await r.text();if(/denied/.test(t)){try{localStorage.removeItem('odat_stats_key')}catch(e){}key=null;gate('Kalit noto\'g\'ri');return}}
+    if(!r.ok)throw new Error(r.status);draw(await r.json());$('gate').style.display='none'}
+  catch(e){$('upd').textContent='Ulanib bo\'lmadi. Internetni tekshiring.'}}
+function gate(msg){$('gate').style.display='flex';$('gerr').textContent=msg||'';setTimeout(()=>$('kin').focus(),50)}
+$('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('kin').value.trim();if(!v)return;key=v;try{localStorage.setItem('odat_stats_key',v)}catch(_){}$('kin').value='';load()});
+$('rf').addEventListener('click',load);
+$('chart').addEventListener('pointerover',e=>{const i=e.target.closest('i');if(i)tip(+i.dataset.i)});
+$('chart').addEventListener('click',e=>{const i=e.target.closest('i');if(i)tip(+i.dataset.i)});
+load();timer=setInterval(()=>{if(!document.hidden)load()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
