@@ -855,7 +855,7 @@ html.appwin #nav{top:40px}
 
 <script>
 "use strict";
-const APP_VER='v2026.12.18-1';
+const APP_VER='v2026.12.18-2';
 const SA=/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const APP_URL='https://muhammadyuldoshew-lgtm.github.io/odatlar/';
 /* ---------- constants ---------- */
@@ -1382,8 +1382,7 @@ function shSettings(){
     <div class="set-row">Kayfiyatni belgilash<button class="switch ${moodOn()?'on':''}" data-act="moodtog"></button></div>
     <div class="set-row"><span>Belgilar (emoji)<br><small style="color:var(--muted);font-weight:600">Odatlar, hisobot va menyulardagi rasmchalar</small></span><button class="switch ${emoOn()?'on':''}" data-act="emotog"></button></div>
     <div class="set-row"><span>${esc(L("Bugun — ko'rinish"))}</span><select class="inp" style="max-width:50%" data-ch="laysel" data-k="today">${LAYS.today.map(([v,n])=>`<option value="${v}" ${layOf('today')===v?'selected':''}>${esc(L(n))}</option>`).join('')}</select></div>
-    <div class="set-row"><span>${esc(L("Ko'proq — ko'rinish"))}</span><select class="inp" style="max-width:50%" data-ch="laysel" data-k="more">${LAYS.more.map(([v,n])=>`<option value="${v}" ${layOf('more')===v?'selected':''}>${esc(L(n))}</option>`).join('')}</select></div>
-    ${SA?`<div class="set-row"><span style="flex:1;min-width:0;padding-right:12px">${esc(L('Anonim statistika'))}<small class="set-note">${esc(L("Faqat ilova ochilgani soni yuboriladi: tasodifiy qurilma raqami, til, qurilma turi va ochilgan bo'limlar. Odatlar, yozuvlar va ism yuborilmaydi."))}</small></span><button class="switch ${S.settings.stat!==false?'on':''}" data-act="stattog" style="flex:none"></button></div>`:''}</div>
+    <div class="set-row"><span>${esc(L("Ko'proq — ko'rinish"))}</span><select class="inp" style="max-width:50%" data-ch="laysel" data-k="more">${LAYS.more.map(([v,n])=>`<option value="${v}" ${layOf('more')===v?'selected':''}>${esc(L(n))}</option>`).join('')}</select></div></div>
    <div class="box"><h4>🔒 Maxfiylik</h4><div class="set-row">PIN-kod bilan qulflash<button class="switch ${st.pin?'on':''}" data-act="pinset"></button></div><p class="hint">Ilova ochilganda 4 xonali PIN so'raladi.</p></div>
    <div class="box"><h4>🔔 Eslatmalar</h4><div class="set-row">Bildirishnomalar<button class="pill sm" data-act="notif">${('Notification' in window)&&Notification.permission==='granted'?'Yoqilgan ✓':'Ruxsat berish'}</button></div><p class="hint">Ilova ochiq (yoki fonda yaqinda ochilgan) bo'lsa, eslatma vaqtida ovoz va xabar chiqadi.</p></div>
    ${hs.length?`<div class="box"><h4>↕️ Odatlar tartibi</h4>${hs.map((h,i)=>`<div class="set-row"><span>${esc(h.emoji)} ${esc(h.name)}</span><div class="ord"><button data-act="ord" data-id="${h.id}" data-n="-1" ${i===0?'disabled':''}>↑</button><button data-act="ord" data-id="${h.id}" data-n="1" ${i===hs.length-1?'disabled':''}>↓</button></div></div>`).join('')}</div>`:''}
@@ -1455,7 +1454,6 @@ const ACT={
   hideq(){localStorage.setItem('odat_qhide',todayS());render()},
   hidew(el){try{localStorage.setItem('odat_hide_'+el.dataset.k,todayS())}catch(e){}render()},
   emotog(){S.settings.emo=!emoOn();touch('settings');render()},
-  stattog(){const on=S.settings.stat===false;S.settings.stat=on;touch('settings');if(!on){try{localStorage.removeItem('odat_stq')}catch(e){}}else{STAT.seen.clear()}render()},
   moodtog(){S.settings.mood=!moodOn();touch('settings');render()},
   mood(el){const v=+el.dataset.v;setMood(UI.date,getMood(UI.date)===v?0:v);vibrate();render()},
   open(el){openDetail(el.dataset.id)},
@@ -2664,7 +2662,7 @@ try{UI.tsub=localStorage.getItem('odat_tsub')||'sw'}catch(e){}
 
 /* ---------- anonymous usage stats (device count only, no habit data) ---------- */
 const STAT={url:'https://alyjffdpcmeulkavhinf.supabase.co/rest/v1/rpc/odatlar_ping',key:'sb_publishable_8bhjf_3FHxBFWRCCF2O7qQ_JtvQYtPE',seen:new Set(),tm:0,busy:0};
-function statOn(){return SA&&!/^(localhost|127\.)/.test(location.hostname)&&!(S.settings&&S.settings.stat===false)}
+function statOn(){return SA&&!/^(localhost|127\.)/.test(location.hostname)}
 function statDev(){let d=null;try{d=localStorage.getItem('odat_dev')}catch(e){}
   if(!d||!/^[0-9a-f-]{36}$/.test(d)){d=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16)});try{localStorage.setItem('odat_dev',d)}catch(e){}}return d}
 function statPlat(){const u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'ios';if(/Android/.test(u))return 'android';if(/Mac/.test(u))return 'mac';if(/Win/.test(u))return 'windows';if(/Linux|CrOS/.test(u))return 'linux';return 'other'}
