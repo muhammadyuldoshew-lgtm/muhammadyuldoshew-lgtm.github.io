@@ -855,7 +855,7 @@ html.appwin #nav{top:40px}
 
 <script>
 "use strict";
-const APP_VER='v2026.12.18-2';
+const APP_VER='v2026.12.18-3';
 const SA=/(^|\.)github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const APP_URL='https://muhammadyuldoshew-lgtm.github.io/odatlar/';
 /* ---------- constants ---------- */
@@ -2675,11 +2675,13 @@ function statNote(tab){if(!statOn())return;const d=todayS(),k=d+'|'+(tab||'');if
 async function statFlush(){if(!statOn()||STAT.busy||navigator.onLine===false)return;STAT.busy=1;
   try{const q=statQ();for(const d of Object.keys(q).sort()){const e=q[d];if(e.s)continue;
     const pwa=!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone);
-    const r=await fetch(STAT.url,{method:'POST',keepalive:true,headers:{apikey:STAT.key,'Content-Type':'application/json'},
+    const r=await fetch(STAT.url,{method:'POST',cache:'no-store',headers:{apikey:STAT.key,'Content-Type':'application/json'},
       body:JSON.stringify({p_device:statDev(),p_day:d,p_lang:(S.settings&&S.settings.lang)||'uz',p_plat:statPlat(),p_pwa:pwa,p_ver:APP_VER,p_hc:habitsList().length,p_tabs:e.t.slice(0,30)})});
-    if(!r.ok)break;const q2=statQ();if(q2[d]&&q2[d].t.length===e.t.length){q2[d].s=1;statSave(q2)}}}catch(e){}
+    if(!r.ok)throw new Error('st'+r.status);const q2=statQ();if(q2[d]&&q2[d].t.length===e.t.length){q2[d].s=1;statSave(q2)}}}catch(e){STAT.seen.clear();clearTimeout(STAT.rt);STAT.rt=setTimeout(statFlush,60000)}
   STAT.busy=0}
 addEventListener('online',()=>setTimeout(statFlush,1500));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{statNote(UI.tab);setTimeout(statFlush,2000)}catch(e){}}});
+setTimeout(()=>{try{statNote(UI.tab);statFlush()}catch(e){}},3000);
 /* ---------- boot ---------- */
 render();
 checkLock();
