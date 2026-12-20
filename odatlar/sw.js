@@ -1,14 +1,14 @@
-const C='odatlar-v32';const F=["./", "index.html", "manifest-burgundy.webmanifest", "manifest-glacier.webmanifest", "manifest-pink.webmanifest", "icons/icon-burgundy-180.png", "icons/icon-burgundy-192.png", "icons/icon-burgundy-512.png", "icons/icon-glacier-180.png", "icons/icon-glacier-192.png", "icons/icon-glacier-512.png", "icons/icon-pink-180.png", "icons/icon-pink-192.png", "icons/icon-pink-512.png"];
+const C='odatlar-v33';const F=["./", "index.html", "manifest-burgundy.webmanifest", "manifest-glacier.webmanifest", "manifest-pink.webmanifest", "icons/icon-burgundy-180.png", "icons/icon-burgundy-192.png", "icons/icon-burgundy-512.png", "icons/icon-glacier-180.png", "icons/icon-glacier-192.png", "icons/icon-glacier-512.png", "icons/icon-pink-180.png", "icons/icon-pink-192.png", "icons/icon-pink-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('quran')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const AUD='quran-audio-v1';
-async function audioResp(req){let hit=null;try{hit=await (await caches.open(AUD)).match(req.url)}catch(e){}if(!hit)return fetch(req);
+async function audioResp(req,src){let hit=null;try{hit=await (await caches.open(AUD)).match(src)}catch(e){}if(!hit)return fetch(src);
   const blob=await hit.blob(),type=hit.headers.get('content-type')||'audio/mpeg',size=blob.size,rng=req.headers.get('range');
   if(!rng)return new Response(blob,{status:200,headers:{'Content-Type':type,'Content-Length':String(size),'Accept-Ranges':'bytes'}});
   const m=/bytes=(\d*)-(\d*)/.exec(rng)||[];let st=m[1]?+m[1]:0,en=m[2]?+m[2]:size-1;if(!m[1]&&m[2]){st=Math.max(0,size-(+m[2]));en=size-1}en=Math.min(en,size-1);
   if(st>en||st>=size)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${size}`}});
   return new Response(blob.slice(st,en+1,type),{status:206,headers:{'Content-Type':type,'Content-Range':`bytes ${st}-${en}/${size}`,'Content-Length':String(en-st+1),'Accept-Ranges':'bytes'}})}
-self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const u=new URL(req.url);if(u.hostname==='download.quranicaudio.com'){e.respondWith(audioResp(req));return}if(u.origin!==location.origin)return;
+self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const u=new URL(req.url);if(u.origin!==location.origin)return;if(u.pathname.endsWith('/__aud')){const src=u.searchParams.get('u');if(src){e.respondWith(audioResp(req,src));return}}
   const net=fetch(req,{cache:'no-cache'}).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(req,cp)).catch(()=>{})}return r});
   e.waitUntil(net.then(()=>{},()=>{}));
   e.respondWith(new Promise(res=>{let done=false;const fin=r=>{if(!done&&r){done=true;res(r)}};
