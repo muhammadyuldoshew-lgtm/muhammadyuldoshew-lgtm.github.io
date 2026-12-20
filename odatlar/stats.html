@@ -90,6 +90,9 @@ main{max-width:1000px;margin:-48px auto 0;padding:0 14px 40px}
     <section class="card"><h2>Til</h2><p class="sub">30 kun</p><div class="bars" id="lang"></div></section>
     <section class="card"><h2>Ilova versiyasi</h2><p class="sub">Har qurilmaning oxirgi versiyasi</p><div class="bars" id="ver"></div></section>
   </div>
+  <section class="card"><h2>Ilova salomatligi</h2><p class="sub">Oxirgi 7 kun</p>
+    <div class="kpis" style="margin-bottom:12px"><div class="k" style="box-shadow:none;background:var(--acc2)"><b id="push">—</b><small>Eslatmalarni yoqqan</small></div><div class="k" style="box-shadow:none;background:var(--acc2)"><b id="sync">—</b><small>Sinxronlashni yoqqan</small></div><div class="k" style="box-shadow:none;background:var(--acc2)"><b id="errn">—</b><small>Xatolar (qurilmada)</small></div></div>
+    <div class="bars" id="errs"></div></section>
   <p class="note" id="hc"></p>
   <p class="note">Ilova har qurilmada kuniga bir marta anonim belgi yuboradi: tasodifiy qurilma raqami, til, qurilma turi va ochilgan bo'limlar. Odatlar, yozuvlar va ismlar yuborilmaydi.</p>
 </main>
@@ -115,6 +118,7 @@ main{max-width:1000px;margin:-48px auto 0;padding:0 14px 40px}
 <script>
 {
 const URL='https://alyjffdpcmeulkavhinf.supabase.co/rest/v1/rpc/odatlar_stats';
+const URL2='https://alyjffdpcmeulkavhinf.supabase.co/rest/v1/rpc/odatlar_errs';
 const KEY='sb_publishable_8bhjf_3FHxBFWRCCF2O7qQ_JtvQYtPE';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -142,7 +146,10 @@ function draw(r){
 async function load(){if(!key){gate();return}
   try{const r=await fetch(URL,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})});
     if(r.status===401||r.status===403||r.status===400){const t=await r.text();if(/denied/.test(t)){try{localStorage.removeItem('odat_stats_key')}catch(e){}key=null;gate('Kalit noto\'g\'ri');return}}
-    if(!r.ok)throw new Error(r.status);draw(await r.json());$('gate').style.display='none'}
+    if(!r.ok)throw new Error(r.status);draw(await r.json());$('gate').style.display='none';
+    try{const e=await (await fetch(URL2,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})})).json();
+      $('push').textContent=e.push;$('sync').textContent=e.sync;$('errn').textContent=e.n7+(e.dev7?' · '+e.dev7:'');
+      $('errs').innerHTML=(e.top||[]).length?e.top.map(x=>`<div class="bar" style="grid-template-columns:minmax(0,1fr) 4em"><em title="${esc(x.msg)}">${esc(x.msg)}<br><small style="color:var(--mut);font-weight:500">${esc(x.ver||'')} · ${x.d} qurilma</small></em><b>${x.c}</b></div>`).join(''):'<p class="empty">Xato qayd etilmagan 🎉</p>'}catch(_){}}
   catch(e){$('upd').textContent='Ulanib bo\'lmadi. Internetni tekshiring.'}}
 function gate(msg){$('gate').style.display='flex';$('gerr').textContent=msg||'';setTimeout(()=>$('kin').focus(),50)}
 $('gf').addEventListener('submit',e=>{e.preventDefault();const v=$('kin').value.trim();if(!v)return;key=v;try{localStorage.setItem('odat_stats_key',v)}catch(_){}$('kin').value='';load()});
