@@ -28,7 +28,7 @@ async function edit(D,x,ph,all){const B=BK[D],d=RD[D],i=ph.i,nx=all[i+1],pv=all[
  const r=rnd();if(SWM[ph.c]&&r<.8){const same=r<.2,h=same?ph.c:pick(SWM[ph.c]);let c=(B.by[h]||[]).filter(q=>like(h,q));if(V1)c=c.filter(q=>q.n===V1.c).length?c.filter(q=>q.n===V1.c):c;if(!c.length)return null;const q=pick(c),cv=!!V1&&rnd()<.6;const y=await src(q,cv);if(!y.length)return null;return {x:splice(x,ph.on,cv?V1.to:ph.to,y),ty:same?'same':'con',h,cv:cv?1:0}}
  return null}
 const durEdit=(D,x,ph)=>{const u=BK[D].u,n=ph.to-ph.on,R=ph.r||[];const cut=(k,ty)=>{if(n-k<900)return null;const a=ph.on+Math.round(k*.5),b=ph.to-Math.round(k*.5);return {x:splice(x,a,b),ty,was:n/u,now:k/u}};
- const g=R.find(z=>'gfciaw'.includes(z)&&z.length===1);if(g)return cut(u*.8,'gh_'+g);const m=R.find(z=>'njompe'.includes(z)&&z.length===1);if(m)return cut(u*(rnd()<.5?.9:1.5),'md_'+m);if(R.includes('sh'))return cut(u*.5,'sh');
+ const g=R.find(z=>'gfciaw'.includes(z)&&z.length===1);if(g)return cut(u*.45,'gh_'+g);const m=R.find(z=>'njompe'.includes(z)&&z.length===1);if(m)return cut(u*(m==='n'?.35:rnd()<.5?.5:1),'md_'+m);if(R.includes('sh'))return cut(u*.5,'sh');
  if(R.includes('q')){const a=ph.on+Math.round((ph.to-ph.on)*.45),b=ph.la?x.length:ph.to;if(b-a<500)return null;const y=x.slice();for(let i=a;i<b;i++)y[i]*=.003;return {x:y,ty:'q'}}return null};
 window.bad=async(D,s,k,pass)=>{const key='x'+D+s+'_'+k+'_'+pass;if(await kv(key))return;ST=key;await loadBank(D);sd=s*97+k*13+pass*7+D.charCodeAt(0)+5;const b=BK[D].all.filter(p=>p.s===s),rows=[];
  for(let a=1;a<=QAC[s-1];a++){const pa=b.filter(p=>p.a===a);if(!pa.length)continue;let x=(await au(RD[D],s,a)).slice();const ws=[...new Set(pa.map(p=>p.w))],ed=[];/* from the end, so that earlier times stay true */
