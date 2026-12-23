@@ -1,7 +1,7 @@
 /* test page only: real recitation, edited sound by sound, measured by the listener */
 const VW='aiuAIU',isV=c=>VW.includes(c);window.ST='';window.ERR=[];
 const RD={A:'Alafasy_128kbps',H:'Husary_128kbps',D:'Hudhaify_128kbps',Y:'Muhammad_Ayyoub_128kbps',M:'Minshawy_Murattal_128kbps',S:'Abdurrahmaan_As-Sudais_192kbps',J:'Muhammad_Jibreel_128kbps'};
-const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('tvlab2',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});let DBX;const db=async()=>DBX||(DBX=await idb());
+const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('tvlab3',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});let DBX;const db=async()=>DBX||(DBX=await idb());
 const kv=async(k,v)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction('k',v===undefined?'readonly':'readwrite').objectStore('k'),q=v===undefined?t.get(k):t.put(v,k);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})};
 const kvs=async()=>{const d=await db();return new Promise(r=>{const q=d.transaction('k').objectStore('k').getAllKeys();q.onsuccess=()=>r(q.result)})};
 let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=l=>l[Math.floor(rnd()*l.length)];
