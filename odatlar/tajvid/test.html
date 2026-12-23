@@ -13,5 +13,19 @@ const noise=(x,db)=>{let e=0;for(const v of x)e+=v*v;const r=Math.sqrt(e/x.lengt
 async function run(name,s,a,b,x,pr){evs=[];const k=++id;let p=on('on');w.postMessage({t:'start',id:k,s,a,b,pr});await p;const t0=performance.now();for(let i=0;i<x.length;i+=1600){const d=x.slice(i,i+1600);w.postMessage({t:'pcm',id:k,d,r:16000},[d.buffer])}p=on('ended');w.postMessage({t:'end',id:k});await p;const ms=performance.now()-t0;
   const seen=new Set();evs.filter(e=>e.t==='pos').forEach(e=>{if(e.from.ayah===e.to.ayah)for(let i=e.from.word;i<=e.to.word;i++)seen.add(e.to.ayah+':'+i);else seen.add(e.to.ayah+':'+e.to.word)});const c=evs.filter(e=>e.t==='chk');const f=st=>c.filter(e=>e.st===st).map(e=>e.w.ayah+':'+e.w.word+' '+e.c+(e.q!=null?' q='+e.q:'')+' '+e.e+'→'+e.o+(e.m?JSON.stringify(e.m):'')+(e.n?' n='+e.n:''));
   const last=evs.filter(e=>e.t==='pos').pop();const res={name,sec:+(x.length/16000).toFixed(1),ms:Math.round(ms),words:seen.size,last:last&&last.to.ayah+':'+last.to.word,confirmed:f('confirmed'),uncertain:f('uncertain').length,lag:evs.filter(e=>e.t==='lag').length};say(res);return res}
-(async()=>{const t=performance.now();const p=on('ready');w.postMessage({t:'load'});const r=await p;say('ready '+Math.round(performance.now()-t)+' ms '+JSON.stringify(r.info));window.READY=1})();
+/* ---- real-voice tests ---- */
+const EA=async(d,s,a)=>{const p=n=>String(n).padStart(3,'0');for(let k=0;;k++)try{const r=await fetch(`https://everyayah.com/data/${d}/${p(s)}${p(a)}.mp3`,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw new Error(d+' '+r.status);return (await AC.decodeAudioData(await r.arrayBuffer())).getChannelData(0).slice()}catch(e){if(k>1)throw e}};
+const room=s=>sil(s).map(()=>(Math.random()*2-1)*.0012);const wrap=l=>cat([room(.4),...l.flatMap(x=>[x,room(.45)])]);
+/* word boundaries of one ayah, in samples */
+async function words(x,s,a){const pad=6400,k=++id,p=on('aligned');w.postMessage({t:'align',id:k,s,a,d:cat([room(.4),x,room(.8)])});const r=await p;const H=r.ph.filter(q=>q[0]!=='|'),R=r.p.split('|'),E=[...R.join('')],W=[];let c=0;R.forEach(q=>{W.push([c,c+q.length]);c+=q.length});
+  const m=E.length,n=H.length,D=[...Array(m+1)].map((_,i)=>[...Array(n+1)].map((_,j)=>i?j?0:i:j));for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(E[i-1]===H[j-1][0]?0:1));
+  const at=Array(m).fill(null);let i=m,j=n;while(i&&j){if(D[i][j]===D[i-1][j-1]+(E[i-1]===H[j-1][0]?0:1)){at[i-1]=j-1;i--;j--}else if(D[i][j]===D[i-1][j]+1)i--;else j--}
+  const ms=f=>Math.max(0,Math.min(x.length,Math.round((f*40-80)*16)-pad));return {per:D[m][n]/m,w:W.map(([p,q])=>{const h=at.slice(p,q).filter(v=>v!=null);return h.length?[ms(H[h[0]][1]),h[h.length-1]+1<n?ms(H[h[h.length-1]+1][1]):x.length]:null}),ph:(wi,pi)=>{const z=at[W[wi][0]+pi];return z==null?null:[ms(H[z][1]),z+1<n?ms(H[z+1][1]):x.length]}}}
+const xf=l=>{let r=l[0].slice();for(const y of l.slice(1)){const f=Math.min(160,r.length,y.length),o=r.length-f,z=new Float32Array(o+y.length);z.set(r);for(let i=0;i<f;i++)z[o+i]=r[o+i]*(1-i/f)+y[i]*i/f;z.set(y.subarray(f),o+f);r=z}return r};
+const swap=(x,[a,b],y)=>xf([x.slice(0,a),...(y?[y]:[]),x.slice(b)].filter(q=>q.length));
+const pull=(x,r,keep)=>{const [a,b]=r,k=Math.round(keep*16000);if(b-a<=k)return x;return xf([x.slice(0,a+(k>>1)),x.slice(b-(k>>1))])};
+const rms=x=>{let e=0;for(const v of x)e+=v*v;return Math.sqrt(e/x.length)};
+const mix=(x,y,db)=>{const g=rms(x)/rms(y)*Math.pow(10,-db/20);return x.map((v,i)=>v+y[i%y.length]*g)};
+Object.assign(window,{EA,room,wrap,words,swap,pull,mix,noise,run,xf,cat,sil,rms});
+(async()=>{const t=performance.now();const p=on('ready');w.postMessage({t:'load',rec:1});const r=await p;say('ready '+Math.round(performance.now()-t)+' ms '+JSON.stringify(r.info));window.READY=1})();
 </script>
