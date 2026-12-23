@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Tajvid listener test</title><body style="font:14px monospace"><pre id="o">loading…</pre><script>
+const o=document.getElementById('o'),LOG=window.LOG=[];const say=x=>{LOG.push(x);o.textContent+='\n'+(typeof x==='string'?x:JSON.stringify(x))};
+let w=new Worker('worker.js',{type:'module'}),wait={},id=0,evs=[];w.onerror=e=>say('worker error '+e.message);
+w.onmessage=e=>{const m=e.data;if(m.t==='p')return;if(m.t==='pos'||m.t==='chk'||m.t==='lag'||m.t==='err'||m.t==='wd')evs.push(m);if(m.t==='err')say(m);if(wait[m.t]){wait[m.t](m);delete wait[m.t]}};
+const on=t=>new Promise(r=>wait[t]=r);
+const QAC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const gn=(s,a)=>QAC.slice(0,s-1).reduce((x,y)=>x+y,0)+a;
+const AC=new OfflineAudioContext(1,16000,16000);
+async function pcm(ed,s,a,br){const r=await fetch(`https://cdn.islamic.network/quran/audio/${br||128}/${ed}/${gn(s,a)}.mp3`);if(!r.ok)throw new Error(ed+' '+r.status);const b=await AC.decodeAudioData(await r.arrayBuffer());return b.getChannelData(0).slice()}
+const cat=l=>{const n=l.reduce((x,y)=>x+y.length,0),r=new Float32Array(n);let k=0;for(const x of l){r.set(x,k);k+=x.length}return r},sil=s=>new Float32Array(Math.round(16000*s));
+const noise=(x,db)=>{let e=0;for(const v of x)e+=v*v;const r=Math.sqrt(e/x.length)*Math.pow(10,-db/20)*Math.sqrt(3);return x.map(v=>v+(Math.random()*2-1)*r)};
+/* run one recitation and report what the listener said */
+async function run(name,s,a,b,x){evs=[];const k=++id;let p=on('on');w.postMessage({t:'start',id:k,s,a,b});await p;const t0=performance.now();for(let i=0;i<x.length;i+=1600){const d=x.slice(i,i+1600);w.postMessage({t:'pcm',id:k,d,r:16000},[d.buffer])}p=on('ended');w.postMessage({t:'end',id:k});await p;const ms=performance.now()-t0;
+  const seen=new Set();evs.filter(e=>e.t==='pos').forEach(e=>{if(e.from.ayah===e.to.ayah)for(let i=e.from.word;i<=e.to.word;i++)seen.add(e.to.ayah+':'+i);else seen.add(e.to.ayah+':'+e.to.word)});const c=evs.filter(e=>e.t==='chk');const f=st=>c.filter(e=>e.st===st).map(e=>e.w.ayah+':'+e.w.word+' '+e.c+(e.q!=null?' q='+e.q:'')+' '+e.e+'→'+e.o+(e.m?JSON.stringify(e.m):'')+(e.n?' n='+e.n:''));
+  const last=evs.filter(e=>e.t==='pos').pop();const res={name,sec:+(x.length/16000).toFixed(1),ms:Math.round(ms),words:seen.size,last:last&&last.to.ayah+':'+last.to.word,confirmed:f('confirmed'),uncertain:f('uncertain').length,lag:evs.filter(e=>e.t==='lag').length};say(res);return res}
+(async()=>{const t=performance.now();const p=on('ready');w.postMessage({t:'load'});const r=await p;say('ready '+Math.round(performance.now()-t)+' ms '+JSON.stringify(r.info));window.READY=1})();
+</script>
