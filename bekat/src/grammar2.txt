@@ -1,0 +1,415 @@
+@g.time|Время и даты|Vaqt va sanalar|A2|K|g.gen,g.num
+T: Hafta kuni: в + tushum (в среду). Oy: в + предложный (в январе). Sana: tartib son родительныйда (пятого мая). Soat: в три часа.
+U: O'zbekchada hammasiga -da yetarli (chorshanbada, yanvarda, soat uchda). Ruschada har biri o'z kelishigini talab qiladi.
+B: Savol|Shakl|Misol ;; hafta kuni|в + вин.|в пятницу ;; oy|в + пр.|в декабре ;; sana|род.|первого мая ;; muddatdan keyin|через + вин.|через час ;; oldin|назад|год назад
+K: Kun, oy, sana :: в понедельник, в среду; в марте; десятого марта.
+E: Встреча будет в среду, пятого мая. = Uchrashuv chorshanba, beshinchi mayda bo'ladi.
+- Позвоните мне в [среду|среде|среда|среды]. = Menga chorshanba kuni qo'ng'iroq qiling.
+- Учебный год начинается в [сентябре|сентябрь|сентября|сентябрю]. = O'quv yili sentabrda boshlanadi.
+- Экзамен будет [десятого|десятое|десятый|десятом] июня. = Imtihon o'ninchi iyunda bo'ladi.
+- Мы увидимся на [следующей|следующую|следующая|следующем] неделе. = Kelasi hafta ko'rishamiz.
+K: через, назад, с … до :: через неделю — bir haftadan keyin; неделю назад — bir hafta oldin; с девяти до шести.
+E: Я вернусь через час. = Bir soatdan keyin qaytaman.
+- Я закончу [через|назад|после|до] час. = Bir soatdan keyin tugataman. // «После часа» ruschada bu ma'noda aytilmaydi.
+- Мы открылись два года [назад|через|прошлый|раньше]. = Biz ikki yil oldin ochildik.
+- Офис работает с девяти до [шести|шесть|шестью|шестого]. = Ofis to'qqizdan oltigacha ishlaydi.
+- Через [неделю|неделя|неделе|недели] будет отчёт. = Bir haftadan keyin hisobot bo'ladi.
+
+@g.comp|Степени сравнения|Qiyosiy daraja|A2|G|g.adj
+T: Qiyoslash: -ее (быстрее) yoki более + sifat. «-dan ko'ra» — чем yoki родительный.
+U: «Toshkent Samarqanddan katta»: Ташкент больше Самарканда yoki Ташкент больше, чем Самарканд.
+B: Asl|Qiyosiy ;; хороший|лучше ;; плохой|хуже ;; большой|больше ;; маленький|меньше ;; дорогой|дороже ;; дешёвый|дешевле ;; простой|проще
+K: -ее va istisnolar :: важный → важнее, удобный → удобнее. Eng ko'p ishlatiladiganlari esa istisno — yodlang.
+E: Этот план лучше, но дороже. = Bu reja yaxshiroq, lekin qimmatroq.
+- Сегодня погода [лучше|хорошее|хорошая|более лучше], чем вчера. = Bugun havo kechagidan yaxshiroq.
+- Онлайн-встреча [удобнее|удобная|удобно|удобный], чем поездка. = Onlayn uchrashuv safardan qulayroq.
+- Этот телефон [дороже|дорогее|дорогой|дорого]. = Bu telefon qimmatroq.
+- Говорите, пожалуйста, [медленнее|медленный|медленные|медленная]. = Iltimos, sekinroq gapiring.
+K: Чем / родительный / самый :: самый + sifat — «eng»: самый важный. гораздо, намного — «ancha».
+E: Это самый важный вопрос. = Bu eng muhim savol.
+- Самарканд меньше [Ташкента|Ташкент|Ташкенту|чем Ташкента]. = Samarqand Toshkentdan kichikroq.
+- Это [самая|самый|самое|больше] большая школа в городе. = Bu shahardagi eng katta maktab.
+- Он старше [меня|я|мне|чем меня] на три года. = U mendan uch yosh katta.
+- Новая программа [намного|очень|много|самая] эффективнее. = Yangi dastur ancha samaraliroq.
+
+@g.svoj|Свой|O'zining|A2|K|g.pron
+T: Ega o'ziga tegishli narsa haqida gapirsa — свой. «Он взял его книгу» — boshqa odamning kitobi, «свою книгу» — o'ziniki.
+U: O'zbekcha «o'z» ga teng. Uchinchi shaxsda свой ishlatmasangiz ma'no butunlay o'zgaradi!
+K: Свой yoki его :: Ega = egalik qiluvchi bo'lsa свой. Ega (bosh kelishik) o'rnida свой turmaydi: «Его брат приехал».
+E: Он любит свою работу. = U o'z ishini yaxshi ko'radi.
+- Директор любит [свою|его|своя|своей] работу. = Direktor (o'zining) ishini yaxshi ko'radi.
+- Возьмите [свои|ваших|своих|свой] документы. = Hujjatlaringizni oling.
+- [Его|Свой|Своего|Ему] брат живёт в Казани. = Uning akasi Qozonda yashaydi. // Ega o'rnida «свой» ishlatilmaydi.
+- Она рассказала о [своём|её|свой|своим] проекте. = U o'z loyihasi haqida gapirib berdi.
+
+@g.go2|Идти или ходить|Bir yo'nalish / qaytib kelish|B1|F|g.go,g.asp
+T: идти/ехать — hozir bir tomonga. ходить/ездить — takroran, borib-kelish yoki umuman yurish qobiliyati.
+U: «Kecha Samarqandga bordim (va qaytdim)» = ездил. «Ketyapman» = еду. O'zbekchada farq yo'q, ruschada bor.
+B: Bir tomonga|Takror / borib-kelish ;; идти|ходить ;; ехать|ездить ;; лететь|летать ;; нести|носить ;; вести|водить
+K: Takror → ходить, ездить :: каждый день, часто, по субботам, обычно.
+E: Каждый день я хожу в офис пешком. = Har kuni ofisga piyoda boraman.
+- Каждое утро дети [ходят|идут|шли|пойдут] в школу. = Har kuni ertalab bolalar maktabga boradi.
+- Смотри, вон [идёт|ходит|ездит|ходил] наш директор! = Qara, ana direktorimiz kelyapti!
+- Я часто [езжу|еду|ехал|поеду] в командировки. = Men tez-tez xizmat safariga boraman.
+- По субботам мы [ездим|едем|ехали|поедем] к родителям. = Shanba kunlari ota-onamiznikiga boramiz.
+K: Borib-keldim → ходил, ездил :: Вчера я ходил в театр = был в театре. «Kuni kecha yo'lda edim» — ехал.
+E: В прошлом году мы ездили в Японию. = O'tgan yili Yaponiyaga borib keldik.
+- На прошлой неделе я [ездил|ехал|еду|поехал] в Бухару и вернулся. = O'tgan hafta Buxoroga borib keldim.
+- Вчера мы [ходили|шли|идём|пойдём] в театр. = Kecha teatrga bordik.
+- Когда я [ехал|ездил|езжу|поеду] домой, позвонил партнёр. = Uyga ketayotganimda hamkor qo'ng'iroq qildi. // Yo'lda, bir tomonga → ехал.
+- Мой сын ещё не [ходит|идёт|шёл|пойдёт] в школу. = O'g'lim hali maktabga bormaydi.
+
+@g.pref1|Приставки: при-, у-, в-, вы-, по-|Harakat old qo'shimchalari 1|B1|F|g.go2,g.where
+T: Old qo'shimcha yo'nalish beradi: при- kelmoq, у- ketmoq, в- kirmoq, вы- chiqmoq, по- yo'lga tushmoq.
+U: O'zbekchada boshqa-boshqa fe'llar (kelmoq, ketmoq, kirmoq, chiqmoq), ruschada bitta o'zak + prefiks.
+B: Prefiks|Ma'no|СВ / НСВ ;; при-|kelmoq|прийти / приходить ;; у-|ketmoq|уйти / уходить ;; в-|kirmoq|войти / входить ;; вы-|chiqmoq|выйти / выходить
+K: Kelish va ketish :: при- + куда: приехал в Ташкент. у- + откуда: уехал из Ташкента.
+E: Партнёры приехали утром, а уехали вечером. = Hamkorlar ertalab kelib, kechqurun ketdi.
+- Делегация [приехала|уехала|выехала|заехала] в Ташкент вчера. = Delegatsiya Toshkentga kecha keldi.
+- Директора нет, он уже [ушёл|пришёл|вошёл|шёл]. = Direktor yo'q, u allaqachon ketgan.
+- Когда вы [придёте|уйдёте|выйдете|ушли] к нам в гости? = Biznikiga qachon mehmonga kelasiz?
+- Он [уехал|приехал|въехал|ездил] из города на неделю. = U shahardan bir haftaga ketdi.
+K: Kirish, chiqish, yo'lga tushish :: войти в + вин., выйти из + род., пойти / поехать — boshlanish yoki niyat.
+E: Он вышел из кабинета и пошёл домой. = U xonadan chiqib, uyga ketdi.
+- Можно [войти|выйти|уйти|прийти]? — Да, входите. = Kirsam bo'ladimi? — Ha, kiring.
+- Он [вышел|вошёл|пришёл|зашёл] из кабинета на минуту. = U xonadan bir daqiqaga chiqdi.
+- Завтра я [поеду|езжу|ехал|ездил] в министерство. = Ertaga vazirlikka boraman.
+- [Входите|Выходите|Уходите|Ходите], пожалуйста, мы вас ждём. = Marhamat, kiring, sizni kutyapmiz.
+
+@g.pref2|Приставки: под-, от-, за-, пере-, до-, про-|Harakat old qo'shimchalari 2|B1|F|g.pref1
+T: под- yaqinlashmoq, от- uzoqlashmoq, за- yo'l-yo'lakay kirmoq, пере- kesib o'tmoq/ko'chmoq, до- yetib bormoq, про- yonidan/ichidan o'tmoq.
+U: «Yo'l-yo'lakay kirib o'tmoq» — bitta so'z: зайти. «Yetib bordim» — дошёл, доехал.
+B: Prefiks|Predlog|Misol ;; под-|к + дат.|подойти к двери ;; от-|от + род.|отойти от окна ;; за-|в, к|зайти в магазин ;; пере-|через|перейти через дорогу ;; до-|до + род.|дойти до метро ;; про-|мимо|пройти мимо банка
+K: под- / от- / до- :: Predlog prefiksga mos: подойти к…, отойти от…, дойти до….
+E: Подойдите к столу, пожалуйста. = Stolga yaqin keling, iltimos.
+- [Подойдите|Отойдите|Перейдите|Зайдите] к доске, пожалуйста. = Doskaga yaqinlashing, iltimos.
+- Как [дойти|зайти|уйти|отойти] до метро? = Metrogacha qanday borsa bo'ladi?
+- [Отойдите|Подойдите|Дойдите|Зайдите] от двери! = Eshikdan nari turing!
+- Мы [доехали|заехали|уехали|переехали] до Самарканда за два часа. = Samarqandgacha ikki soatda yetib bordik.
+K: за- / пере- / про- :: зайти в магазин — do'konga kirib o'tmoq; переехать — ko'chmoq; пройти мимо — yonidan o'tmoq.
+E: По дороге я зайду в банк. = Yo'l-yo'lakay bankka kirib o'taman.
+- По дороге домой я [зайду|дойду|перейду|отойду] в магазин. = Uyga ketayotib do'konga kiraman.
+- Наш офис [переехал|доехал|подъехал|заехал] в новое здание. = Ofisimiz yangi binoga ko'chdi.
+- Осторожно [переходите|подходите|заходите|отходите] дорогу! = Yo'lni ehtiyot bo'lib kesib o'ting!
+- Мы [прошли|дошли|зашли|перешли] мимо вашей школы. = Maktabingiz yonidan o'tdik.
+
+@g.plobl|Множественное число в падежах|Ko'plik kelishiklarda|B1|K|g.adjf,g.num
+T: Ko'plikda dat/твор/пр. hamma rodga bir xil: -ам, -ами, -ах. Sifatlar: -ым, -ыми, -ых.
+U: O'zbekchada -lar + kelishik (maktab-lar-da). Ruschada bitta qo'shimcha ikkalasini bajaradi: в школ-ах.
+B: Kelishik|Sifat|Ot ;; род.|новых|школ ;; дат.|новым|школам ;; твор.|новыми|школами ;; пр.|новых|школах
+K: Otlar: -ам, -ами, -ах :: учителям, учителями, об учителях. Istisno: людьми, детьми.
+E: Мы работаем с частными школами. = Biz xususiy maktablar bilan ishlaymiz.
+- Программа работает в пяти [школах|школ|школам|школами]. = Dastur beshta maktabda ishlayapti.
+- Я разослал письма всем [учителям|учителями|учителей|учителях]. = Hamma o'qituvchilarga xat yubordim.
+- Мы встретились с [родителями|родителям|родителей|родителях]. = Ota-onalar bilan uchrashdik.
+- Она любит работать с [детьми|детями|детям|детей]. = U bolalar bilan ishlashni yaxshi ko'radi.
+K: Sifatlar: -ых, -ым, -ыми :: в новых школах, к новым партнёрам, с новыми идеями.
+E: Мы говорили о новых проектах. = Yangi loyihalar haqida gaplashdik.
+- Мы открылись в [разных|разным|разными|разные] районах. = Turli tumanlarda ochildik.
+- Он познакомился с [новыми|новым|новых|новые] партнёрами. = U yangi hamkorlar bilan tanishdi.
+- Спасибо [всем|всех|всеми|все] участникам! = Hamma ishtirokchilarga rahmat!
+- У нас нет [свободных|свободным|свободными|свободные] мест. = Bo'sh joyimiz yo'q.
+
+@g.kotor|Который|Qaysiki: который|B1|G|g.adjf,g.svoj
+T: который rod va sonni oldingi otdan, kelishikni esa o'z gapidagi vazifasidan oladi.
+U: O'zbekcha sifatdosh otdan oldin keladi: «kecha kelgan odam». Ruschada keyin: человек, который пришёл вчера.
+B: Rod|Bosh|Tushum|Предл. ;; он|который|который / которого|в котором ;; она|которая|которую|в которой ;; они|которые|которые / которых|в которых
+K: Ega vazifasida :: Человек, который звонил… / Школа, которая открылась…
+E: Это учитель, который работает у нас. = Bu bizda ishlaydigan o'qituvchi.
+- Это школа, [которая|который|которую|которой] открылась в сентябре. = Bu sentabrda ochilgan maktab.
+- Это люди, [которые|который|которых|которым] помогли нам. = Bular bizga yordam bergan odamlar.
+- Письмо, [которое|который|которая|которого] пришло утром, очень важное. = Ertalab kelgan xat juda muhim.
+- Где координатор, [который|которого|которая|которому] отвечает за проект? = Loyihaga mas'ul koordinator qani?
+K: Boshqa kelishiklarda :: Kelishikni ikkinchi gapdagi fe'l yoki predlog belgilaydi: дом, в котором я живу.
+E: Книга, которую я читаю, очень интересная. = O'qiyotgan kitobim juda qiziq.
+- Договор, о [котором|который|которого|которым] мы говорили, готов. = Biz gaplashgan shartnoma tayyor.
+- Программа, [которую|которая|которой|который] мы выбрали, работает. = Biz tanlagan dastur ishlayapti.
+- Партнёр, с [которым|который|котором|которого] я встретился, из Японии. = Men uchrashgan hamkor Yaponiyadan.
+- Это директор, [которому|который|которого|которым] я звонил. = Bu men qo'ng'iroq qilgan direktor. // звонить кому?
+
+@g.chtoby|Что или чтобы|Что yoki чтобы|B1|G|g.aspfut,g.need
+T: что — fakt («-ligini, deb»). чтобы — maqsad yoki istak; keyin infinitiv yoki o'tgan zamon shakli.
+U: «Kelishingni xohlayman» — Я хочу, чтобы ты пришёл. «Хочу, что ты придёшь» — tipik xato.
+K: Istak, iltimos → чтобы + -л :: Egalar har xil: хочу, чтобы вы…; попросил, чтобы они…; нужно, чтобы….
+E: Я хочу, чтобы вы посмотрели отчёт. = Hisobotni ko'rishingizni xohlayman.
+- Я хочу, чтобы дети [говорили|говорят|будут говорить|говорить] по-русски. = Bolalar ruscha gapirishini xohlayman.
+- Директор попросил, [чтобы|что|если|как] мы подготовили план. = Direktor reja tayyorlashimizni so'radi.
+- Нужно, чтобы все [подписали|подпишут|подписать|подписывают] документ. = Hamma hujjatni imzolashi kerak.
+- Я знаю, [что|чтобы|если|как будто] он приедет завтра. = Uning ertaga kelishini bilaman.
+K: Maqsad → чтобы + infinitiv :: Ega bitta bo'lsa: Я звоню, чтобы узнать цену.
+E: Я учу русский, чтобы свободно говорить. = Erkin gapirish uchun rus tilini o'rganyapman.
+- Мы встретились, чтобы [обсудить|обсудили|обсудим|обсуждали] договор. = Shartnomani muhokama qilish uchun uchrashdik.
+- Он сказал, [что|чтобы|если|чтоб] встреча переносится. = U uchrashuv ko'chirilayotganini aytdi.
+- Я пришёл, [чтобы|что|потому|для] помочь вам. = Sizga yordam berish uchun keldim. // «для» fe'l bilan ishlatilmaydi.
+- Позвоните ему, чтобы [узнать|узнали|узнает|узнаю] время. = Vaqtni bilish uchun unga qo'ng'iroq qiling.
+
+@g.esli|Если и если бы|Shart gaplar|B1|G|g.chtoby
+T: Haqiqiy shart: если + kelasi/hozirgi zamon. Xayoliy shart: если бы + -л, … бы + -л.
+U: Haqiqiy shart kelajakka tegishli bo'lsa, ruschada «если»dan keyin ham kelasi zamon: Если он придёт…
+K: Haqiqiy shart :: Если будет время, я позвоню. Ikkala qismda ham kelasi zamon.
+E: Если будет время, я позвоню вам. = Vaqt bo'lsa, sizga qo'ng'iroq qilaman.
+- Если вы [подпишете|подписали бы|подписать|подписывали] договор сегодня, мы начнём завтра. = Shartnomani bugun imzolasangiz, ertaga boshlaymiz.
+- Если завтра [будет|был бы|быть|есть бы] дождь, мы останемся дома. = Ertaga yomg'ir yog'sa, uyda qolamiz.
+- Если я [опоздаю|опоздал бы|опоздать|опаздывал], начинайте без меня. = Kechiksam, mensiz boshlayvering.
+- [Если|Если бы|Чтобы|Хотя] у вас есть вопросы, пишите. = Savollaringiz bo'lsa, yozing.
+K: Xayoliy shart: бы :: Если бы я знал, я бы позвонил. «бы» ikki marta, fe'llar o'tgan zamon shaklida.
+E: Если бы я знал раньше, я бы помог. = Oldinroq bilganimda, yordam bergan bo'lardim.
+- Если бы у меня [было|есть|будет|быть] время, я бы путешествовал. = Vaqtim bo'lganida, sayohat qilardim.
+- Если бы вы позвонили раньше, мы бы [успели|успеем|успеть|успеваем]. = Oldinroq qo'ng'iroq qilganingizda, ulgurardik.
+- Я [бы|был|буду|будто] хотел задать вопрос. = Savol bermoqchi edim. // «Я бы хотел…» — eng muloyim iltimos shakli.
+- На вашем месте я бы [согласился|соглашусь|согласиться|соглашаюсь]. = O'rningizda bo'lganimda rozi bo'lardim.
+
+@g.conj|Союзы причины и уступки|Sabab va to'siqsizlik|B1|G|g.kotor
+T: потому что (chunki), поэтому (shuning uchun), так как (modomiki), хотя (garchi), несмотря на (-ga qaramay), однако (biroq).
+U: Sabab-natija tartibiga qarang: natija, потому что sabab. Sabab, поэтому natija.
+K: потому что / поэтому / так как :: «Потому что» gap boshida kelmaydi; gap boshida «так как» ishlating.
+E: Я опоздал, потому что были пробки. = Tirbandlik bo'lgani uchun kechikdim.
+- Мы не успели, [потому что|поэтому|хотя|чтобы] было мало времени. = Ulgurmadik, chunki vaqt kam edi.
+- Было мало времени, [поэтому|потому что|хотя|так как] мы не успели. = Vaqt kam edi, shuning uchun ulgurmadik.
+- [Так как|Потому что|Поэтому|Чтобы] школа закрыта, встреча будет онлайн. = Maktab yopiq bo'lgani uchun uchrashuv onlayn bo'ladi.
+- Он устал, [но|потому что|поэтому|чтобы] продолжает работать. = U charchagan, lekin ishlashda davom etyapti.
+K: хотя / несмотря на :: хотя + butun gap; несмотря на + вин. (несмотря на дождь).
+E: Хотя было трудно, мы справились. = Qiyin bo'lsa ham, eplay oldik.
+- [Хотя|Несмотря на|Поэтому|Потому что] проект сложный, мы его закончим. = Loyiha murakkab bo'lsa ham, uni tugatamiz.
+- [Несмотря на|Хотя|Однако|Потому что] дождь, все пришли. = Yomg'irga qaramay, hamma keldi.
+- Цена высокая, [однако|поэтому|потому что|чтобы] качество отличное. = Narx yuqori, biroq sifat a'lo.
+- Он согласился, [хотя|несмотря на|поэтому|чтобы] у него были сомнения. = Shubhalari bo'lsa ham, rozi bo'ldi.
+
+@g.li|Косвенная речь и «ли»|O'zlashtirma gap va «ли»|B1|G|g.chtoby
+T: «-mi, yo'qmi» savolini gap ichida «ли» bilan aytamiz: Я не знаю, придёт ли он. Zamon o'zgarmaydi.
+U: Ruschada bu yerda «если» ishlatilmaydi: «Я не знаю, если он придёт» — inglizchadan kelgan xato.
+K: So'z + ли :: Savolning asosiy so'zi birinchi, keyin ли: есть ли, можно ли, будет ли.
+E: Спросите, есть ли свободное время. = Bo'sh vaqt bormi, so'rang.
+- Я не знаю, [придёт ли|если придёт|придёт если|что придёт] он на встречу. = Uning uchrashuvga kelish-kelmasligini bilmayman.
+- Узнайте, [есть ли|если|ли есть|что ли] у них вопросы. = Savollari bor-yo'qligini bilib bering.
+- Он спросил, [можно ли|если можно|что можно|ли можно] перенести встречу. = U uchrashuvni ko'chirsa bo'ladimi, deb so'radi.
+- Меня интересует, [работает ли|если работает|что работает|ли работает] программа. = Dastur ishlayaptimi, shu meni qiziqtiradi.
+K: Zamon saqlanadi :: Он сказал: «Я приду» → Он сказал, что придёт. Ruschada zamon siljimaydi.
+E: Она сказала, что позвонит вечером. = U kechqurun qo'ng'iroq qilishini aytdi.
+- Вчера он сказал, что [придёт|пришёл бы|прийти|приходил бы] завтра. = Kecha u ertaga kelishini aytdi.
+- Она спросила, [где|что|ли|чтобы] находится офис. = U ofis qayerdaligini so'radi.
+- Он сказал, [что|чтобы|ли|если] работает в банке. = U bankda ishlashini aytdi.
+- Мама сказала, [чтобы|что|если|ли] я купил хлеб. = Onam non olishimni aytdi. // Buyruqni yetkazish → чтобы + -л.
+
+@g.nikto|Отрицательные местоимения|Hech kim, hech narsa|B1|G|g.pron,g.have
+T: никто, ничего, никогда, нигде, никуда + не + fe'l. Ikki inkor — majburiy.
+U: O'zbekchadagidek: «hech kim kelmadi» — никто не пришёл. Predlog o'rtaga kiradi: ни с кем, ни о чём.
+B: Savol|Inkor ;; кто|никто не ;; что|ничего не ;; где|нигде не ;; когда|никогда не ;; с кем|ни с кем не
+K: ни- … не :: Я ничего не знаю. Никто не ответил.
+E: Я никогда не был в Японии. = Men hech qachon Yaponiyada bo'lmaganman.
+- Я [ничего|никто|что|нечего] не понял. = Men hech narsani tushunmadim.
+- [Никто|Кто|Некто|Никого] не ответил на письмо. = Hech kim xatga javob bermadi.
+- Он никогда [не|ни|нет|без] опаздывает. = U hech qachon kechikmaydi.
+- Мы [нигде|никуда|где|некуда] не нашли эту книгу. = Bu kitobni hech qayerdan topmadik.
+K: Predlog bilan :: ни + predlog + кого/кому/чем/ком: ни у кого, ни с кем, ни о чём.
+E: Он ни с кем не говорил. = U hech kim bilan gaplashmadi.
+- Я [ни с кем|с никем|никем|ни кем] не обсуждал это. = Buni hech kim bilan muhokama qilmadim.
+- Они [ни о чём|о ничём|о ничего|ни чём] не договорились. = Ular hech narsaga kelisha olmadi.
+- Здесь [никого|никто|ничего|некого] нет. = Bu yerda hech kim yo'q.
+- Мне [нечего|ничего|нечто|ничто] делать. = Qiladigan ishim yo'q. // нечего + infinitiv — «-digan narsa yo'q».
+
+@g.nibud|-то и -нибудь|Kimdir, birortasi|B1|G|g.nikto
+T: -то — aniq, lekin men bilmayman (кто-то звонил). -нибудь — baribir kim/nima (позовите кого-нибудь).
+U: -dir ≈ -то (kimdir), birorta/biror ≈ -нибудь.
+K: -то yoki -нибудь :: O'tgan/hozirgi fakt → -то. Savol, buyruq, kelajak, «если» → -нибудь.
+E: Кто-то звонил, но не представился. = Kimdir qo'ng'iroq qildi, lekin o'zini tanishtirmadi.
+- [Кто-то|Кто-нибудь|Никто|Кто-либо бы] оставил здесь телефон. = Kimdir bu yerda telefonini qoldiribdi.
+- [Кто-нибудь|Кто-то|Никто|Некто] говорит по-узбекски? = Birortangiz o'zbekcha gapirasizmi?
+- Давайте встретимся [когда-нибудь|когда-то|никогда|однажды было] на неделе. = Keling, shu hafta biror kuni uchrashaylik.
+- Он [что-то|что-нибудь|ничто|чего-нибудь] сказал, но я не услышал. = U nimadir dedi, lekin eshitmadim.
+
+@g.asp2|Вид: отрицание и инфинитив|Fe'l turi: inkor va infinitiv|B1|F|g.aspfut,g.imp
+T: начать, продолжать, закончить + doim НСВ. нельзя + НСВ = taqiq; нельзя + СВ = imkonsiz.
+U: «Нельзя открывать» — ochish taqiqlangan. «Нельзя открыть» — ochib bo'lmaydi (qulflangan).
+K: Faza fe'llari + НСВ :: начал работать, закончил писать, перестал звонить, продолжает расти.
+E: Мы начали работать в сентябре. = Sentabrda ishlay boshladik.
+- Он начал [учить|выучить|выучит|учил] русский в мае. = U may oyida rus tilini o'rgana boshladi.
+- Перестаньте [звонить|позвонить|звоните|позвоните] ночью! = Tunda qo'ng'iroq qilishni bas qiling!
+- Мы продолжаем [искать|найти|ищем|поискать] партнёров. = Hamkor qidirishda davom etyapmiz.
+- Я закончил [писать|написать|написал|пишу] отчёт. = Hisobot yozishni tugatdim.
+K: Нельзя, не нужно, забыть, успеть :: не нужно, не стоит + НСВ. забыть, успеть, удалось + СВ.
+E: Я забыл позвонить. = Qo'ng'iroq qilishni unutdim.
+- Не нужно [покупать|купить|купите|купил] билет, вход свободный. = Chipta olish kerak emas, kirish bepul.
+- Я не успел [закончить|заканчивать|закончу|закончил] отчёт. = Hisobotni tugatishga ulgurmadim.
+- Дверь сломана, её нельзя [открыть|открывать|открой|открыл]. = Eshik buzilgan, uni ochib bo'lmaydi.
+- Нам удалось [договориться|договариваться|договорились|договоримся] о цене. = Narxni kelishib olishga muvaffaq bo'ldik.
+
+@g.cause|Предлоги причины и цели|Sabab va maqsad predloglari|B1|K|g.conj,g.gen|gent
+T: из-за + род. (yomon sabab), благодаря + дат. (yaxshi sabab), ради + род. (uchun, hurmati), по + дат. (bo'yicha).
+U: O'zbekcha «tufayli» ikkalasiga ham ishlatiladi. Ruschada yaxshi natija — благодаря, yomon natija — из-за.
+K: из-за yoki благодаря :: из-за дождя (kechikdik), благодаря вам (uddaladik).
+E: Мы опоздали из-за пробок. = Tirbandlik tufayli kechikdik.
+- Рейс отменили [из-за|благодаря|ради|для] снега. = Qor tufayli reys bekor qilindi.
+- [Благодаря|Из-за|Ради|По] вашей помощи мы выиграли. = Yordamingiz tufayli g'olib bo'ldik.
+- Мы опоздали из-за [дождя|дождь|дождю|дождём]. = Yomg'ir tufayli kechikdik.
+- Благодаря [учителям|учителей|учителями|учителя] дети полюбили математику. = O'qituvchilar tufayli bolalar matematikani yaxshi ko'rib qoldi.
+K: по + дательный :: по телефону, по плану, по почте, учебник по математике, по субботам.
+E: Поговорим по телефону. = Telefonda gaplashamiz.
+- Всё идёт по [плану|план|плана|планом]. = Hammasi reja bo'yicha ketyapti.
+- Это учебник по [математике|математика|математику|математикой]. = Bu matematika bo'yicha darslik.
+- Отправьте документы по [почте|почта|почту|почтой]. = Hujjatlarni pochta orqali yuboring.
+- Я делаю это ради [семьи|семья|семье|семью]. = Buni oilam uchun qilyapman.
+
+@g.short|Краткие прилагательные|Qisqa sifatlar|B1|G|g.adj,g.pres2
+T: Kesim vazifasida: готов, готова, готово, готовы. Holat yoki munosabat bildiradi.
+U: O'zbekcha «tayyorman, roziman, band» — aynan qisqa sifatlar: готов, согласен, занят.
+B: он|она|оно|они ;; готов|готова|готово|готовы ;; согласен|согласна|согласно|согласны ;; должен|должна|должно|должны ;; занят|занята|занято|заняты
+K: Moslashtirish :: «Вы» bilan doim ko'plik: Вы готовы? Вы согласны?
+E: Я согласен с вами. = Men sizga qo'shilaman. (erkak)
+- Вы [готовы|готов|готова|готовые] начать? = Boshlashga tayyormisiz?
+- Она [согласна|согласен|согласны|согласная] с планом. = U rejaga rozi.
+- Извините, директор сейчас [занят|занята|занятый|заняты]. = Kechirasiz, direktor hozir band. (erkak)
+- Договор уже [готов|готова|готовый|готовы]. = Shartnoma tayyor.
+K: должен + infinitiv; рад, уверен :: Я должен идти. Мы рады вас видеть. Я уверен, что….
+E: Мы должны закончить сегодня. = Bugun tugatishimiz kerak.
+- Мы [должны|должен|должна|должно] ответить до пятницы. = Jumagacha javob berishimiz kerak. {должен}
+- Анна [должна|должен|должны|должно] прийти в пять. = Anna beshda kelishi kerak. {должен}
+- Мы [рады|рад|рада|радые] вас видеть. = Sizni ko'rganimizdan xursandmiz. {рад}
+- Он [уверен|уверена|уверены|уверенный], что всё получится. = U hammasi o'xshashiga ishonadi.
+
+@g.govern|Управление глаголов|Fe'l boshqaruvi|B1|K|g.plobl,g.cause
+T: Har bir fe'l o'z predlogi va kelishigini talab qiladi. Ularni fe'l bilan birga yodlang: зависеть от чего, участвовать в чём.
+U: O'zbekcha qo'shimcha yordam bermaydi: «bog'liq» — зависит от, «ishtirok etmoq» — участвовать в, «ishonmoq» — верить в / доверять кому.
+B: Fe'l|Boshqaruv ;; зависеть|от + род. ;; отвечать|за + вин. ;; участвовать|в + пр. ;; работать|над + твор. ;; отказаться|от + род. ;; обратиться|к + дат. ;; согласиться|с + твор., на + вин.
+K: Ish fe'llari 1 :: отвечать за проект, участвовать в конференции, зависеть от цены'.
+E: Анна отвечает за обучение учителей. = Anna o'qituvchilarni o'qitishga mas'ul.
+- Всё зависит [от|из|с|на] цены'. = Hammasi narxga bog'liq.
+- Кто отвечает [за|на|о|от] этот проект? = Bu loyihaga kim mas'ul?
+- Мы участвуем в [конференции|конференцию|конференция|конференцией]. = Konferensiyada ishtirok etyapmiz.
+- Мы работаем над новым [проектом|проекте|проекта|проект]. = Yangi loyiha ustida ishlayapmiz.
+K: Ish fe'llari 2 :: обратиться к директору, отказаться от предложения, договориться о встрече, доверять партнёру.
+E: Обратитесь к нашему координатору. = Koordinatorimizga murojaat qiling.
+- По этому вопросу обратитесь [к|в|на|от] директору. = Bu masalada direktorga murojaat qiling.
+- Они отказались [от|из|с|к] нашего предложения. = Ular taklifimizni rad etdi.
+- Давайте договоримся [о|на|за|про] встрече. = Keling, uchrashuvni kelishib olamiz.
+- Мы доверяем нашим [партнёрам|партнёров|партнёрами|партнёры]. = Hamkorlarimizga ishonamiz.
+
+@g.partact|Действительные причастия|Faol sifatdoshlar|B2|F|g.kotor,g.asp2
+T: Hozirgi: -ущ-/-ющ-, -ащ-/-ящ- (работающий — ishlayotgan). O'tgan: -вш- (подписавший — imzolagan). Yozma va rasmiy nutqqa xos.
+U: O'zbekcha -yotgan, -gan sifatdoshlariga to'g'ri keladi. который bilan almashtirsa bo'ladi: работающий = который работает.
+K: Hozirgi zamon :: «они» shaklidan: работают → работающий, говорят → говорящий.
+E: Учитель, работающий в этой школе, — мой друг. = Shu maktabda ishlaydigan o'qituvchi — do'stim.
+- Мы ищем сотрудника, [говорящего|говорящий|говорящим|говорившую] по-японски. = Yaponcha gapiradigan xodim qidiryapmiz. {говорящий}
+- Дети, [живущие|живущий|живущих|живших] рядом, ходят пешком. = Yaqin yashaydigan bolalar piyoda qatnaydi. {живущий}
+- В [работающей|работающая|работающую|работающем] группе десять человек. = Ishlab turgan guruhda o'n kishi bor. {работающий}
+- Вопрос, [интересующий|интересующая|интересующего|интересующие] всех, — это цена. = Hammani qiziqtirayotgan savol — bu narx. {интересующий}
+K: O'tgan zamon :: -л o'rniga -вш-: подписал → подписавший, написал → написавший.
+E: Директор, подписавший договор, уехал. = Shartnomani imzolagan direktor ketdi.
+- Учителя, [прошедшие|прошедший|прошедших|проходящий] обучение, получат сертификат. = O'qishdan o'tgan o'qituvchilar sertifikat oladi. {прошедший}
+- Компания, [выигравшая|выигравший|выигравшую|выигравшие] тендер, начинает работу. = Tenderni yutgan kompaniya ish boshlayapti. {выигравший}
+- Я позвонил человеку, [написавшему|написавший|написавшего|написавшим] письмо. = Xat yozgan odamga qo'ng'iroq qildim. {написавший}
+- Гости, [приехавшие|приехавший|приехавших|приезжающая] вчера, уже в отеле. = Kecha kelgan mehmonlar allaqachon mehmonxonada. {приехавший}
+
+@g.partpas|Страдательные причастия|Majhul sifatdoshlar|B2|F|g.short,g.partact
+T: Natija holati: подписан, сделано, открыта (-н, -ен, -т). Rasmiy xabarlarda juda ko'p: Договор подписан.
+U: O'zbekcha -ilgan / -langan: imzolangan — подписан, ochilgan — открыт, qilingan — сделан.
+B: Fe'l|Qisqa|To'liq ;; подписать|подписан|подписанный ;; решить|решён|решённый ;; открыть|открыт|открытый ;; создать|создан|созданный
+K: Qisqa shakl — kesim :: договор подписан, встреча перенесена, письмо отправлено, вопросы решены.
+E: Договор подписан, деньги отправлены. = Shartnoma imzolangan, pul yuborilgan.
+- Договор уже [подписан|подписана|подписанный|подписал]. = Shartnoma allaqachon imzolangan.
+- Встреча [перенесена|перенесён|перенесено|перенесла] на среду. = Uchrashuv chorshanbaga ko'chirilgan.
+- Все вопросы [решены|решён|решена|решённые]. = Hamma masalalar hal qilingan.
+- Письмо было [отправлено|отправлен|отправлена|отправило] вчера. = Xat kecha yuborilgan edi.
+K: To'liq shakl — aniqlovchi; -ся bilan majhul :: подписанный договор; Договор готовится юристом (jarayon).
+E: Вот подписанный договор. = Mana imzolangan shartnoma.
+- Пришлите [подписанный|подписан|подписавший|подписана] договор. = Imzolangan shartnomani yuboring.
+- Школа [построена|построен|построила|построенная] в прошлом году. = Maktab o'tgan yili qurilgan.
+- Документ готовится нашим [юристом|юрист|юристу|юриста]. = Hujjat yuristimiz tomonidan tayyorlanyapti.
+- Это решение, [принятое|принято|принявшее|принятый] директором. = Bu direktor qabul qilgan qaror. {принятый}
+
+@g.deepr|Деепричастия|Ravishdoshlar|B2|F|g.partact
+T: Qo'shimcha harakat: НСВ → -я (читая — o'qib turib), СВ → -в (прочитав — o'qib bo'lib). Egasi asosiy fe'l bilan bir xil bo'lishi shart.
+U: O'zbekcha -ib, -gach, -ganda ravishdoshlariga juda yaqin: kelib — придя, o'qib bo'lgach — прочитав.
+K: Bir vaqtda: -я :: читать → читая, говорить → говоря, работать → работая.
+E: Работая вместе, мы сделаем больше. = Birga ishlab, ko'proq ish qilamiz.
+- [Отвечая|Отвечающий|Ответил|Отвечает] на вопрос, он улыбнулся. = Savolga javob berayotib, u jilmaydi.
+- Честно [говоря|говорящий|сказал|говорю], план слабый. = Rostini aytganda, reja zaif.
+- Она слушала, не [перебивая|перебивающая|перебила|перебивает]. = U gapni bo'lmasdan tingladi.
+- [Учитывая|Учитывающий|Учёл|Учитывает] ситуацию, мы согласны. = Vaziyatni hisobga olib, rozimiz.
+K: Oldin tugagan: -в :: прочитать → прочитав, закончить → закончив; прийти → придя.
+E: Закончив работу, он ушёл домой. = Ishni tugatib, u uyga ketdi.
+- [Прочитав|Прочитавший|Читал|Прочитал] договор, директор его подписал. = Shartnomani o'qib chiqib, direktor uni imzoladi.
+- [Получив|Получивший|Получил|Получает] ответ, сразу позвоните мне. = Javobni olgach, darhol menga qo'ng'iroq qiling.
+- [Обсудив|Обсудивший|Обсудил|Обсуждали] все детали, мы пожали руки. = Hamma tafsilotlarni muhokama qilib, qo'l siqishdik.
+- [Вернувшись|Вернувшийся|Вернулся|Вернуться] из Токио, он написал отчёт. = Tokiodan qaytgach, u hisobot yozdi.
+
+@g.numobl|Числительные в падежах|Sonlar kelishiklarda|B2|K|g.plobl,g.num
+T: Sonlar ham turlanadi: два → двух, двум, двумя; пять → пяти, пятью. Ot bilan son bir kelishikda turadi.
+U: O'zbekchada «beshta maktabda» — son o'zgarmaydi. Ruschada: в пяти школах, с двумя партнёрами.
+B: Bosh|Род./Пр.|Дат.|Твор. ;; два|двух|двум|двумя ;; три|трёх|трём|тремя ;; пять|пяти|пяти|пятью ;; сорок|сорока|сорока|сорока ;; сто|ста|ста|ста
+K: 2, 3, 4 :: двух, трёх, четырёх; двум, трём, четырём; двумя, тремя, четырьмя.
+E: Мы работаем в двух городах. = Biz ikki shaharda ishlaymiz.
+- Мы говорили с [двумя|двух|двум|два] партнёрами. = Ikki hamkor bilan gaplashdik.
+- Школа работает в [трёх|трём|тремя|три] филиалах. = Maktab uch filialda ishlaydi.
+- Я отправил письмо [двум|двух|двумя|два] директорам. = Ikki direktorga xat yubordim.
+- Мы ждём ответа от [четырёх|четырём|четыре|четырьмя] школ. = To'rtta maktabdan javob kutyapmiz.
+K: 5+ va foizlar :: более пяти лет, около ста человек, рост на десять процентов, скидка в пять процентов.
+E: Пришло около ста человек. = Yuzga yaqin odam keldi.
+- Он работает здесь более [пяти|пять|пятью|пятая] лет. = U bu yerda besh yildan ortiq ishlaydi.
+- На встрече было около [ста|сто|стам|сотня] человек. = Uchrashuvda yuzga yaqin odam bor edi.
+- Продажи выросли [на|в|от|за] двадцать процентов. = Savdo yigirma foizga o'sdi.
+- Мы открыли школы в [пяти|пять|пятью|пятых] районах. = Beshta tumanda maktab ochdik.
+
+@g.formal|Официальный стиль|Rasmiy uslub|B2|G|g.govern,g.partpas
+T: Hujjat va rasmiy xatlarda: в связи с + твор., в соответствии с + твор., согласно + дат., в течение + род., в случае + род.
+U: «Shartnomaga muvofiq» — согласно договору (дательный!), «shu munosabat bilan» — в связи с этим.
+K: Predlog birikmalari :: в связи с праздником, согласно плану, в течение недели, в случае отказа.
+E: В связи с праздником офис закрыт. = Bayram munosabati bilan ofis yopiq.
+- Согласно [договору|договора|договор|договором], оплата до пятого числа. = Shartnomaga ko'ra, to'lov beshinchi sanagacha. // Rasmiy uslubda согласно + дательный.
+- Ответ придёт в [течение|течении|течению|течением] недели. = Javob hafta davomida keladi. // Vaqt ma'nosida doim -е: в течение.
+- В связи с [отпуском|отпуска|отпуску|отпуск] директора встреча переносится. = Direktor ta'tilda bo'lgani munosabati bilan uchrashuv ko'chiriladi.
+- В случае [вопросов|вопросы|вопросам|вопросами] обращайтесь к координатору. = Savollar bo'lsa, koordinatorga murojaat qiling.
+K: Xat iboralari :: Прошу вас сообщить… Направляем вам… Благодарим за… Просим подтвердить…
+E: Благодарим вас за сотрудничество. = Hamkorlik uchun minnatdormiz.
+- [Просим|Спрашиваем|Попросили бы|Проси] вас подтвердить участие. = Ishtirokingizni tasdiqlashingizni so'raymiz.
+- [Направляем|Направляемся|Направлен|Направьте мы] вам подписанный договор. = Sizga imzolangan shartnomani yo'llaymiz.
+- Благодарим вас [за|на|для|от] быстрый ответ. = Tezkor javobingiz uchun rahmat.
+- С [уважением|уважение|уважения|уважению], Мухаммад Юлдошев. = Hurmat bilan, Muhammad Yuldoshev.
+
+@g.partic|Частицы: же, ведь, -то, разве, неужели|Yuklamalar|B2|G|g.nibud,g.li
+T: Yuklamalar gapga ohang beradi: ведь (axir), же (axir, -ku), разве (nahotki, shunday emasmi?), неужели (nahotki!), именно (aynan).
+U: O'zbekcha -ku, -da, axir, nahotki bilan bir xil ish qiladi. Tabiiy eshitilish uchun kuniga 2–3 marta ataylab ishlating.
+K: ведь, же, именно :: Я же говорил! — Aytgandim-ku! Ведь это важно. — Axir bu muhim.
+E: Я же говорил вам об этом! = Sizga bu haqda aytgandim-ku!
+- Я [же|ли|бы|разве] говорил, что он опоздает! = U kechikadi deb aytgandim-ku!
+- Помоги ему, [ведь|разве|ли|неужели] он твой брат. = Unga yordam ber, axir u ukang.
+- [Именно|Разве|Ведь ли|Неужели] поэтому мы выбрали эту программу. = Aynan shuning uchun bu dasturni tanladik.
+- Когда [же|ли|ведь бы|разве] придёт ответ? = Javob qachon keladi axir?
+K: разве, неужели, вряд ли, как раз :: разве — shubha; неужели — hayrat; вряд ли — dargumon; как раз — ayni.
+E: Неужели уже десять часов? = Nahotki soat allaqachon o'n bo'ldi?
+- [Разве|Ведь|Именно|Пусть] вы не получили моё письмо? = Xatimni olmaganmisiz axir?
+- Он [вряд ли|разве|неужели|именно] успеет к пятнице. = U jumagacha ulgurishi dargumon.
+- Вы [как раз|вряд ли|разве|едва ли] вовремя, мы начинаем. = Ayni vaqtida keldingiz, boshlayapmiz.
+- [Неужели|Вряд ли|Именно|Как раз] это правда?! = Nahotki bu rost bo'lsa?!
+
+@g.imps|Безличные предложения|Shaxssiz gaplar|B2|G|g.short,g.need
+T: Ega yo'q: мне не спится, говорят, что…, здесь не курят, приходится ждать, хочется пить.
+U: «Uxlagim kelmayapti» — мне не спится; «aytishlaricha» — говорят. Dativ + -ся fe'li o'zbekcha -gim keladi ga yaqin.
+K: Говорят, принято, приходится :: они-shakli egasiz — «umuman odamlar»: Здесь говорят по-узбекски.
+E: Говорят, что цены вырастут. = Aytishlaricha, narxlar oshadi.
+- [Говорят|Говорит|Говорить|Говорим], что зима будет холодной. = Aytishlaricha, qish sovuq bo'ladi.
+- Мне [приходится|прихожу|приходит|приходить] много ездить. = Ko'p yurishimga to'g'ri keladi.
+- У нас не [принято|принят|приняли|принимать] опаздывать. = Bizda kechikish odat emas.
+- Здесь не [курят|курит|курить бы|курим мы]. = Bu yerda chekilmaydi.
+K: Dativ + -ся :: мне хочется, мне кажется, нам удалось, ему не работается.
+E: Мне кажется, это хорошая идея. = Menimcha, bu yaxshi g'oya.
+- Мне [кажется|кажусь|кажет|казаться], вы правы. = Menimcha, siz haqsiz.
+- [Мне|Я|Меня|Мной] хочется отдохнуть. = Dam olgim kelyapti.
+- Нам [удалось|удались|удался|удастся вчера] найти решение. = Yechim topishga muvaffaq bo'ldik.
+- Сегодня мне плохо [работается|работаю|работает|работать]. = Bugun ishim yurishmayapti.
+
+@g.sam|Сам и самый, весь и всё|O'zi va eng, butun va hamma|B2|K|g.plobl,g.svoj
+T: сам — o'zi, shaxsan (сам директор). самый — eng, aynan (самый конец). весь — butun, все — hamma odamlar, всё — hamma narsa.
+U: «O'zim qildim» — Я сам сделал. Ayol: сама. Ko'plik: сами.
+K: сам / самый :: сам moslashadi: сам, сама, само, сами. самый + sifat yoki joy: в самом центре.
+E: Я сам подготовил отчёт. = Hisobotni o'zim tayyorladim.
+- Анна [сама|сам|самая|сами] написала договор. = Anna shartnomani o'zi yozdi.
+- Мы [сами|самые|сам|саму] решим эту проблему. = Bu muammoni o'zimiz hal qilamiz.
+- Офис находится в [самом|самым|сам|самый] центре города. = Ofis shaharning qoq markazida. {самый}
+- Он дошёл до [самого|самый|сам|самом] конца. = U eng oxirigacha bordi. {самый}
+K: весь, всё, все :: все пришли — hamma keldi; всё готово — hammasi tayyor; всю неделю — butun hafta.
+E: Всё готово, все пришли. = Hammasi tayyor, hamma keldi.
+- [Все|Всё|Весь|Всех] согласны с планом. = Hamma rejaga rozi.
+- [Всё|Все|Весь|Вся] будет хорошо. = Hammasi yaxshi bo'ladi.
+- Мы работали [всю|вся|весь|всей] неделю. = Butun hafta ishladik.
+- Спасибо за [всё|все|весь|всего]! = Hammasi uchun rahmat!

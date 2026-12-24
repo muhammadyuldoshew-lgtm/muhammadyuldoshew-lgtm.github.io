@@ -1,0 +1,470 @@
+@g.sound|Ударение и чтение|Urg'u va o'qish|A1|G|
+T: Ruschada so'z qanday yozilgan bo'lsa, doim shunday o'qilmaydi. Hamma narsani urg'u hal qiladi: urg'uli unli aniq va cho'ziq, urg'usizi qisqa va xira aytiladi.
+U: O'zbekchada urg'u deyarli doim oxirgi bo'g'inda. Ruschada esa istalgan bo'g'inda bo'ladi va ma'noni o'zgartiradi: за́мок (qasr), замо́к (qulf).
+K: Urg'usiz «о» :: Urg'u tushmagan о qisqa «a» kabi o'qiladi: Москва → [maskva], хорошо → [xarasho].
+E: Москва большая. = Moskva katta.
+- Это очень [хорошо|харашо|хорашо|харошо]. = Bu juda yaxshi. // Eshitilishi [xarasho], lekin ikkala urg'usiz «о» ham yoziladi.
+- Я вижу большую [дорогу|дарогу|дорагу|дарагу]. = Men katta yo'lni ko'ryapman.
+- На столе стои'т [молоко|малако|молако|малоко]. = Stol ustida sut turibdi.
+- У нас новый [договор|дагавор|договар|дагавар]. = Bizda yangi shartnoma bor.
+K: So'z oxiridagi jarangli undosh :: So'z oxirida б, в, г, д, ж, з jarangsiz eshitiladi: год → [гот], друг → [друк]. Yozuvda o'zgarmaydi.
+E: Мой друг живёт здесь. = Do'stim shu yerda yashaydi.
+- Это мой старый [друг|друк|дрюг|друх]. = Bu mening eski do'stim. // Eshitiladi [друк], yoziladi «друг»: ko'pligi — друзья.
+- Прошёл целый [год|гот|готт|гад]. = Butun bir yil o'tdi.
+- На обед у нас [хлеб|хлеп|хлёб|хлебь] и суп. = Tushlikka non va sho'rva bor.
+- Сегодня сильный [мороз|морос|мароз|марос]. = Bugun qattiq sovuq.
+
+@g.gender|Род существительных|Otlarning rodi|A1|K|
+T: Har bir ruscha otning rodi bor: мужской (он), женский (она), средний (оно). Rod sifat, olmosh va o'tgan zamon fe'lining shaklini belgilaydi.
+U: O'zbekchada rod yo'q, shuning uchun uni so'z bilan birga yodlash kerak. Yaxshi xabar: 90% holatda so'zning oxiri aytib turadi.
+B: Oxiri|Rod|Misol ;; undosh, -й|мужской (он)|стол, чай ;; -а, -я|женский (она)|книга, неделя ;; -о, -е|средний (оно)|окно, море ;; -ь|yodlanadi|день (он), ночь (она)
+K: Oxiriga qarab aniqlash :: Undosh va -й → он; -а/-я → она; -о/-е → оно.
+E: Это моя книга. Она новая. = Bu mening kitobim. U yangi.
+- Где договор? — [Он|Она|Оно|Они] на столе. = Shartnoma qani? — U stolda.
+- Где школа? — [Она|Он|Оно|Они] рядом. = Maktab qayerda? — U yaqinda.
+- Где письмо? — [Оно|Он|Она|Они] здесь. = Xat qani? — U shu yerda.
+- Где телефон? — [Он|Она|Оно|Они] в сумке. = Telefon qani? — U sumkada.
+K: Istisnolar :: -ь bilan tugaganlar yodlanadi: день, учитель, рубль — он; ночь, дверь, речь — она. Erkak kishilar -а bilan tugasa ham «он»: папа, дедушка. -мя bilan tugaganlar «оно»: время, имя.
+E: Моё имя — Мухаммад. = Mening ismim Muhammad.
+- [Моё|Мой|Моя|Мои] имя трудное? = Ismim qiyinmi? // -мя bilan tugagan otlar среднего рода: имя, время.
+- Это [мой|моя|моё|мои] папа. = Bu mening dadam.
+- Какая тёмная [ночь|день|утро|вечер]! = Qanday qorong'i tun! // «тёмная» — женский, demak ночь.
+- [Новый|Новая|Новое|Новые] учитель уже пришёл. = Yangi o'qituvchi allaqachon keldi.
+
+@g.this|Это… и отрицание|«Bu …» va inkor|A1|G|g.sound
+T: Hozirgi zamonda ruschada «bo'lmoq» fe'li (быть) aytilmaydi: Я учитель. — Men o'qituvchiman. Yozuvda ikki ot orasiga chiziqcha qo'yiladi: Ташкент — столица.
+U: O'zbekchadagi -man, -san, -miz qo'shimchalarining o'rnini olmosh bosadi. Shuning uchun «я», «мы»ni tashlab ketmang.
+K: Это + ot :: «Это» hamma rodga bir xil: Это стол, это книга, это люди.
+E: Это наш новый офис. = Bu bizning yangi ofisimiz.
+- [Это|Этот|Эта|Эти] мои коллеги. = Bular mening hamkasblarim. // Tanishtirganda doim «это», ko'plikda ham.
+- [Кто|Что|Где|Как] это? — Это наш директор. = Bu kim? — Bu bizning direktorimiz.
+- [Что|Кто|Где|Куда] это? — Это план на неделю. = Bu nima? — Bu haftalik reja.
+- Мы [партнёры|партнёр|партнёром|партнёра]. = Biz hamkormiz.
+K: Inkor: не va нет :: «Не» inkor qilinayotgan so'z oldida turadi. «Нет» — alohida javob.
+E: Нет, это не мой телефон. = Yo'q, bu mening telefonim emas.
+- Я [не|нет|ни|без] врач, я учитель. = Men shifokor emasman, o'qituvchiman.
+- Это ваша машина? — [Нет|Не|Ни|Нету], не моя. = Bu sizning mashinangizmi? — Yo'q, meniki emas.
+- Он [не|нет|ни|нельзя] работает сегодня. = U bugun ishlamayapti.
+- Это [не|нет|ни|ничего] проблема. = Bu muammo emas.
+
+@g.plural|Множественное число|Ko'plik shakli|A1|K|g.gender
+T: Ko'plikda мужской va женский otlar -ы/-и, средний otlar -а/-я oladi.
+U: O'zbekchada bitta -lar yetarli. Ruschada qo'shimcha so'zning oxiriga bog'liq, lekin rod ko'plikda yo'qoladi: sifat hammaga bir xil (новые).
+B: Birlik|Ko'plik|Qoida ;; стол|столы|qattiq undosh → -ы ;; книга|книги|г, к, х, ж, ш, щ, ч dan keyin → -и ;; окно|окна|-о → -а ;; дверь|двери|-ь → -и
+K: -ы yoki -и :: г, к, х, ж, ш, щ, ч dan keyin hech qachon ы yozilmaydi — faqat и.
+E: Это новые книги и столы. = Bular yangi kitoblar va stollar.
+- На столе лежат [книги|книгы|книга|книг]. = Stolda kitoblar yotibdi. {книга}
+- Наши [школы|школи|школа|школ] работают с сентября. = Maktablarimiz sentabrdan ishlaydi.
+- Все [двери|дверы|дверь|дверей] открыты. = Hamma eshiklar ochiq.
+- Эти [уроки|урокы|урок|уроков] очень полезные. = Bu darslar juda foydali.
+K: Noto'g'ri ko'pliklar :: Yodlanadi: человек → люди, ребёнок → дети, друг → друзья, город → города, учитель → учителя, дом → дома.
+E: Мои друзья живут в разных городах. = Do'stlarim turli shaharlarda yashaydi.
+- В офисе уже работают [люди|человеки|людей|человек]. = Ofisda allaqachon odamlar ishlayapti. {человек}
+- Наши [учителя|учители|учитель|учителей] прошли обучение. = O'qituvchilarimiz o'qishdan o'tdi.
+- Мои [дети|ребёнки|ребёнок|детей] любят математику. = Bolalarim matematikani yaxshi ko'radi. {ребёнок}
+- Это очень красивые [города'|городы|город|городов]. = Bular juda chiroyli shaharlar.
+
+@g.poss|Мой, твой, наш, ваш|Egalik olmoshlari|A1|K|g.gender
+T: мой, твой, наш, ваш egasi bo'lgan otning rodi va soniga moslashadi. его, её, их esa hech qachon o'zgarmaydi.
+U: O'zbekchada egalik otga qo'shiladi (kitob-im), ruschada alohida so'z bo'lib oldinda turadi va otning rodiga qaraydi, gapiruvchining jinsiga emas.
+B: он|она|оно|они ;; мой|моя|моё|мои ;; наш|наша|наше|наши ;; ваш|ваша|ваше|ваши
+K: Moslashtirish :: Avval otning rodini toping, keyin olmoshni tanlang: письмо (оно) → моё письмо.
+E: Наша компания работает в Ташкенте. = Kompaniyamiz Toshkentda ishlaydi.
+- Это [наша|наш|наше|наши] команда. = Bu bizning jamoamiz.
+- Где [моё|мой|моя|мои] письмо? = Mening xatim qani?
+- Это [ваши|ваш|ваша|ваше] документы? = Bu sizning hujjatlaringizmi?
+- [Мой|Моя|Моё|Мои] сын учится в школе. = O'g'lim maktabda o'qiydi.
+K: Его, её, их :: Bu uchtasi o'zgarmaydi: его книга, его стол, его дети. «Ихний» deyish xato.
+E: Это их проект, а это наш. = Bu ularning loyihasi, bu esa bizniki.
+- Это директор, а это [его|егоный|ему|он] помощник. = Bu direktor, bu esa uning yordamchisi.
+- Это Анна, а это [её|ей|она|его] офис. = Bu Anna, bu esa uning ofisi.
+- Я знаю [их|им|ихний|они] адрес. = Men ularning manzilini bilaman.
+- Это [её|ей|она|неё] новая работа. = Bu uning (ayol) yangi ishi.
+
+@g.pres1|Настоящее время: -ешь|Hozirgi zamon: I tuslanish|A1|F|g.this
+T: Ko'pchilik -ать, -ять, -еть fe'llari I tuslanishda: я -ю/-у, ты -ешь, он -ет, мы -ем, вы -ете, они -ют/-ут.
+U: O'zbekchadagidek shaxs qo'shimchasi bor (ishla-y-man). Ruschada bitta hozirgi zamon ham «ishlayman»ni, ham «ishlayapman»ni bildiradi.
+B: я|работаю ;; ты|работаешь ;; он, она|работает ;; мы|работаем ;; вы|работаете ;; они|работают
+K: Muntazam fe'llar :: -ть ni oling va qo'shimchani qo'ying: читать → чита- → читаю, читаешь.
+E: Мы работаем каждый день. = Biz har kuni ishlaymiz.
+- Я [работаю|работаешь|работает|работают] в школе. = Men maktabda ishlayman.
+- Что вы [делаете|делаешь|делает|делают] сегодня? = Bugun nima qilyapsiz?
+- Дети [читают|читает|читаем|читаете] новую книгу. = Bolalar yangi kitob o'qiyapti.
+- Ты [понимаешь|понимаю|понимает|понимаете] меня? = Meni tushunyapsanmi?
+K: O'zagi o'zgaradiganlar :: жить → живу, живёшь; писать → пишу, пишешь; ждать → жду, ждёшь; пить → пью, пьёшь.
+E: Я живу в Ташкенте и пишу письма по-русски. = Toshkentda yashayman va ruscha xat yozaman.
+- Мы [живём|жить|живут|живёте] в Узбекистане. = Biz O'zbekistonda yashaymiz.
+- Я [пишу|писаю|пишет|пишут] отчёт. = Men hisobot yozyapman.
+- Они [ждут|ждают|ждёт|ждём] ответ. = Ular javob kutyapti.
+- Он [пьёт|пьют|пиет|пьёшь] зелёный чай. = U ko'k choy ichyapti.
+
+@g.pres2|Настоящее время: -ишь|Hozirgi zamon: II tuslanish|A1|F|g.pres1
+T: Ko'pchilik -ить fe'llari II tuslanishda: я -ю/-у, ты -ишь, он -ит, мы -им, вы -ите, они -ят/-ат.
+U: Eng ko'p xato — «они говорют». II tuslanishda «они» -ят yoki -ат oladi.
+B: я|говорю ;; ты|говоришь ;; он, она|говорит ;; мы|говорим ;; вы|говорите ;; они|говорят
+K: -ишь, -ит, -ят :: говорить, смотреть, учить, стоить, звонить, помнить shu guruhga kiradi.
+E: Они хорошо говорят по-русски. = Ular ruscha yaxshi gapiradi.
+- Вы [говорите|говорете|говоришь|говорят] по-английски? = Siz inglizcha gapirasizmi?
+- Партнёры [говорят|говорют|говорит|говорим] о цене. = Hamkorlar narx haqida gaplashyapti.
+- Сколько это [стоит|стоет|стоят|стоишь]? = Bu qancha turadi? {стоить}
+- Мы [смотрим|смотрем|смотрят|смотрите] новый проект. = Biz yangi loyihani ko'ryapmiz.
+K: «я» shaklida undosh almashadi :: любить → люблю, готовить → готовлю, ходить → хожу, просить → прошу, видеть → вижу, платить → плачу.
+E: Я люблю математику. = Men matematikani yaxshi ko'raman.
+- Я [люблю|любю|любит|любишь] свою работу. = Men ishimni yaxshi ko'raman.
+- Я [вижу|видю|видит|видим] вашу ошибку. = Men xatoingizni ko'ryapman.
+- Я [прошу|просю|просит|просят] вас подождать. = Sizdan kutib turishingizni so'rayman.
+- Я [готовлю|готовю|готовит|готовят] презентацию. = Men taqdimot tayyorlayapman.
+
+@g.loc|Где? Предложный падеж|Qayerda? (в/на)|A1|K|g.gender|loct
+T: «Qayerda?» savoliga в yoki на + предложный падеж bilan javob beriladi. Ko'p so'z -е oladi; -ия bilan tugaganlar -ии.
+U: O'zbekcha -da = ruscha в/на + -е. Lekin predlog ham, qo'shimcha ham kerak: «в Ташкент» emas, «в Ташкенте».
+B: Oxiri|Kelishik|Misol ;; стол, школа, окно|-е|в столе, в школе, в окне ;; -ия, -ие|-ии|в России, в здании ;; -ь (она)|-и|в тетради
+K: в yoki на :: в — ichida (в офисе, в школе, в городе). на — ustida, tadbirda va ayrim joylarda (на столе, на уроке, на работе, на встрече).
+E: Я живу в Ташкенте. = Men Toshkentda yashayman.
+- Я живу в [Ташкенте|Ташкент|Ташкента|Ташкентом]. = Men Toshkentda yashayman.
+- Мы сейчас [на|в|к|из] встрече. = Biz hozir uchrashuvdamiz. // Tadbirlar bilan «на»: на уроке, на встрече, на концерте.
+- Документы лежат на [столе|стол|стола|столом]. = Hujjatlar stolda yotibdi.
+- Дети учатся в [школе|школа|школу|школой]. = Bolalar maktabda o'qiydi.
+K: -ии va О чём? :: -ия, -ие, -ий → -ии: в России. «Nima haqida?» ham shu kelishik: о работе, об уроке.
+E: Мы говорим о компании. = Biz kompaniya haqida gapiryapmiz.
+- Он работал в [России|Россие|Россия|Россию]. = U Rossiyada ishlagan.
+- Мы говорим о [работе|работа|работу|работой]. = Biz ish haqida gaplashyapmiz.
+- Наш офис в этом [здании|здание|зданье|здания]. = Ofisimiz shu binoda.
+- Расскажите о вашей [семье|семья|семью|семьёй]. = Oilangiz haqida gapirib bering.
+
+@g.acc|Что? Винительный падеж|Nimani? (tushum kelishigi)|A1|K|g.loc,g.pres1|accs
+T: To'ldiruvchi (kimni? nimani?) винительный падежда turadi. Jonsiz erkak va o'rta rodda hech narsa o'zgarmaydi, ayol rodda -а → -у, -я → -ю.
+U: O'zbekchada -ni ko'pincha tushib qoladi («kitob o'qidim»). Ruschada ayol rodida qo'shimcha hech qachon tushmaydi: читаю книгу.
+B: Bosh kelishik|Tushum ;; журнал|журнал ;; письмо|письмо ;; книга|книгу ;; неделя|неделю
+K: Ayol rodi: -у / -ю :: книга → книгу, работа → работу, неделя → неделю. -ь o'zgarmaydi: дверь → дверь.
+E: Я читаю интересную книгу. = Men qiziq kitob o'qiyapman.
+- Я читаю [книгу|книга|книге|книги]. = Men kitob o'qiyapman.
+- Мы ждём [машину|машина|машине|машины]. = Biz mashina kutyapmiz.
+- Закройте, пожалуйста, [дверь|дверю|двери|дверью]. = Iltimos, eshikni yoping.
+- Я очень люблю [математику|математика|математике|математики]. = Men matematikani juda yaxshi ko'raman.
+K: Erkak va o'rta rod (jonsiz) :: O'zgarmaydi: вижу стол, пишу письмо, подписал договор.
+E: Директор подписал договор. = Direktor shartnomani imzoladi.
+- Он пишет [письмо|письму|письма|письмом]. = U xat yozyapti.
+- Я купил новый [телефон|телефона|телефону|телефоном]. = Men yangi telefon sotib oldim.
+- Мы готовим [отчёт|отчёта|отчёту|отчёте]. = Biz hisobot tayyorlayapmiz.
+- Ты знаешь мой [адрес|адреса|адресу|адресом]? = Manzilimni bilasanmi?
+
+@g.go|Идти и ехать: куда?|Bormoq: qayerga?|A1|F|g.acc,g.pres2|accs
+T: идти — piyoda, ехать — transportda. «Qayerga?» savoliga в/на + винительный.
+U: O'zbekcha «boryapman» ikkalasini ham bildiradi. Ruschada har safar o'zingizdan so'rang: piyodami yoki mashinadami?
+B: Shaxs|идти|ехать ;; я|иду|еду ;; ты|идёшь|едешь ;; он|идёт|едет ;; мы|идём|едем ;; они|идут|едут
+K: Piyoda yoki transportda :: Boshqa shahar yoki davlat bo'lsa — doim ехать (yoki лететь).
+E: Завтра я еду в Самарканд. = Ertaga Samarqandga ketyapman.
+- Завтра мы [едем|идём|ехаем|идти] в Бухару на поезде. = Ertaga poyezdda Buxoroga boramiz.
+- Магазин рядом, я [иду|еду|иди|идёт] пешком. = Do'kon yaqin, piyoda boryapman. {идти}
+- Дети [идут|едут|идёт|ходить] в школу пешком. = Bolalar maktabga piyoda ketyapti.
+- Он [едет|идёт|едут|ехает] на машине. = U mashinada ketyapti.
+K: Куда? + винительный :: Где? — в школе (-е). Куда? — в школу (-у). Bir xil predlog, boshqa kelishik.
+E: Я иду на работу. = Men ishga ketyapman.
+- Я иду в [школу|школе|школа|школы]. = Men maktabga ketyapman. // Куда? → винительный.
+- Мы едем на [встречу|встрече|встреча|встречи]. = Biz uchrashuvga ketyapmiz.
+- Они едут в [Москву|Москве|Москва|Москвы]. = Ular Moskvaga ketyapti.
+- Папа едет на [работу|работе|работа|работой]. = Dadam ishga ketyapti.
+
+@g.past|Прошедшее время|O'tgan zamon|A1|F|g.pres1,g.gender
+T: O'tgan zamonda fe'l shaxsga emas, rod va songa moslashadi: -л, -ла, -ло, -ли.
+U: Erkak kishi «я работал», ayol kishi «я работала» deydi. O'zbekchadagi -dim, -ding o'rniga yana olmosh ishlaydi.
+B: он|она|оно|они ;; работал|работала|работало|работали ;; был|была|было|были
+K: -л, -ла, -ло, -ли :: -ть ni olib, -л qo'ying. «Вы» bilan doim -ли, hatto bitta odamga ham.
+E: Вчера я работал дома. = Kecha uyda ishladim. (erkak)
+- Вчера Анна [работала|работал|работали|работало] допоздна. = Kecha Anna kechgacha ishladi.
+- Мы долго [ждали|ждал|ждала|ждало] ответ. = Biz javobni uzoq kutdik.
+- Вы [читали|читал|читала|читаете] этот договор? = Bu shartnomani o'qiganmisiz?
+- Письмо [было|был|была|были] на русском. = Xat rus tilida edi.
+K: Noto'g'ri fe'llar :: идти → шёл, шла, шли; мочь → мог, могла, могли; прийти → пришёл, пришла, пришли.
+E: Директор пришёл в девять. = Direktor to'qqizda keldi.
+- Гости уже [пришли|пришёл|пришла|прийтили]. = Mehmonlar allaqachon keldi. {прийти}
+- Вчера [шёл|шла|шло|идёл] сильный дождь. = Kecha kuchli yomg'ir yog'di. // дождь идёт — «yomg'ir yog'yapti».
+- Она не [могла|мог|могли|мочь] позвонить. = U qo'ng'iroq qila olmadi.
+- Ко мне [пришла|пришёл|пришло|пришли] мама. = Yonimga onam keldi.
+
+@g.fut|Будущее время: буду|Kelasi zamon: буду|A1|F|g.pres2
+T: Jarayon yoki takrorlanadigan kelajak: быть (буду, будешь…) + infinitiv.
+U: O'zbekcha «ishlayman» ham hozir, ham kelajak. Ruschada kelajakni alohida belgilash shart: буду работать.
+B: я|буду ;; ты|будешь ;; он|будет ;; мы|будем ;; вы|будете ;; они|будут
+K: буду + infinitiv :: «буду» shaxsga qarab o'zgaradi, asosiy fe'l o'zgarmaydi.
+E: Завтра мы будем работать дома. = Ertaga uyda ishlaymiz.
+- Завтра я [буду|будет|есть|был] работать весь день. = Ertaga kun bo'yi ishlayman.
+- Что вы [будете|будешь|будут|были] делать вечером? = Kechqurun nima qilasiz?
+- Дети будут [играть|играют|играли|играет] в парке. = Bolalar bog'da o'ynaydi.
+- Мы [будем|будут|будете|быть] учить русский каждый день. = Biz har kuni rus tilini o'rganamiz.
+K: «Bo'ladi» ma'nosida :: Yolg'iz «будет» — «bo'ladi»: Завтра будет встреча.
+E: В пятницу будет собрание. = Juma kuni yig'ilish bo'ladi.
+- Завтра [будет|будут|есть|был] важная встреча. = Ertaga muhim uchrashuv bo'ladi.
+- Выходные [будут|будет|были|быть] тёплыми. = Dam olish kunlari iliq bo'ladi.
+- Я [буду|будет|был|есть] в офисе в три часа. = Soat uchda ofisda bo'laman.
+- Когда [будет|будут|буду|был] ответ? = Javob qachon bo'ladi?
+
+@g.have|У меня есть / нет|Menda bor / yo'q|A1|K|g.loc,g.poss|gent
+T: «Menda bor» = У меня есть + bosh kelishik. «Yo'q» = нет + родительный падеж.
+U: Tuzilishi o'zbekchaga juda o'xshaydi: menda bor. Farqi: «yo'q»dan keyin ot родительныйга o'tadi: нет времени.
+B: я|у меня ;; ты|у тебя ;; он|у него ;; она|у неё ;; мы|у нас ;; вы|у вас ;; они|у них
+K: У кого есть :: у меня, у тебя, у него, у неё, у нас, у вас, у них.
+E: У нас есть хорошая новость. = Bizda yaxshi xabar bor.
+- У [меня|мне|я|мной] есть вопрос. = Menda savol bor.
+- У [вас|вам|вы|вами] есть время? = Vaqtingiz bormi?
+- У [него|его|он|ему] двое детей. = Uning ikki farzandi bor. // Predlogdan keyin его → него.
+- У [них|их|они|им] новый офис. = Ularning yangi ofisi bor.
+K: Нет + родительный :: Erkak va o'rta rod -а/-я, ayol rodi -ы/-и: нет ответа, нет воды, нет времени.
+E: У меня сейчас нет времени. = Hozir vaqtim yo'q.
+- У меня нет [времени|время|временем|времена]. = Vaqtim yo'q.
+- В офисе нет [интернета|интернет|интернету|интернете]. = Ofisda internet yo'q.
+- У нас нет [проблемы|проблема|проблеме|проблему]. = Bizda muammo yo'q.
+- Сегодня нет [урока|урок|уроку|уроком]. = Bugun dars yo'q.
+
+@g.adj|Прилагательные|Sifatlar|A2|K|g.plural,g.poss
+T: Sifat otning rodi va soniga moslashadi: новый, новая, новое, новые.
+U: O'zbekchada sifat hech qachon o'zgarmaydi (yangi kitob, yangi stol). Ruschada sifat otning «ko'zgusi».
+B: он|она|оно|они ;; новый|новая|новое|новые ;; большой|большая|большое|большие ;; хороший|хорошая|хорошее|хорошие
+K: Asosiy qo'shimchalar :: -ый/-ий/-ой, -ая/-яя, -ое/-ее, -ые/-ие.
+E: Это важный вопрос и хорошая идея. = Bu muhim savol va yaxshi g'oya.
+- Это очень [важная|важный|важное|важные] встреча. = Bu juda muhim uchrashuv.
+- У вас [хорошее|хороший|хорошая|хорошие] произношение. = Talaffuzingiz yaxshi.
+- Нам нужны [новые|новый|новая|новое] учебники. = Bizga yangi darsliklar kerak.
+- Это [большой|большая|большое|большие] проект. = Bu katta loyiha.
+K: Какой? Этот? :: «Qanday/qaysi?» ham, «bu» ham moslashadi: какой, какая, какое, какие; этот, эта, это, эти.
+E: Какая сегодня погода? = Bugun ob-havo qanday?
+- [Какая|Какой|Какое|Какие] у вас профессия? = Kasbingiz qanday?
+- [Этот|Эта|Это|Эти] план мне нравится. = Bu reja menga yoqadi.
+- [Эта|Этот|Это|Эти] книга очень полезная. = Bu kitob juda foydali.
+- [Какие|Какой|Какая|Какое] у вас планы? = Rejalaringiz qanday?
+
+@g.gen|Родительный падеж|Qaratqich kelishigi|A2|K|g.have|gent
+T: Kimning? nimaning? — родительный. Shuningdek из, от, до, без, для, у, после, около predloglaridan keyin.
+U: Tartib teskari: «kompaniya direktori» → директор компании. Avval egalik qilinayotgan narsa, keyin egasi.
+B: Rod|Qo'shimcha|Misol ;; он, оно|-а / -я|директора, учителя, письма ;; она|-ы / -и|школы, компании
+K: Чей? Кого? Чего? :: Egasi родительныйда va ikkinchi o'rinda turadi: начало урока — dars boshi.
+E: Это телефон директора. = Bu direktorning telefoni.
+- Это кабинет [директора|директор|директору|директором]. = Bu direktorning xonasi.
+- Какой у вас номер [телефона|телефон|телефоне|телефону]? = Telefon raqamingiz qanday?
+- Мы обсудили план [работы|работа|работу|работе]. = Biz ish rejasini muhokama qildik.
+- Это центр [города|город|городу|городе]. = Bu shahar markazi.
+K: Predloglar bilan :: из (-dan, ichidan), от (kimdandir), до (-gacha), без (-siz), для (uchun), после (keyin).
+E: После урока мы пойдём домой. = Darsdan keyin uyga boramiz.
+- Он приехал из [Самарканда|Самарканд|Самарканде|Самаркандом]. = U Samarqanddan keldi.
+- Это подарок для [мамы|мама|маме|маму]. = Bu onam uchun sovg'a.
+- Чай без [сахара|сахар|сахару|сахаром], пожалуйста. = Choy shakarsiz, iltimos.
+- После [обеда|обед|обеду|обедом] у нас встреча. = Tushlikdan keyin uchrashuvimiz bor.
+
+@g.num|Числа и род. мн.|Sonlar va ko'plik qaratqichi|A2|K|g.gen,g.plural|gent
+T: 1 → bosh kelishik, 2–4 → родительный birlik, 5–20 → родительный ko'plik. много, мало, сколько, несколько ham родительный ko'plik talab qiladi.
+U: O'zbekchada sondan keyin ot o'zgarmaydi (besh kitob). Ruschada sonning oxirgi raqamiga qarang: 21 урок, 22 урока, 25 уроков.
+B: Son|Shakl|Misol ;; 1, 21, 31|birlik|один урок ;; 2, 3, 4, 22|род. birlik|два урока ;; 5–20, 25, 11–14|род. ko'plik|пять уроков
+K: 1 / 2–4 / 5+ :: 11–14 doim 5+ guruhida: двенадцать уроков.
+E: У нас пять школ и два офиса. = Bizda beshta maktab va ikkita ofis bor.
+- У нас два [офиса|офис|офисов|офисы]. = Bizda ikkita ofis bor.
+- Урок длится сорок пять [минут|минуты|минута|минутов]. = Dars qirq besh daqiqa davom etadi.
+- Ему двадцать один [год|года|лет|годов]. = U yigirma bir yoshda. // Oxirgi raqam 1 → год.
+- Мне тридцать пять [лет|года|год|годов]. = Men o'ttiz besh yoshdaman.
+K: много, мало, сколько :: Sanaladigan otlar родительный ko'plikda: -ов (уроков), nol (школ), -ей (учителей).
+E: Сколько учителей работает в школе? = Maktabda nechta o'qituvchi ishlaydi?
+- У меня много [вопросов|вопросы|вопроса|вопрос]. = Savollarim ko'p.
+- Сколько [учителей|учителя|учителев|учитель] в школе? = Maktabda nechta o'qituvchi bor?
+- В классе двадцать [учеников|ученика|ученики|ученик]. = Sinfda yigirmata o'quvchi bor.
+- Мы открыли шесть новых [школ|школы|школа|школов]. = Biz oltita yangi maktab ochdik.
+
+@g.accan|Вижу кого? Одушевлённые|Jonli otlar tushumda|A2|K|g.acc,g.gen|accs
+T: Jonli erkak rodidagi otlar tushum kelishigida родительныйга teng: вижу брата, жду директора.
+U: O'zbekchada -ni jonli-jonsizni ajratmaydi. Ruschada «вижу стол», lekin «вижу брата».
+K: Erkak rodi, jonli :: Odam yoki hayvon bo'lsa, -а/-я: друга, учителя, партнёра.
+E: Я знаю вашего директора. = Direktoringizni taniyman.
+- Я жду [друга|друг|другу|другом]. = Men do'stimni kutyapman.
+- Мы ищем опытного [учи'теля|учитель|учителю|учителем]. = Biz tajribali o'qituvchi qidiryapmiz.
+- Вы знаете нашего [координатора|координатор|координатору|координаторе]? = Koordinatorimizni taniysizmi?
+- Я встретил [брата|брат|брату|братом] в аэропорту. = Akamni aeroportda kutib oldim.
+K: Olmoshlar :: меня, тебя, его, её, нас, вас, их.
+E: Я вас хорошо слышу. = Sizni yaxshi eshityapman.
+- Я [вас|вам|вы|вами] не слышу. = Sizni eshitmayapman.
+- Он хорошо [меня|мне|я|мной] понимает. = U meni yaxshi tushunadi.
+- Кого вы ждёте? — [Их|Им|Они|Ими]. = Kimni kutyapsiz? — Ularni.
+- Спросите [её|ей|она|ею] об этом. = Undan (ayol) shu haqda so'rang. // спросить кого? — tushum kelishigi.
+
+@g.dat|Дательный падеж|Jo'nalish: kimga?|A2|K|g.gen|datv
+T: Kimga? nimaga? — дательный. Erkak, o'rta rod -у/-ю, ayol rodi -е/-и.
+U: O'zbekcha -ga ikki xil: kimga (дательный: даю брату) va qayerga (винительный: иду в школу). Ularni aralashtirmang.
+B: я|мне ;; ты|тебе ;; он|ему ;; она|ей ;; мы|нам ;; вы|вам ;; они|им
+K: Дать, сказать, помочь, позвонить :: Bu fe'llar «kimga?» talab qiladi: позвонить директору.
+E: Я позвонил партнёру. = Hamkorga qo'ng'iroq qildim.
+- Позвоните, пожалуйста, [директору|директора|директор|директором]. = Iltimos, direktorga qo'ng'iroq qiling.
+- Я помогаю [сыну|сына|сын|сыном] с уроками. = O'g'limga darslarida yordam beraman.
+- Мы написали [компании|компанию|компания|компанией] письмо. = Kompaniyaga xat yozdik.
+- Скажите [мне|меня|я|мной], пожалуйста, где метро. = Ayting-chi, metro qayerda?
+K: Нравится va yosh :: «Menga yoqadi» — мне нравится. Yosh: мне тридцать лет.
+E: Мне нравится ваш план. = Rejangiz menga yoqadi.
+- [Нам|Нас|Мы|Нами] нравится эта идея. = Bu g'oya bizga yoqadi.
+- Сколько [ему|его|он|им] лет? = U necha yoshda?
+- Мне [нравятся|нравится|нравлюсь|нравиться] эти учебники. = Bu darsliklar menga yoqadi. // учебники — ko'plik, shuning uchun нравятся.
+- [Вам|Вас|Вы|Вами] понравился город? = Shahar sizga yoqdimi?
+
+@g.need|Нужно, можно, нельзя|Kerak, mumkin, mumkin emas|A2|G|g.dat|datv
+T: Shaxssiz gap: kimga (дательный) + нужно / можно / нельзя + infinitiv.
+U: «Menga borish kerak» — мне нужно идти. Tuzilishi o'zbekchaga deyarli bir xil.
+K: Мне нужно + infinitiv :: нужно = надо = kerak. O'tgan zamon: было нужно, kelasi: нужно будет.
+E: Мне нужно позвонить партнёру. = Hamkorga qo'ng'iroq qilishim kerak.
+- [Мне|Меня|Я|Мной] нужно подготовить отчёт. = Hisobot tayyorlashim kerak.
+- Нам надо [обсудить|обсудим|обсудили|обсуждение] бюджет. = Byudjetni muhokama qilishimiz kerak.
+- [Вам|Вас|Вы|Вами] нужно подписать договор. = Shartnomani imzolashingiz kerak.
+- Завтра мне нужно [будет|был|буду|есть] рано встать. = Ertaga erta turishim kerak bo'ladi.
+K: Можно, нельзя; нужен, нужна :: Ot bilan «kerak» moslashadi: нужен план, нужна помощь, нужно время, нужны деньги.
+E: Можно войти? Мне нужна ваша помощь. = Kirsam bo'ladimi? Yordamingiz kerak.
+- Здесь [нельзя|можно|надо|нужен] курить, это школа. = Bu yerda chekish mumkin emas, bu maktab.
+- Мне [нужна|нужен|нужно|нужны] ваша помощь. = Yordamingiz kerak.
+- Нам [нужны|нужна|нужен|нужно] деньги на проект. = Loyihaga pul kerak.
+- [Можно|Нельзя|Надо|Нужна] задать вопрос? = Savol bersam bo'ladimi?
+
+@g.ins|Творительный падеж|Bilan, kim bo'lib|A2|K|g.dat|ablt
+T: Kim bilan? nima bilan? kim bo'lib? — творительный. Erkak, o'rta rod -ом/-ем, ayol rodi -ой/-ей.
+U: O'zbekcha «bilan» ikki xil: birga (с братом) va vosita (пишу ручкой). Vosita bo'lsa «с» qo'yilmaydi!
+B: я|со мной ;; ты|с тобой ;; он|с ним ;; она|с ней ;; мы|с нами ;; вы|с вами ;; они|с ними
+K: с + birga; «с»siz + vosita :: чай с молоком, встреча с партнёром; но: писать ручкой, резать ножом.
+E: Я говорил с директором по телефону. = Direktor bilan telefonda gaplashdim.
+- Я работаю с [учителем|учителя|учитель|учителю]. = Men o'qituvchi bilan ishlayman.
+- Кофе с [молоком|молоко|молока|молоку], пожалуйста. = Sutli kofe, iltimos.
+- Подпишите, пожалуйста, синей [ручкой|с ручкой|ручку|ручка]. = Iltimos, ko'k ruchkada imzolang. // Vosita — «с»siz.
+- Мы встретились с [партнёром|партнёра|партнёру|партнёр]. = Hamkor bilan uchrashdik.
+K: Быть, стать, работать кем? :: O'tgan va kelasi zamonda kasb творительныйда: был учителем, стану директором.
+E: Он работает координатором. = U koordinator bo'lib ishlaydi.
+- Раньше я был [учителем|учитель|учителя|учителю]. = Ilgari o'qituvchi edim.
+- Она хочет стать [врачом|врач|врача|врачу]. = U shifokor bo'lmoqchi.
+- Поговорите [со мной|с мной|со мне|с меня] завтра. = Men bilan ertaga gaplashing.
+- Мы занимаемся [образованием|образование|образования|образованию]. = Biz ta'lim bilan shug'ullanamiz.
+
+@g.where|Где — куда — откуда|Qayerda — qayerga — qayerdan|A2|K|g.go,g.gen
+T: Uchta savol, uchta juftlik: в офисе — в офис — из офиса; на работе — на работу — с работы.
+U: O'zbekcha -da / -ga / -dan uchligi. Eslab qolish: «в» bilan kirsangiz «из» bilan chiqasiz, «на» bilan borsangiz «с» bilan qaytasiz.
+B: Где?|Куда?|Откуда? ;; в школе|в школу|из школы ;; на работе|на работу|с работы ;; у врача|к врачу|от врача ;; дома|домой|из дома
+K: в–из, на–с :: приехал из Москвы, пришёл с работы, вернулся с урока.
+E: Я вернулся с работы поздно. = Ishdan kech qaytdim.
+- Он только что пришёл [с|из|от|в] работы. = U hozirgina ishdan keldi.
+- Мы вернулись [из|с|от|до] Японии вчера. = Yaponiyadan kecha qaytdik.
+- Дети идут [с|из|от|к] урока. = Bolalar darsdan qaytyapti.
+- Возьмите папку [со|из|от|в] стола. = Papkani stol ustidan oling.
+K: Odam: у – к – от :: у врача, к врачу, от врача. Uy: дома, домой, из дома.
+E: Вечером я пойду к другу. = Kechqurun do'stimnikiga boraman.
+- Завтра я иду [к|в|на|у] врачу. = Ertaga shifokorga boraman.
+- После работы я еду [домой|дома|в дом|дому]. = Ishdan keyin uyga ketaman.
+- Вчера мы были [у|к|в|от] партнёра. = Kecha hamkornikida bo'ldik.
+- Это письмо [от|из|с|у] директора. = Bu direktordan kelgan xat.
+
+@g.adjobl|Прилагательные в падежах: он|Sifat kelishiklarda (erkak, o'rta)|A2|K|g.adj,g.ins
+T: Erkak va o'rta rodda: -ого, -ому, -ым/-им, (о) -ом. «г» [v] deb o'qiladi: нового → [novava].
+U: Sifat ot bilan birga har kelishikda o'zgaradi. Bir marta ohangi quloqqa o'rnashsa, o'zi chiqadi: нов-ого дом-а, нов-ому дом-у.
+B: Kelishik|Sifat|Ot ;; род.|нового|проекта ;; дат.|новому|проекту ;; твор.|новым|проектом ;; пр.|новом|проекте
+K: -ого va -ому :: Кого? Чего? → -ого/-его. Кому? Чему? → -ому/-ему.
+E: Нет другого варианта. = Boshqa variant yo'q.
+- Это начало [нового|новый|новому|новым] года. = Bu yangi yilning boshlanishi.
+- Я написал [главному|главного|главный|главным] врачу. = Bosh shifokorga yozdim.
+- У меня нет [большого|большой|большому|большим] опыта. = Katta tajribam yo'q.
+- Подойдите к [красному|красного|красный|красным] зданию. = Qizil binoga yaqinlashing.
+K: -ым va -ом :: Творительный: с новым. Предложный: в новом. Eng ko'p aralashtiriladigan juftlik.
+E: Мы работаем в новом офисе с хорошим интернетом. = Yangi ofisda, yaxshi internet bilan ishlaymiz.
+- Мы сидим в [новом|новым|новый|нового] офисе. = Yangi ofisda o'tiribmiz.
+- Я говорил с [японским|японском|японский|японского] партнёром. = Yapon hamkor bilan gaplashdim.
+- Мы говорим о [важном|важным|важный|важного] вопросе. = Muhim masala haqida gaplashyapmiz.
+- Он доволен [хорошим|хорошем|хороший|хорошего] результатом. = U yaxshi natijadan mamnun.
+
+@g.adjf|Прилагательные в падежах: она|Sifat kelishiklarda (ayol rodi)|A2|K|g.adjobl
+T: Ayol rodi oson: tushumda -ую, qolgan hamma kelishikda -ой/-ей.
+U: Bitta shakl to'rtta kelishikka yetadi: новой школы, новой школе, новой школой, о новой школе.
+B: Kelishik|Sifat|Ot ;; вин.|новую|школу ;; род.|новой|школы ;; дат., пр.|новой|школе ;; твор.|новой|школой
+K: -ую: tushum kelishigi :: Кого? Что? Куда? → новую школу, эту книгу, мою машину.
+E: Мы открываем новую школу. = Yangi maktab ochyapmiz.
+- Мы открыли [новую|новая|новой|новое] школу. = Yangi maktab ochdik.
+- Прочитайте [эту|эта|этой|это] статью. = Bu maqolani o'qing.
+- Я пригласил [всю|вся|всей|всё] команду. = Butun jamoani taklif qildim.
+- Он купил [хорошую|хорошая|хорошей|хорошее] машину. = U yaxshi mashina oldi.
+K: -ой: qolgan hammasi :: из новой школы, к новой школе, с новой командой.
+E: Мы говорим о нашей новой программе. = Yangi dasturimiz haqida gaplashyapmiz.
+- Я работаю в [частной|частная|частную|частном] школе. = Men xususiy maktabda ishlayman.
+- Мы довольны [новой|новая|новую|новым] программой. = Yangi dasturdan mamnunmiz.
+- Это директор [нашей|наша|нашу|нашем] школы. = Bu maktabimiz direktori.
+- Поговорите с [моей|моя|мою|моим] женой. = Xotinim bilan gaplashing.
+
+@g.asp|Вид глагола: процесс и результат|Fe'l turi: jarayon va natija|A2|F|g.past,g.fut
+T: Ko'p ruscha fe'llar juft: делать / сделать. НСВ (nesovershenniy) — jarayon, takror. СВ (sovershenniy) — bir martalik tugagan natija.
+U: O'zbekchadagi «o'qidim» va «o'qib chiqdim» farqiga juda yaqin: читал — o'qidim, прочитал — o'qib bo'ldim.
+B: НСВ|СВ|Ma'no ;; делать|сделать|qilmoq ;; писать|написать|yozmoq ;; покупать|купить|sotib olmoq ;; говорить|сказать|aytmoq
+K: Takror va jarayon → НСВ :: Belgi so'zlar: каждый день, часто, обычно, всегда, долго, весь день, пока.
+E: Каждый вечер я читаю детям. = Har oqshom bolalarga kitob o'qiyman.
+- Каждый день он [писал|написал|напишет|написать] отчёты. = U har kuni hisobot yozardi.
+- Я весь день [готовил|приготовил|приготовлю|приготовить] презентацию. = Kun bo'yi taqdimot tayyorladim.
+- Обычно мы [покупаем|купим|купили|купить] продукты в субботу. = Odatda mahsulotlarni shanba kuni olamiz.
+- Мы долго [обсуждали|обсудили|обсудим|обсудить] этот вопрос. = Bu masalani uzoq muhokama qildik.
+K: Natija va bir marta → СВ :: Belgi so'zlar: уже, наконец, вдруг, за час, сразу.
+E: Я уже написал отчёт. = Hisobotni allaqachon yozib bo'ldim.
+- Я уже [сделал|делал|делаю|делать] домашнее задание. = Uy vazifasini qilib bo'ldim.
+- Наконец мы [подписали|подписывали|подписываем|подписывать] договор. = Nihoyat shartnomani imzoladik.
+- Он [прочитал|читал|читает|читать] книгу за два дня. = U kitobni ikki kunda o'qib chiqdi. // «за два дня» — natijaga ketgan vaqt → СВ.
+- Вдруг [позвонил|звонил|звонит|звонить] директор. = To'satdan direktor qo'ng'iroq qildi.
+
+@g.aspfut|Вид в будущем|Kelajakda fe'l turi|A2|F|g.asp
+T: Kelajak ikki xil: буду делать (jarayon yoki takror) va сделаю (bir marta, natija bilan).
+U: «Ertaga yozaman» — agar tugatib berishni va'da qilsangiz: напишу. «Буду писать» — shu ish bilan band bo'laman, tugatishimni aytmayapman.
+B: НСВ|СВ ;; буду писать|напишу ;; будешь звонить|позвонишь ;; будем делать|сделаем
+K: Va'da va natija → СВ :: Ish hayotida deyarli doim СВ: отправлю, позвоню, сделаю, проверю.
+E: Я отправлю договор сегодня. = Shartnomani bugun yuboraman.
+- Я [отправлю|буду отправлять|отправляю|отправил] письмо через час. = Xatni bir soatdan keyin yuboraman.
+- Не волнуйтесь, мы всё [сделаем|будем делать|делаем|сделали] до пятницы. = Xavotir olmang, jumagacha hammasini qilamiz.
+- Я [позвоню|буду звонить|звонил|звоню] вам завтра в десять. = Sizga ertaga o'nda qo'ng'iroq qilaman.
+- Когда вы [закончите|будете закончить|заканчивали|закончить] отчёт? = Hisobotni qachon tugatasiz?
+K: Jarayon va takror → буду :: «Буду» faqat НСВ bilan. «Буду сделать» — eng qo'pol xatolardan biri.
+E: Весь вечер я буду готовить презентацию. = Butun oqshom taqdimot tayyorlayman.
+- Я буду [звонить|позвонить|позвоню|звоню] вам каждую неделю. = Sizga har hafta qo'ng'iroq qilaman.
+- Завтра весь день мы будем [проверять|проверить|проверим|проверяем] работы. = Ertaga kun bo'yi ishlarni tekshiramiz.
+- Летом дети будут [отдыхать|отдохнуть|отдохнут|отдыхают] у бабушки. = Yozda bolalar buvisinikida dam oladi.
+- Теперь мы будем [встречаться|встретиться|встретимся|встречаемся] по средам. = Endi chorshanba kunlari uchrashamiz.
+
+@g.imp|Повелительное наклонение|Buyruq mayli|A2|F|g.asp
+T: Buyruq: -й(те) unlidan keyin, -и(те) undoshdan keyin: читайте, пишите, говорите. -те — hurmat yoki ko'plik.
+U: Muloyim iltimos uchun «пожалуйста» yoki «Не могли бы вы…». Faqat «Дайте!» deyish qo'pol eshitiladi.
+K: Iltimos → odatda СВ :: Bir martalik iltimos: скажите, покажите, подождите, отправьте.
+E: Скажите, пожалуйста, который час? = Ayting-chi, soat necha?
+- [Подождите|Подождать|Подождёте|Ждёте], пожалуйста, минуту. = Iltimos, bir daqiqa kuting.
+- [Отправьте|Отправил|Отправить|Отправляете] мне договор, пожалуйста. = Menga shartnomani yuboring, iltimos.
+- [Повторите|Повторить|Повторяете|Повторите ли], пожалуйста, ещё раз. = Iltimos, yana bir marta takrorlang.
+- [Напишите|Напишете|Написать|Пишете] ваш адрес здесь. = Manzilingizni shu yerga yozing.
+K: Taqiq → не + НСВ :: Inkorda odatda НСВ: не говорите, не забывайте. Ogohlantirish — СВ: не забудьте, не упадите!
+E: Не волнуйтесь, всё будет хорошо. = Xavotir olmang, hammasi yaxshi bo'ladi.
+- Не [говорите|скажите|сказать|говорить] ему об этом. = Unga bu haqda aytmang.
+- Не [открывайте|откройте|открыть|откроете] окно, холодно. = Derazani ochmang, sovuq.
+- Не [забудьте|забыть|забудете|забываете] подписать документы! = Hujjatlarni imzolashni unutmang!
+- [Давайте|Дайте|Давать|Даёте] начнём встречу. = Keling, uchrashuvni boshlaymiz.
+
+@g.refl|Глаголы на -ся|-ся fe'llari|A2|F|g.pres2,g.past
+T: -ся (unlidan keyin -сь) fe'lga qo'shiladi: учусь, учишься, учится.
+U: O'zbekcha -n, -l, -sh nisbatlariga o'xshaydi: открывать — ochmoq, открываться — ochilmoq; встречать — kutib olmoq, встречаться — uchrashmoq.
+B: я|учусь ;; ты|учишься ;; он|учится ;; мы|учимся ;; вы|учитесь ;; они|учатся
+K: -ся / -сь :: Undoshdan keyin -ся, unlidan keyin -сь: он занимается, я занимаюсь, она занималась.
+E: Я занимаюсь русским языком. = Men rus tili bilan shug'ullanaman.
+- Мой сын [учится|учит|учиться|учусь] в первом классе. = O'g'lim birinchi sinfda o'qiydi.
+- Я [занимаюсь|занимаюся|занимаю|занимается] спортом. = Men sport bilan shug'ullanaman.
+- Она долго [готовилась|готовила|готовилася|готовился] к экзамену. = U imtihonga uzoq tayyorlandi.
+- Мы [познакомились|познакомили|познакомился|познакомиться] в Москве. = Biz Moskvada tanishdik.
+K: -ся bilan va -сясиз :: начать что? — boshlamoq; начаться — boshlanmoq. To'ldiruvchi bo'lsa -ся yo'q.
+E: Урок начинается в девять. = Dars to'qqizda boshlanadi.
+- Встреча [начинается|начинает|начинаются|начинать] в десять. = Uchrashuv o'nda boshlanadi.
+- Учитель [начинает|начинается|начинают|начинаться] урок. = O'qituvchi darsni boshlaydi.
+- Магазин [закрывается|закрывает|закрывают|закрываться] в восемь. = Do'kon sakkizda yopiladi.
+- Цены [изменились|изменили|изменилась|измениться]. = Narxlar o'zgardi.
+
+@g.pron|Местоимения в падежах|Olmoshlar kelishiklarda|A2|K|g.accan,g.ins
+T: Uchinchi shaxs olmoshlari predlogdan keyin н- oladi: его → у него, ей → к ней, им → с ними.
+U: O'zbekchada olmosh doim «u» o'zagidan yasaladi. Ruschada uch xil rod bor va predlogdan keyin yana н- qo'shiladi.
+B: Kelishik|он|она|они ;; род., вин.|(н)его|(н)её|(н)их ;; дат.|(н)ему|(н)ей|(н)им ;; твор.|(с) ним|(с) ней|(с) ними ;; пр.|о нём|о ней|о них
+K: н- qachon qo'shiladi :: Predlogdan keyin: к нему. Predlogsiz: дал ему. Egalikda hech qachon: у его брата.
+E: Я был у него и дал ему книгу. = Uning oldida bo'ldim va unga kitob berdim.
+- Я поговорю с [ним|им|его|нему]. = U bilan gaplashaman. {он}
+- Мы поедем к [ней|ей|её|неё] завтра. = Ertaga uning (ayol) oldiga boramiz.
+- Передайте [ему|нему|его|ним] привет. = Unga salom ayting. // Predlog yo'q → н- ham yo'q.
+- Без [них|их|им|ними] мы не начнём. = Ularsiz boshlamaymiz.
+K: Себя, друг друга :: себя — o'zi (hamma shaxsga bir xil): я чувствую себя хорошо. друг друга — bir-birini.
+E: Как вы себя чувствуете? = O'zingizni qanday his qilyapsiz?
+- Я плохо [себя|меня|мне|себе] чувствую. = O'zimni yomon his qilyapman.
+- Мы хорошо понимаем друг [друга|друг|другу|другом]. = Biz bir-birimizni yaxshi tushunamiz.
+- Они часто звонят друг [другу|друга|друг|другом]. = Ular bir-biriga tez-tez qo'ng'iroq qiladi. // звонить кому? → другу.
+- Он купил [себе|себя|собой|ему] новый компьютер. = U o'ziga yangi kompyuter oldi.

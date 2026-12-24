@@ -1,0 +1,307 @@
+@v.people|Люди и семья|Odamlar va oila|A1|
+человек|odam|В комнате сидит один [человек].|Xonada bitta odam o'tiribdi.
+семья|oila|У меня большая [семья].|Oilam katta.
+ребёнок|bola|[Ребёнок] спит в своей комнате.|Bola o'z xonasida uxlayapti.
+муж|er|Её [муж] работает врачом.|Uning eri shifokor bo'lib ishlaydi.
+жена|xotin|Моя [жена] любит готовить.|Xotinim ovqat pishirishni yaxshi ko'radi.
+родители|ota-ona|Мои [родители] живут в Самарканде.|Ota-onam Samarqandda yashaydi.
+друг|do'st|Мой лучший [друг] живёт рядом.|Eng yaqin do'stim yonimda yashaydi.
+сосед|qo'shni|Наш [сосед] очень добрый.|Qo'shnimiz juda mehribon.
+имя|ism|Какое красивое [имя]!|Qanday chiroyli ism!
+гость|mehmon|Сегодня к нам придёт [гость].|Bugun biznikiga mehmon keladi.
+знакомый|tanish|Это мой старый [знакомый].|Bu mening eski tanishim.
+возраст|yosh|В этом [возрасте] дети быстро учатся.|Bu yoshda bolalar tez o'rganadi.
+
+@v.home|Дом и быт|Uy va turmush|A1|
+квартира|kvartira|Мы купили новую [квартиру].|Biz yangi kvartira sotib oldik.
+комната|xona|В этой [комнате] много света.|Bu xonada yorug'lik ko'p.
+кухня|oshxona|Мама готовит на [кухне].|Onam oshxonada ovqat pishiryapti.
+окно|deraza|Откройте, пожалуйста, [окно].|Iltimos, derazani oching.
+ключ|kalit|Где мой [ключ] от дома?|Uy kalitim qani?
+стол|stol|Книга лежит на [столе].|Kitob stol ustida.
+посуда|idish-tovoq|После ужина он моет [посуду].|Kechki ovqatdan keyin u idish yuvadi.
+убирать / убрать|yig'ishtirmoq|В субботу мы [убираем] квартиру.|Shanba kuni kvartirani yig'ishtiramiz.
+включать / включить|yoqmoq|[Включите], пожалуйста, свет.|Chiroqni yoqing, iltimos.
+выключать / выключить|o'chirmoq|Не забудьте [выключить] компьютер.|Kompyuterni o'chirishni unutmang.
+ремонт|ta'mir|В офисе сейчас идёт [ремонт].|Ofisda hozir ta'mir ketyapti.
+удобный|qulay|Это очень [удобный] диван.|Bu juda qulay divan.
+
+@v.food|Еда|Ovqat|A1|
+завтрак|nonushta|На [завтрак] я ем кашу.|Nonushtaga bo'tqa yeyman.
+обед|tushlik|У нас [обед] в час дня.|Tushligimiz soat birda.
+ужин|kechki ovqat|[Ужин] уже готов.|Kechki ovqat tayyor.
+мясо|go'sht|Я не ем жирное [мясо].|Men yog'li go'sht yemayman.
+рыба|baliq|В море много [рыбы].|Dengizda baliq ko'p.
+овощи|sabzavot|Врач советует есть [овощи].|Shifokor sabzavot yeyishni maslahat beradi.
+сладкий|shirin|Этот арбуз очень [сладкий].|Bu tarvuz juda shirin.
+вкусный|mazali|Спасибо, всё было очень [вкусно]!|Rahmat, hammasi juda mazali edi!
+голодный|och|Я очень [голодный], давай поедим.|Juda ochman, kel, ovqatlanamiz.
+заказывать / заказать|buyurtma bermoq|Мы хотим [заказать] плов.|Biz palov buyurtma qilmoqchimiz.
+счёт|hisob|Принесите, пожалуйста, [счёт].|Hisobni keltiring, iltimos.
+готовить / приготовить|pishirmoq|Кто сегодня [готовит] ужин?|Bugun kechki ovqatni kim pishiradi?
+
+@v.city|Город|Shahar|A1|
+улица|ko'cha|Наша школа на соседней [улице].|Maktabimiz qo'shni ko'chada.
+остановка|bekat|Выходите на следующей [остановке].|Keyingi bekatda tushing.
+здание|bino|Это самое высокое [здание] в городе.|Bu shahardagi eng baland bino.
+налево|chapga|После банка поверните [налево].|Bankdan keyin chapga buriling.
+направо|o'ngga|Идите прямо, потом [направо].|To'g'ri yuring, keyin o'ngga.
+прямо|to'g'riga|Идите [прямо] до светофора.|Svetoforgacha to'g'ri yuring.
+рядом|yonida|Аптека совсем [рядом].|Dorixona juda yaqin.
+далеко|uzoq|Аэропорт [далеко] от центра.|Aeroport markazdan uzoq.
+пробка|tirbandlik|Извините, я стою в [пробке].|Kechirasiz, tirbandlikda turibman.
+площадь|maydon|Встретимся на [площади] у фонтана.|Maydonda, favvora yonida uchrashamiz.
+рынок|bozor|На [рынке] всегда свежие фрукты.|Bozorda doim yangi mevalar bor.
+мост|ko'prik|За [мостом] начинается парк.|Ko'prikdan keyin bog' boshlanadi.
+
+@v.time|Время и привычки|Vaqt va odatlar|A1|
+утро|ertalab|Каждое [утро] я пью чай.|Har kuni ertalab choy ichaman.
+вечер|oqshom|Добрый [вечер], уважаемые гости!|Xayrli oqshom, hurmatli mehmonlar!
+сегодня|bugun|[Сегодня] у нас важный день.|Bugun bizda muhim kun.
+вчера|kecha|[Вчера] я лёг спать поздно.|Kecha kech yotdim.
+завтра|ertaga|Увидимся [завтра] утром.|Ertaga ertalab ko'rishamiz.
+всегда|doim|Он [всегда] приходит вовремя.|U doim vaqtida keladi.
+иногда|ba'zan|[Иногда] мы работаем в субботу.|Ba'zan shanba kuni ishlaymiz.
+редко|kamdan-kam|Я [редко] смотрю телевизор.|Men kamdan-kam televizor ko'raman.
+вставать / встать|turmoq|Я [встаю] в шесть часов.|Men soat oltida turaman.
+ложиться / лечь|yotmoq|Дети [ложатся] спать в девять.|Bolalar to'qqizda yotadi.
+опаздывать / опоздать|kechikmoq|Пожалуйста, не [опаздывайте]!|Iltimos, kechikmang!
+выходной|dam olish kuni|Завтра у меня [выходной].|Ertaga dam olish kunim.
+
+@v.work1|Работа: основа|Ish: asosiy so'zlar|A1|v.time
+работа|ish|Моя [работа] начинается в девять.|Ishim to'qqizda boshlanadi.
+начальник|boshliq|Наш [начальник] сейчас в отпуске.|Boshlig'imiz hozir ta'tilda.
+коллега|hamkasb|Познакомьтесь, это моя [коллега].|Tanishing, bu mening hamkasbim.
+сотрудник|xodim|Каждый [сотрудник] получил письмо.|Har bir xodim xat oldi.
+зарплата|maosh|[Зарплату] платят пятого числа.|Maosh beshinchi sanada beriladi.
+отпуск|ta'til|В июле я иду в [отпуск].|Iyulda ta'tilga chiqaman.
+опыт|tajriba|У неё большой [опыт] работы.|Uning ish tajribasi katta.
+искать / найти|qidirmoq / topmoq|Мы [ищем] нового координатора.|Yangi koordinator qidiryapmiz.
+помогать / помочь|yordam bermoq|Коллеги всегда [помогают] мне.|Hamkasblarim doim menga yordam beradi.
+занятый|band|Извините, сейчас я очень [занят].|Kechirasiz, hozir juda bandman.
+свободный|bo'sh|Вы [свободны] в пятницу?|Juma kuni bo'shmisiz?
+отвечать / ответить|javob bermoq|Он быстро [ответил] на письмо.|U xatga tez javob berdi.
+
+@v.shop|Покупки|Xarid|A2|v.food
+цена|narx|Какая [цена] у этого стола?|Bu stolning narxi qancha?
+скидка|chegirma|Сегодня [скидка] двадцать процентов.|Bugun yigirma foiz chegirma.
+дешёвый|arzon|Это самый [дешёвый] вариант.|Bu eng arzon variant.
+качество|sifat|[Качество] важнее цены'.|Sifat narxdan muhimroq.
+размер|o'lcham|Какой у вас [размер] обуви?|Oyoq kiyimingiz o'lchami qanday?
+сдача|qaytim|Вот ваша [сдача], спасибо.|Mana qaytimingiz, rahmat.
+наличные|naqd pul|Вы платите [наличными] или картой?|Naqd to'laysizmi yoki kartadami?
+примерять / примерить|kiyib ko'rmoq|Можно [примерить] этот костюм?|Bu kostyumni kiyib ko'rsam bo'ladimi?
+обменивать / обменять|almashtirmoq|Я хочу [обменять] эту рубашку.|Bu ko'ylakni almashtirmoqchiman.
+покупатель|xaridor|[Покупатель] всегда прав.|Xaridor doim haq.
+выбирать / выбрать|tanlamoq|Помогите мне [выбрать] подарок.|Sovg'a tanlashga yordam bering.
+стоить|turmoq (narx)|Сколько [стоит] доставка?|Yetkazib berish qancha turadi?
+
+@v.health|Здоровье|Sog'liq|A2|v.people
+болеть / заболеть|kasal bo'lmoq|Ребёнок [заболел] и не пошёл в школу.|Bola kasal bo'lib, maktabga bormadi.
+боль|og'riq|Я чувствую [боль] в спине.|Belimda og'riq sezyapman.
+голова|bosh|У меня болит [голова].|Boshim og'riyapti.
+горло|tomoq|У него болит [горло].|Uning tomog'i og'riyapti.
+лекарство|dori|Принимайте это [лекарство] два раза в день.|Bu dorini kuniga ikki marta iching.
+больница|kasalxona|Он лежит в [больнице] уже неделю.|U bir haftadan beri kasalxonada.
+простуда|shamollash|У меня обычная [простуда].|Menda oddiy shamollash.
+здоровье|sog'liq|Как ваше [здоровье]?|Sog'lig'ingiz qalay?
+устать|charchamoq|Я очень [устал] сегодня.|Bugun juda charchadim.
+отдыхать / отдохнуть|dam olmoq|Вам нужно больше [отдыхать].|Ko'proq dam olishingiz kerak.
+записаться|yozilmoq|Я хочу [записаться] к врачу.|Shifokor qabuliga yozilmoqchiman.
+температура|harorat, isitma|У ребёнка высокая [температура].|Bolaning isitmasi baland.
+
+@v.travel|Путешествия|Sayohat|A2|v.city
+поездка|safar|[Поездка] была короткой, но полезной.|Safar qisqa, lekin foydali bo'ldi.
+билет|chipta|Я купил [билет] на поезд.|Poyezdga chipta oldim.
+рейс|reys|Наш [рейс] задержали на два часа.|Reysimiz ikki soatga kechiktirildi.
+багаж|yuk|Где можно получить [багаж]?|Yukni qayerdan olsa bo'ladi?
+граница|chegara|На [границе] проверили паспорта.|Chegarada pasportlarni tekshirishdi.
+гостиница|mehmonxona|Мы жили в [гостинице] в центре.|Markazdagi mehmonxonada yashadik.
+командировка|xizmat safari|Он сейчас в [командировке] в Токио.|U hozir Tokioda xizmat safarida.
+бронировать / забронировать|band qilmoq|Я [забронировал] номер на три дня.|Uch kunga xona band qildim.
+путешествовать|sayohat qilmoq|Они любят [путешествовать] на машине.|Ular mashinada sayohat qilishni yaxshi ko'radi.
+вокзал|vokzal|Встретьте меня на [вокзале].|Meni vokzalda kutib oling.
+опасный|xavfli|Зимой эта дорога [опасная].|Qishda bu yo'l xavfli.
+впечатление|taassurot|Город произвёл сильное [впечатление].|Shahar kuchli taassurot qoldirdi.
+
+@v.school|Школа и обучение|Maktab va ta'lim|A2|v.work1
+ученик|o'quvchi|Каждый [ученик] работает в своём темпе.|Har bir o'quvchi o'z sur'atida ishlaydi.
+задание|topshiriq|Это [задание] слишком трудное.|Bu topshiriq juda qiyin.
+упражнение|mashq|Сделайте третье [упражнение].|Uchinchi mashqni bajaring.
+ошибка|xato|Не бойтесь делать [ошибки].|Xato qilishdan qo'rqmang.
+оценка|baho|Он получил высокую [оценку].|U yuqori baho oldi.
+знание|bilim|Эти [знания] нужны в жизни.|Bu bilimlar hayotda kerak.
+учебник|darslik|Откройте [учебник] на десятой странице.|Darslikning o'ninchi sahifasini oching.
+решать / решить|yechmoq, hal qilmoq|Она быстро [решила] задачу.|U masalani tez yechdi.
+объяснять / объяснить|tushuntirmoq|Учитель хорошо [объясняет] тему.|O'qituvchi mavzuni yaxshi tushuntiradi.
+повторять / повторить|takrorlamoq|Нужно [повторить] старые темы.|Eski mavzularni takrorlash kerak.
+успех|muvaffaqiyat|Желаю вам [успехов] в учёбе!|O'qishingizda muvaffaqiyatlar tilayman!
+внимание|diqqat|Обратите [внимание] на этот пример.|Bu misolga e'tibor bering.
+
+@v.feel|Чувства и характер|His va fe'l-atvor|A2|v.people
+радость|quvonch|Дети прыгали от [радости].|Bolalar quvonchdan sakrardi.
+грустный|g'amgin|Почему ты такой [грустный]?|Nega bunchalik g'amginsan?
+волноваться|xavotirlanmoq|Не [волнуйтесь], всё под контролем.|Xavotir olmang, hammasi nazoratda.
+бояться|qo'rqmoq|Многие [боятся] говорить на чужом языке.|Ko'pchilik chet tilida gapirishdan qo'rqadi.
+удивляться / удивиться|hayron qolmoq|Все [удивились] такому результату.|Hamma bunday natijadan hayron qoldi.
+сердиться|jahli chiqmoq|Он редко [сердится] на детей.|U bolalardan kamdan-kam xafa bo'ladi.
+спокойный|xotirjam|Она говорила [спокойным] голосом.|U xotirjam ovozda gapirdi.
+честный|halol, rostgo'y|Мне нужен [честный] ответ.|Menga rostgo'y javob kerak.
+терпение|sabr|Для этой работы нужно [терпение].|Bu ish uchun sabr kerak.
+уважать|hurmat qilmoq|Сотрудники [уважают] своего директора.|Xodimlar direktorini hurmat qiladi.
+надеяться|umid qilmoq|Я [надеюсь], что вы согласитесь.|Rozi bo'lasiz deb umid qilaman.
+гордиться|faxrlanmoq|Мы [гордимся] нашими учениками.|O'quvchilarimiz bilan faxrlanamiz.
+
+@v.phone|Телефон и связь|Telefon va aloqa|A2|v.work1
+звонить / позвонить|qo'ng'iroq qilmoq|Я [позвоню] вам позже.|Sizga keyinroq qo'ng'iroq qilaman.
+сообщение|xabar|Я отправил вам [сообщение].|Sizga xabar yubordim.
+связь|aloqa|Извините, плохая [связь].|Kechirasiz, aloqa yomon.
+слышать / услышать|eshitmoq|Вы меня хорошо [слышите]?|Meni yaxshi eshityapsizmi?
+перезвонить|qayta qo'ng'iroq qilmoq|Можно, я [перезвоню] через минуту?|Bir daqiqadan keyin qayta qo'ng'iroq qilsam maylimi?
+передать|yetkazmoq|Что ему [передать]?|Unga nima deb yetkazay?
+ссылка|havola|Пришлите, пожалуйста, [ссылку] на встречу.|Uchrashuv havolasini yuboring, iltimos.
+подключиться|ulanmoq|Я не могу [подключиться] к интернету.|Internetga ulana olmayapman.
+занято|band (liniya)|Я звонил, но было [занято].|Qo'ng'iroq qildim, lekin band edi.
+номер|raqam|Запишите мой новый [номер].|Yangi raqamimni yozib oling.
+ошибиться|adashmoq|Извините, вы [ошиблись] номером.|Kechirasiz, raqamda adashdingiz.
+громко|baland ovozda|Говорите, пожалуйста, [громче].|Balandroq gapiring, iltimos.
+
+@v.meet|Встречи|Uchrashuvlar|B1|v.phone
+встреча|uchrashuv|[Встреча] прошла очень хорошо.|Uchrashuv juda yaxshi o'tdi.
+обсуждать / обсудить|muhokama qilmoq|Давайте [обсудим] это завтра.|Keling, buni ertaga muhokama qilamiz.
+повестка|kun tartibi|Что у нас на [повестке] дня?|Bugungi kun tartibida nima bor?
+предлагать / предложить|taklif qilmoq|Я [предлагаю] начать с бюджета.|Byudjetdan boshlashni taklif qilaman.
+мнение|fikr|Какое у вас [мнение] об этом?|Bu haqda fikringiz qanday?
+соглашаться / согласиться|rozi bo'lmoq|Все [согласились] с этим планом.|Hamma bu rejaga rozi bo'ldi.
+переносить / перенести|ko'chirmoq|Можно [перенести] встречу на среду?|Uchrashuvni chorshanbaga ko'chirsa bo'ladimi?
+участник|ishtirokchi|Каждый [участник] получит материалы.|Har bir ishtirokchi materiallarni oladi.
+срок|muddat|Какой [срок] сдачи отчёта?|Hisobot topshirish muddati qachon?
+откладывать / отложить|kechiktirmoq|Не стоит [откладывать] это решение.|Bu qarorni kechiktirmaslik kerak.
+вывод|xulosa|Какой [вывод] мы можем сделать?|Qanday xulosa qilsak bo'ladi?
+подробно|batafsil|Расскажите об этом [подробнее].|Bu haqda batafsilroq gapirib bering.
+
+@v.money|Деньги и финансы|Pul va moliya|B1|v.shop
+расход|xarajat|Нам нужно сократить [расходы].|Xarajatlarni qisqartirishimiz kerak.
+доход|daromad|[Доход] компании вырос в два раза.|Kompaniya daromadi ikki baravar oshdi.
+прибыль|foyda|В этом году мы получили [прибыль].|Bu yil foyda oldik.
+налог|soliq|Компания вовремя платит [налоги].|Kompaniya soliqlarni vaqtida to'laydi.
+оплата|to'lov|[Оплата] поступит завтра утром.|To'lov ertaga ertalab tushadi.
+долг|qarz|Он вернул [долг] через месяц.|U qarzni bir oydan keyin qaytardi.
+экономить / сэкономить|tejamoq|Так мы [сэкономим] много времени.|Shunda ko'p vaqt tejaymiz.
+тратить / потратить|sarflamoq|Не [тратьте] деньги на ерунду.|Pulni bekorchi narsaga sarflamang.
+выгодный|foydali (daromadli)|Это очень [выгодное] предложение.|Bu juda foydali taklif.
+вкладывать / вложить|sarmoya kiritmoq|Они [вложили] деньги в образование.|Ular ta'limga pul kiritdi.
+сумма|summa|Проверьте, пожалуйста, общую [сумму].|Umumiy summani tekshiring, iltimos.
+бюджет|byudjet|[Бюджет] проекта уже утверждён.|Loyiha byudjeti tasdiqlangan.
+
+@v.docs|Документы и договор|Hujjat va shartnoma|B1|v.meet
+договор|shartnoma|Обе сто'роны подписали [договор].|Ikkala tomon shartnomani imzoladi.
+подпись|imzo|Поставьте [подпись] на последней странице.|Oxirgi sahifaga imzo qo'ying.
+печать|muhr|На документе нет [печати].|Hujjatda muhr yo'q.
+условие|shart|Нас устраивают ваши [условия].|Shartlaringiz bizga ma'qul.
+сторона|tomon|Каждая [сторона] получает один экземпляр.|Har bir tomon bir nusxadan oladi.
+приложение|ilova|Смотрите [приложение] к договору.|Shartnoma ilovasiga qarang.
+изменение|o'zgarish|Мы внесли [изменения] в текст.|Matnga o'zgartirish kiritdik.
+обязанность|majburiyat, vazifa|Это входит в ваши [обязанности].|Bu sizning vazifalaringizga kiradi.
+право|huquq|Вы имеете [право] отказаться.|Rad etishga haqqingiz bor.
+утверждать / утвердить|tasdiqlamoq|Директор [утвердил] новый план.|Direktor yangi rejani tasdiqladi.
+заявление|ariza|Напишите [заявление] на отпуск.|Ta'tilga ariza yozing.
+разрешение|ruxsat|Нужно получить [разрешение] министерства.|Vazirlik ruxsatini olish kerak.
+
+@v.opinion|Мнение и спор|Fikr va bahs|B1|v.feel
+считать|deb hisoblamoq|Я [считаю], что это правильно.|Buni to'g'ri deb hisoblayman.
+по-моему|menimcha|[По-моему], мы теряем время.|Menimcha, vaqt yo'qotyapmiz.
+прав|haq|Вы абсолютно [правы].|Siz mutlaqo haqsiz.
+спорить|bahslashmoq|Не будем [спорить] о мелочах.|Mayda-chuydalar haqida bahslashmaylik.
+доказывать / доказать|isbotlamoq|Он [доказал] свою точку зрения.|U o'z nuqtayi nazarini isbotladi.
+сомневаться|shubhalanmoq|Я [сомневаюсь] в этих цифрах.|Bu raqamlarga shubham bor.
+убеждать / убедить|ishontirmoq|Вы меня [убедили].|Siz meni ishontirdingiz.
+с одной стороны|bir tomondan|[С одной стороны], это дорого.|Bir tomondan, bu qimmat.
+зато|lekin buning evaziga|Дорого, [зато] качественно.|Qimmat, lekin sifatli.
+причина|sabab|В чём [причина] этой ошибки?|Bu xatoning sababi nimada?
+кстати|aytgancha|[Кстати], вы получили моё письмо?|Aytgancha, xatimni oldingizmi?
+например|masalan|Возьмём, [например], нашу школу.|Masalan, maktabimizni olaylik.
+
+@v.tech|Технологии|Texnologiya|B1|v.phone
+приложение|ilova (dastur)|Скачайте наше [приложение] на телефон.|Ilovamizni telefonga yuklab oling.
+данные|ma'lumotlar|Все [данные] хранятся на сервере.|Hamma ma'lumotlar serverda saqlanadi.
+пользователь|foydalanuvchi|Каждый [пользователь] создаёт пароль.|Har bir foydalanuvchi parol yaratadi.
+разрабатывать / разработать|ishlab chiqmoq|Мы [разработали] новую программу.|Yangi dastur ishlab chiqdik.
+скачивать / скачать|yuklab olmoq|Файл можно [скачать] бесплатно.|Faylni bepul yuklab olsa bo'ladi.
+настройка|sozlama|Проверьте [настройки] микрофона.|Mikrofon sozlamalarini tekshiring.
+сбой|nosozlik|Вчера в системе был [сбой].|Kecha tizimda nosozlik bo'ldi.
+искусственный|sun'iy|[Искусственный] интеллект меняет образование.|Sun'iy intellekt ta'limni o'zgartiryapti.
+обновление|yangilanish|Установите последнее [обновление].|Oxirgi yangilanishni o'rnating.
+устройство|qurilma|Это [устройство] работает без батареи.|Bu qurilma batareyasiz ishlaydi.
+сохранять / сохранить|saqlamoq|Не забудьте [сохранить] файл.|Faylni saqlashni unutmang.
+сеть|tarmoq|Компьютеры соединены в одну [сеть].|Kompyuterlar bitta tarmoqqa ulangan.
+
+@v.nature|Погода и природа|Ob-havo va tabiat|A2|v.time
+погода|ob-havo|Какая чудесная [погода]!|Qanday ajoyib ob-havo!
+дождь|yomg'ir|Весь день идёт [дождь].|Kun bo'yi yomg'ir yog'yapti.
+снег|qor|Дети ждут первый [снег].|Bolalar birinchi qorni kutyapti.
+ветер|shamol|Сегодня дует сильный [ветер].|Bugun kuchli shamol esyapti.
+жара|jazirama|Летом у нас сильная [жара].|Yozda bizda qattiq jazirama.
+солнце|quyosh|[Солнце] встаёт на востоке.|Quyosh sharqdan chiqadi.
+небо|osmon|Ночью [небо] полно звёзд.|Tunda osmon yulduzlarga to'la.
+гора|tog'|Мы поднялись на высокую [гору].|Baland toqqa chiqdik.
+река|daryo|Этот город стои'т на [реке].|Bu shahar daryo bo'yida.
+лес|o'rmon|Мы гуляли по [лесу] до вечера.|O'rmonda kechgacha sayr qildik.
+зима|qish|[Зима] в этом году тёплая.|Bu yil qish iliq.
+прохладный|salqin|Вечером дует [прохладный] ветер.|Kechqurun salqin shamol esadi.
+
+@v.nego|Переговоры|Muzokaralar|B2|v.docs,v.money
+переговоры|muzokaralar|[Переговоры] длились три часа.|Muzokaralar uch soat davom etdi.
+сотрудничество|hamkorlik|Мы рады нашему [сотрудничеству].|Hamkorligimizdan xursandmiz.
+уступка|yon berish|Мы готовы пойти на [уступки].|Yon berishga tayyormiz.
+взаимовыгодный|o'zaro foydali|Нам нужно [взаимовыгодное] решение.|Bizga o'zaro foydali yechim kerak.
+настаивать|turib olmoq|Партнёр [настаивает] на предоплате.|Hamkor oldindan to'lovda turib oldi.
+договориться|kelishib olmoq|Нам удалось [договориться] о скидке.|Chegirma haqida kelishib olishga erishdik.
+предоплата|oldindan to'lov|Мы работаем по [предоплате].|Oldindan to'lov asosida ishlaymiz.
+поставка|yetkazib berish|[Поставка] займёт около месяца.|Yetkazib berish bir oycha vaqt oladi.
+требование|talab|Ваши [требования] вполне разумны.|Talablaringiz juda o'rinli.
+компромисс|murosa|Сто'роны нашли [компромисс].|Tomonlar murosa topdi.
+заключать / заключить|tuzmoq (shartnoma)|Компании [заключили] договор на три года.|Kompaniyalar uch yilga shartnoma tuzdi.
+рассматривать / рассмотреть|ko'rib chiqmoq|Мы [рассмотрим] ваше предложение.|Taklifingizni ko'rib chiqamiz.
+
+@v.manage|Управление|Boshqaruv|B2|v.meet
+цель|maqsad|Наша [цель] — сто школ за пять лет.|Maqsadimiz — besh yilda yuzta maktab.
+достигать / достигнуть|erishmoq|Мы [достигли] хороших результатов.|Yaxshi natijalarga erishdik.
+развитие|rivojlanish|[Развитие] проекта идёт по плану.|Loyiha rivoji reja bo'yicha ketyapti.
+внедрять / внедрить|joriy etmoq|Школа [внедряет] новую методику.|Maktab yangi metodikani joriy etyapti.
+ответственность|mas'uliyat|Я беру [ответственность] на себя.|Mas'uliyatni o'z zimmamga olaman.
+поручать / поручить|topshirmoq|Мне [поручили] подготовить отчёт.|Menga hisobot tayyorlashni topshirishdi.
+эффективный|samarali|Это самый [эффективный] способ.|Bu eng samarali usul.
+улучшать / улучшить|yaxshilamoq|Как [улучшить] качество обучения?|Ta'lim sifatini qanday yaxshilash mumkin?
+показатель|ko'rsatkich|Все [показатели] растут.|Hamma ko'rsatkichlar o'syapti.
+справляться / справиться|uddalamoq|Команда [справилась] с задачей.|Jamoa vazifani uddaladi.
+препятствие|to'siq|Главное [препятствие] — нехватка времени.|Asosiy to'siq — vaqt yetishmasligi.
+опережать|ilgarilab ketmoq|Мы [опережаем] график на неделю.|Jadvaldan bir hafta oldindamiz.
+
+@v.link|Слова-связки|Bog'lovchi iboralar|B2|v.opinion
+во-первых|birinchidan|[Во-первых], это безопасно.|Birinchidan, bu xavfsiz.
+кроме того|bundan tashqari|[Кроме того], нам нужны учителя.|Bundan tashqari, bizga o'qituvchilar kerak.
+таким образом|shunday qilib|[Таким образом], вопрос решён.|Shunday qilib, masala hal bo'ldi.
+тем не менее|shunga qaramay|Было трудно, [тем не менее] мы успели.|Qiyin edi, shunga qaramay ulgurdik.
+в отличие от|-dan farqli o'laroq|[В отличие от] других, мы не спешим.|Boshqalardan farqli o'laroq, shoshilmaymiz.
+в целом|umuman olganda|[В целом] я доволен результатом.|Umuman olganda, natijadan mamnunman.
+на самом деле|aslida|[На самом деле] всё гораздо проще.|Aslida hammasi ancha oddiy.
+честно говоря|rostini aytsam|[Честно говоря], я не ожидал этого.|Rostini aytsam, buni kutmagandim.
+скорее всего|ehtimol, katta ehtimol bilan|[Скорее всего], он опоздает.|Katta ehtimol bilan u kechikadi.
+другими словами|boshqacha aytganda|[Другими словами], ответ отрицательный.|Boshqacha aytganda, javob salbiy.
+что касается|-ga kelsak|[Что касается] цены', мы согласны.|Narxga kelsak, rozimiz.
+в первую очередь|birinchi navbatda|Это важно [в первую очередь] для детей.|Bu birinchi navbatda bolalar uchun muhim.
+
+@v.idiom|Живая речь и идиомы|Jonli nutq va iboralar|B2|v.link
+иметь в виду|nazarda tutmoq|Что вы [имеете в виду]?|Nimani nazarda tutyapsiz?
+быть в курсе|xabardor bo'lmoq|Вы уже [в курсе] новостей?|Yangiliklardan xabaringiz bormi?
+держать в курсе|xabardor qilib turmoq|Держите меня [в курсе], пожалуйста.|Meni xabardor qilib turing, iltimos.
+ничего страшного|hechqisi yo'q|[Ничего страшного], бывает.|Hechqisi yo'q, bo'lib turadi.
+рукой подать|bir qadam yo'l|До офиса [рукой подать].|Ofis shundoqqina yonida.
+взять себя в руки|o'zini qo'lga olmoq|Он сумел [взять себя в руки].|U o'zini qo'lga ola bildi.
+не за что|arzimaydi|Спасибо! — [Не за что].|Rahmat! — Arzimaydi.
+иметь значение|ahamiyatga ega bo'lmoq|Это не [имеет значения].|Buning ahamiyati yo'q.
+сойти с ума|aqldan ozmoq|Можно [сойти с ума] от этой жары!|Bu jaziramadan aqldan ozsa bo'ladi!
+идти навстречу|yon bosmoq, ko'maklashmoq|Спасибо, что [пошли навстречу].|Yon bosganingiz uchun rahmat.
+на всякий случай|har ehtimolga qarshi|Возьми зонт [на всякий случай].|Har ehtimolga qarshi soyabon ol.
+со временем|vaqt o'tishi bilan|[Со временем] вы привыкнете.|Vaqt o'tishi bilan ko'nikasiz.

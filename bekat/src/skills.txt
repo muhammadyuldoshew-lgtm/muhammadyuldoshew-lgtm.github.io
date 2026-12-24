@@ -1,0 +1,411 @@
+@r.day|Мой день|Mening kunim|A1|R|g.pres2,v.time
+P: Меня зовут Рустам. Я живу в Ташкенте. Каждое утро я встаю в шесть часов и пью зелёный чай. Потом я иду на работу пешком, потому что офис рядом. = Ismim Rustam. Toshkentda yashayman. Har kuni ertalab oltida turib, ko'k choy ichaman. Keyin ishga piyoda boraman, chunki ofis yaqin.
+P: Я работаю учителем математики. Уроки начинаются в девять. В час дня у нас обед. Вечером я читаю детям книгу. Они очень любят сказки. = Matematika o'qituvchisi bo'lib ishlayman. Darslar to'qqizda boshlanadi. Soat birda tushligimiz bor. Kechqurun bolalarga kitob o'qiyman. Ular ertaklarni juda yaxshi ko'radi.
+Q: Как Рустам едет на работу? | Он идёт пешком | Он едет на автобусе | Он едет на машине
+Q: Кто Рустам по профессии? | Учитель | Врач | Директор
+Q: Что он делает вечером? | Читает детям | Пьёт чай | Работает в офисе
+
+@r.city|Письмо из Самарканда|Samarqanddan xat|A2|R|g.past,g.where,v.city,r.day
+P: Привет, Антон! Вчера мы приехали в Самарканд на скоростном поезде. Дорога заняла всего два часа. Гостиница находится в центре, рядом с площадью Регистан. = Salom, Anton! Kecha tezyurar poyezdda Samarqandga keldik. Yo'l bor-yo'g'i ikki soat davom etdi. Mehmonxona markazda, Registon maydoni yonida.
+P: Утром мы гуляли по старому городу, а потом пошли на рынок. Там продают самый вкусный хлеб в стране. Я купил три лепёшки и сразу съел одну. = Ertalab eski shaharni aylandik, keyin bozorga bordik. U yerda mamlakatdagi eng mazali non sotiladi. Uchta non oldim va bittasini darrov yedim.
+P: Жаль, что тебя нет с нами. Погода тёплая, людей немного. Завтра мы поедем в горы, а в воскресенье вернёмся домой. = Afsus, sen biz bilan emassan. Havo iliq, odam kam. Ertaga toqqa boramiz, yakshanba kuni uyga qaytamiz.
+Q: Сколько времени заняла дорога? | Два часа | Три часа | Весь день
+Q: Что автор купил на рынке? | Хлеб | Фрукты | Подарки
+Q: Когда они вернутся домой? | В воскресенье | Завтра | В субботу
+Q: Почему автору жаль? | Антон не поехал с ними | Погода плохая | В городе много людей
+
+@r.note|Объявление в школе|Maktabdagi e'lon|A2|R|g.time,g.need,v.school,r.city
+P: Уважаемые родители! В пятницу, двенадцатого апреля, в нашей школе пройдёт родительское собрание. Начало в восемнадцать часов, актовый зал, второй этаж. = Hurmatli ota-onalar! Juma kuni, o'n ikkinchi aprelda maktabimizda ota-onalar yig'ilishi bo'ladi. Soat o'n sakkizda, majlislar zali, ikkinchi qavat.
+P: Мы расскажем о новой программе по математике и ответим на ваши вопросы. Каждый ребёнок будет заниматься в своём темпе, поэтому важно, чтобы вы знали, как помогать ему дома. = Matematika bo'yicha yangi dastur haqida so'zlab beramiz va savollaringizga javob beramiz. Har bir bola o'z sur'atida shug'ullanadi, shuning uchun unga uyda qanday yordam berishni bilishingiz muhim.
+P: Если вы не можете прийти, напишите классному руководителю до среды. Детей с собой брать не нужно. = Kela olmasangiz, chorshanbagacha sinf rahbariga yozing. Bolalarni olib kelish kerak emas.
+Q: Где пройдёт собрание? | В актовом зале | В кабинете директора | Онлайн
+Q: О чём расскажут родителям? | О новой программе | О летнем лагере | Об оплате
+Q: Что делать, если вы не можете прийти? | Написать до среды | Позвонить в пятницу | Прислать ребёнка
+
+@r.bus|Деловое письмо|Ish xati|B1|R|g.kotor,g.chtoby,v.docs,r.note
+P: Уважаемый Дмитрий Сергеевич! Благодарим вас за встречу, которая прошла в понедельник. Нам понравились ваши предложения, особенно идея обучать учителей онлайн. = Hurmatli Dmitriy Sergeyevich! Dushanba kuni o'tgan uchrashuv uchun rahmat. Takliflaringiz, ayniqsa o'qituvchilarni onlayn o'qitish g'oyasi bizga yoqdi.
+P: Однако у нас есть два вопроса. Во-первых, мы хотели бы, чтобы в стоимость входили учебные материалы. Во-вторых, нам нужно больше времени: вместо двух месяцев мы просим три. = Biroq ikkita savolimiz bor. Birinchidan, narxga o'quv materiallari ham kirishini istardik. Ikkinchidan, bizga ko'proq vaqt kerak: ikki oy o'rniga uch oy so'raymiz.
+P: Если вы согласны, мы подготовим договор до конца недели. Если нет, давайте созвонимся в четверг и обсудим детали. С уважением, Алишер Каримов. = Rozi bo'lsangiz, hafta oxirigacha shartnoma tayyorlaymiz. Bo'lmasa, payshanba kuni qo'ng'iroqlashib tafsilotlarni muhokama qilaylik. Hurmat bilan, Alisher Karimov.
+Q: Что особенно понравилось автору? | Онлайн-обучение учителей | Низкая цена | Дизайн материалов
+Q: Чего хочет автор? | Чтобы материалы входили в цену | Чтобы встреча была в офисе | Чтобы срок стал короче
+Q: Сколько времени он просит? | Три месяца | Два месяца | Одну неделю
+Q: Что будет, если партнёр не согласен? | Они созвонятся в четверг | Договор отменят | Они встретятся в понедельник
+
+@r.habit|Почему привычки сильнее силы воли|Nega odat irodadan kuchliroq|B1|R|g.conj,g.esli,v.opinion,r.bus
+P: Многие люди считают, что для успеха нужна сильная воля. Но исследователи заметили интересную вещь: дисциплинированные люди редко борются с собой. Они просто организовали жизнь так, что бороться не приходится. = Ko'pchilik muvaffaqiyat uchun kuchli iroda kerak deb o'ylaydi. Lekin tadqiqotchilar qiziq narsani payqashdi: intizomli odamlar o'zi bilan kam kurashadi. Ular hayotini kurashishga hojat qolmaydigan qilib tashkil etgan.
+P: Например, если телефон лежит в другой комнате, вы не будете проверять его каждые пять минут. Если спортивная форма готова с вечера, утром легче выйти на пробежку. = Masalan, telefon boshqa xonada tursa, uni har besh daqiqada tekshirmaysiz. Sport kiyimi kechqurundan tayyor bo'lsa, ertalab yugurishga chiqish osonroq.
+P: Поэтому не спрашивайте себя, хватит ли вам силы воли. Лучше спросите, что можно изменить вокруг. Маленькое действие, которое повторяется каждый день, даёт больше, чем большой план без первого шага. = Shuning uchun o'zingizdan irodam yetadimi, deb so'ramang. Atrofda nimani o'zgartirish mumkin, deb so'rang. Har kuni takrorlanadigan kichik ish birinchi qadami yo'q katta rejadan ko'proq natija beradi.
+Q: Что заметили исследователи? | Дисциплинированные люди редко борются с собой | Сильная воля даётся от рождения | Утром воля сильнее
+Q: Зачем класть телефон в другую комнату? | Чтобы реже его проверять | Чтобы он не разрядился | Чтобы лучше спать
+Q: Какова главная мысль текста? | Меняйте условия, а не себя | Нужно больше спорта | Планы важнее действий
+
+@r.math|Как учили математике раньше|Matematika oldin qanday o'qitilgan|B1|R|g.nikto,g.plobl,v.school,r.habit
+P: Великий учёный аль-Хорезми родился на территории современного Узбекистана больше тысячи лет назад. От названия одной из его книг произошло слово «алгебра», а от его имени — слово «алгоритм». = Buyuk olim al-Xorazmiy ming yildan ko'proq oldin hozirgi O'zbekiston hududida tug'ilgan. Uning bir kitobi nomidan «algebra», o'z ismidan esa «algoritm» so'zi kelib chiqqan.
+P: Его книга была практической. Она учила людей делить наследство, измерять землю и считать в торговле. Никто не спрашивал, зачем нужна математика: ответ был в каждой задаче. = Uning kitobi amaliy edi. U odamlarga merosni bo'lish, yer o'lchash va savdoda hisoblashni o'rgatgan. Hech kim matematika nega kerakligini so'ramagan: javob har bir masalada edi.
+P: Сегодня ученики часто решают примеры, не понимая смысла. Хороший учитель возвращает этот смысл. Он начинает не с формулы, а с вопроса, на который хочется найти ответ. = Bugun o'quvchilar ko'pincha ma'nosini tushunmay misol yechadi. Yaxshi o'qituvchi shu ma'noni qaytaradi. U formuladan emas, javobini topging keladigan savoldan boshlaydi.
+Q: От чего произошло слово «алгоритм»? | От имени учёного | От названия книги | От названия города
+Q: Чему учила книга аль-Хорезми? | Практическим расчётам | Истории торговли | Астрономии
+Q: С чего начинает хороший учитель? | С интересного вопроса | С формулы | С контрольной работы
+
+@r.ai|Заменит ли машина учи'теля?|Mashina o'qituvchi o'rnini bosadimi?|B2|R|g.partact,g.li,v.tech,v.link,r.math
+P: Программы, проверяющие домашние задания, уже никого не удивляют. Они работают быстро, не устают и видят закономерности, которые человек легко пропускает. Неудивительно, что некоторые руководители спрашивают, нужны ли школе учителя в прежнем количестве. = Uy vazifasini tekshiradigan dasturlar endi hech kimni hayratlantirmaydi. Ular tez ishlaydi, charchamaydi va odam osongina o'tkazib yuboradigan qonuniyatlarni ko'radi. Ayrim rahbarlar maktabga oldingidek ko'p o'qituvchi kerakmi, deb so'rashi ajablanarli emas.
+P: Однако этот вопрос поставлен неправильно. Программа может показать, где ученик ошибся, но вряд ли заметит, что сегодня он пришёл расстроенным. Она объяснит правило ещё раз, но не убедит ребёнка поверить в себя. = Biroq bu savol noto'g'ri qo'yilgan. Dastur o'quvchi qayerda xato qilganini ko'rsata oladi, lekin bugun u xafa kelganini payqashi dargumon. U qoidani yana tushuntiradi, lekin bolani o'ziga ishonishga undamaydi.
+P: Скорее всего, изменится сама роль учи'теля. Освободившись от рутинной проверки, он сможет больше времени уделять разговору. Таким образом, машина не заменит хорошего учи'теля, зато сделает заметной разницу между хорошим и равнодушным. = Katta ehtimol bilan o'qituvchining roli o'zgaradi. Zerikarli tekshiruvdan qutulib, u suhbatga ko'proq vaqt ajrata oladi. Shunday qilib, mashina yaxshi o'qituvchi o'rnini bosmaydi, lekin yaxshisi bilan befarqi orasidagi farqni yaqqol ko'rsatadi.
+Q: Почему автор считает вопрос неправильным? | Программа не видит всего, что видит человек | Программы часто ошибаются | Учителя не хотят меняться
+Q: Что изменится, по мнению автора? | Роль учи'теля | Число школ | Содержание предметов
+Q: Что даст освобождение от рутины? | Время на разговор с учеником | Более высокую зарплату | Длинный отпуск
+Q: Какова позиция автора? | Хорошего учи'теля машина не заменит | Учителя скоро исчезнут | Программы бесполезны
+
+@r.nego|Искусство паузы|Pauza san'ati|B2|R|g.deepr,g.partic,v.nego,r.ai
+P: Опытные переговорщики знают простой приём, о котором редко пишут в учебниках. Услышав неприятное предложение, они не спорят и не соглашаются. Они молчат. = Tajribali muzokarachilar darsliklarda kam yoziladigan oddiy usulni biladi. Yoqimsiz taklifni eshitib, ular bahslashmaydi ham, rozi ham bo'lmaydi. Ular jim turadi.
+P: Пауза работает потому, что большинству людей трудно её выдержать. Чувствуя неловкость, собеседник начинает объяснять свою позицию, а иногда и сам предлагает скидку. Именно в эти секунды можно узнать, что для него действительно важно. = Pauza shuning uchun ishlaydiki, ko'pchilik unga chiday olmaydi. Noqulaylik sezib, suhbatdosh o'z nuqtayi nazarini tushuntira boshlaydi, ba'zan esa o'zi chegirma taklif qiladi. Aynan shu soniyalarda uning uchun haqiqatan nima muhimligini bilib olish mumkin.
+P: Конечно, молчание не должно превращаться в давление. Если партнёр почувствует, что им управляют, доверие исчезнет, а вместе с ним и долгосрочное сотрудничество. Ведь цель переговоров не в том, чтобы победить, а в том, чтобы договориться. = Albatta, sukut bosimga aylanmasligi kerak. Hamkor uni boshqarishayotganini sezsa, ishonch yo'qoladi, u bilan birga uzoq muddatli hamkorlik ham. Axir muzokaraning maqsadi yutish emas, kelishib olish.
+Q: Что делают опытные переговорщики, услышав неприятное предложение? | Молчат | Спорят | Уходят
+Q: Почему пауза работает? | Людям трудно её выдержать | Она показывает силу | Она экономит время
+Q: Когда молчание вредит? | Когда превращается в давление | Когда длится одну секунду | Когда говорят по телефону
+Q: В чём цель переговоров? | Договориться | Победить | Получить скидку
+
+@l.meet|Знакомство|Tanishuv|A1|L|g.this,v.people
+A: Здравствуйте! Меня зовут Виктор. А как вас зовут? = Assalomu alaykum! Ismim Viktor. Sizning ismingiz nima?
+B: Очень приятно, Виктор. Я Тимур. = Juda xursandman, Viktor. Men Timur.
+A: Вы из Ташкента? = Siz Toshkentdanmisiz?
+B: Нет, я из Бухары, но живу здесь уже пять лет. = Yo'q, Buxorodanman, lekin bu yerda besh yildan beri yashayman.
+A: А кто вы по профессии? = Kasbingiz nima?
+B: Я инженер. А вы? = Muhandisman. Siz-chi?
+A: Я преподаю русский язык. = Men rus tilidan dars beraman.
+Q: Откуда Тимур? | Из Бухары | Из Ташкента | Из Москвы
+Q: Сколько лет он живёт в Ташкенте? | Пять | Два | Десять
+Q: Кем работает Виктор? | Преподавателем | Инженером | Врачом
+
+@l.cafe|В кафе|Kafeda|A1|L|g.acc,v.food,l.meet
+A: Добрый день! Что будете заказывать? = Xayrli kun! Nima buyurtma qilasiz?
+B: Здравствуйте. Мне, пожалуйста, суп и салат. = Assalomu alaykum. Menga sho'rva va salat, iltimos.
+A: Салат с мясом или с рыбой? = Salat go'shtlimi yoki baliqlimi?
+B: С рыбой. И чёрный чай без сахара. = Baliqli. Va shakarsiz qora choy.
+A: Хлеб нужен? = Non kerakmi?
+B: Нет, спасибо. Сколько времени ждать? = Yo'q, rahmat. Qancha kutish kerak?
+A: Минут пятнадцать. = O'n besh daqiqacha.
+Q: Какой салат он заказал? | С рыбой | С мясом | С сыром
+Q: Какой чай он пьёт? | Чёрный без сахара | Зелёный с сахаром | Чёрный с молоком
+Q: Сколько нужно ждать? | Пятнадцать минут | Пять минут | Полчаса
+
+@l.way|Как пройти?|Qanday borsa bo'ladi?|A2|L|g.where,v.city,l.cafe
+A: Извините, вы не подскажете, где здесь метро? = Kechirasiz, metro qayerdaligini aytib yubormaysizmi?
+B: Да, это недалеко. Идите прямо до светофора, потом поверните направо. = Ha, bu uzoq emas. Svetoforgacha to'g'ri yuring, keyin o'ngga buriling.
+A: А сколько идти? = Qancha yuriladi?
+B: Минут семь пешком. Увидите большой книжный магазин, вход в метро прямо за ним. = Piyoda yetti daqiqacha. Katta kitob do'konini ko'rasiz, metroga kirish shundoq uning orqasida.
+A: А автобусом можно доехать? = Avtobusda borsa bo'ladimi?
+B: Можно, но сейчас пробки. Лучше идите пешком. = Bo'ladi, lekin hozir tirbandlik. Piyoda borganingiz ma'qul.
+Q: Где повернуть направо? | У светофора | У магазина | У моста
+Q: Где вход в метро? | За книжным магазином | Напротив банка | Рядом с автобусом
+Q: Почему лучше идти пешком? | Сейчас пробки | Автобус дорогой | Автобус не ходит
+
+@l.phone|Звонок в офис|Ofisga qo'ng'iroq|A2|L|g.aspfut,v.phone,l.way
+A: Компания «Восток», добрый день! = «Vostok» kompaniyasi, xayrli kun!
+B: Добрый день. Соедините меня, пожалуйста, с Игорем Петровичем. = Xayrli kun. Meni Igor Petrovich bilan ulab bering, iltimos.
+A: К сожалению, он сейчас на встрече. Что ему передать? = Afsuski, u hozir uchrashuvda. Unga nima deb yetkazay?
+B: Передайте, что звонил Акмал. Я хочу перенести нашу встречу со вторника на четверг. = Akmal qo'ng'iroq qildi deb ayting. Uchrashuvimizni seshanbadan payshanbaga ko'chirmoqchiman.
+A: Хорошо. В какое время? = Yaxshi. Soat nechaga?
+B: В то же время, в одиннадцать. = O'sha vaqtga, o'n birga.
+A: Записала. Он перезвонит вам после обеда. = Yozib oldim. U tushlikdan keyin sizga qayta qo'ng'iroq qiladi.
+Q: Почему Игорь Петрович не может говорить? | Он на встрече | Он в отпуске | Он обедает
+Q: На какой день Акмал хочет перенести встречу? | На четверг | На вторник | На пятницу
+Q: Когда ему перезвонят? | После обеда | Завтра утром | Через час
+
+@l.doc|У врача|Shifokorda|A2|L|g.dat,v.health,l.phone
+A: Проходите, садитесь. На что жалуетесь? = Kiring, o'tiring. Nimadan shikoyatingiz bor?
+B: У меня уже три дня болит горло, и вчера была температура. = Uch kundan beri tomog'im og'riyapti, kecha isitmam ham chiqdi.
+A: Высокая? = Balandmi?
+B: Тридцать восемь и два. = O'ttiz sakkiz butun o'ndan ikki.
+A: Кашель есть? = Yo'tal bormi?
+B: Нет, кашля нет. = Yo'q, yo'tal yo'q.
+A: Откройте рот… Понятно. Вам нужно несколько дней побыть дома и пить больше воды. = Og'zingizni oching… Tushunarli. Bir necha kun uyda bo'lib, ko'proq suv ichishingiz kerak.
+B: А на работу когда можно? = Ishga qachon chiqsam bo'ladi?
+A: Приходите в пятницу, я посмотрю вас ещё раз. = Juma kuni keling, yana bir ko'raman.
+Q: Что болит у пациента? | Горло | Голова | Спина
+Q: Сколько дней он болеет? | Три | Два | Семь
+Q: Что советует врач? | Быть дома и пить воду | Сразу идти на работу | Лечь в больницу
+
+@l.plan|Планёрка|Qisqa yig'ilish|B1|L|g.chtoby,v.meet,l.doc
+A: Коллеги, давайте начнём. Что у нас с обучением учителей? = Hamkasblar, boshlaylik. O'qituvchilarni o'qitish qanday ketyapti?
+B: Первая группа закончила курс, все двадцать человек. Вторую мы хотели начать в понедельник, но есть проблема. = Birinchi guruh kursni tugatdi, yigirma kishining hammasi. Ikkinchisini dushanbadan boshlamoqchi edik, lekin muammo bor.
+A: Какая? = Qanday?
+B: Не хватает учебников. Поставщик обещал привезти их на прошлой неделе, но до сих пор молчит. = Darsliklar yetishmayapti. Yetkazib beruvchi o'tgan hafta olib kelishga va'da bergandi, lekin hali ham jim.
+A: Позвоните ему сегодня. Если до пятницы не привезёт, будем искать другого. = Bugun unga qo'ng'iroq qiling. Jumagacha olib kelmasa, boshqasini qidiramiz.
+B: Хорошо. А группу переносим? = Yaxshi. Guruhni ko'chiramizmi?
+A: Нет, начинайте по плану. Первые два занятия можно провести без учебников. = Yo'q, reja bo'yicha boshlang. Birinchi ikki mashg'ulotni darsliksiz o'tkazsa bo'ladi.
+Q: Какая возникла проблема? | Не хватает учебников | Нет учителей | Нет помещения
+Q: Что решили делать со второй группой? | Начать по плану | Перенести на пятницу | Отменить
+Q: Когда будут искать другого поставщика? | Если не привезут до пятницы | Сегодня | Через месяц
+
+@l.flat|Аренда офиса|Ofis ijarasi|B1|L|g.cause,g.comp,v.money,l.plan
+A: Мы посмотрели ваш офис, он нам понравился. Но нас смущает цена. = Ofisingizni ko'rdik, bizga yoqdi. Lekin narxi o'ylantiryapti.
+B: Понимаю. Но это центр, рядом метро, ремонт сделан в прошлом году. = Tushunaman. Lekin bu markaz, metro yaqin, ta'mir o'tgan yili qilingan.
+A: Мы готовы подписать договор сразу на два года, если вы сделаете скидку. = Chegirma qilsangiz, birdaniga ikki yilga shartnoma imzolashga tayyormiz.
+B: На два года? Тогда могу предложить десять процентов. = Ikki yilga? Unda o'n foiz taklif qila olaman.
+A: А коммунальные услуги входят в стоимость? = Kommunal xizmatlar narxga kiradimi?
+B: Вода и отопление входят, электричество отдельно. = Suv va isitish kiradi, elektr alohida.
+A: Хорошо, мы подумаем и ответим до среды. = Yaxshi, o'ylab ko'rib, chorshanbagacha javob beramiz.
+Q: Что смущает арендатора? | Цена | Район | Ремонт
+Q: При каком условии дадут скидку? | Договор на два года | Оплата наличными | Быстрый переезд
+Q: Что не входит в стоимость? | Электричество | Вода | Отопление
+
+@l.interv|Собеседование|Ish suhbati|B2|L|g.partpas,v.manage,l.flat
+A: Расскажите, почему вы решили уйти с прошлой работы. = Avvalgi ishingizdan nega ketishga qaror qilganingizni aytib bering.
+B: Там я достиг потолка. Проект, которым я руководил, был завершён, а новых задач мне не предлагали. = U yerda chegaraga yetdim. Men rahbarlik qilgan loyiha tugadi, yangi vazifalar esa taklif qilinmadi.
+A: А что бы вы изменили у нас в первую очередь? = Bizda birinchi navbatda nimani o'zgartirgan bo'lardingiz?
+B: Честно говоря, я бы сначала три недели просто наблюдал. Но уже сейчас видно, что отчёты отнимают у сотрудников слишком много времени. = Rostini aytsam, avval uch hafta shunchaki kuzatardim. Lekin hisobotlar xodimlarning juda ko'p vaqtini olayotgani hozirdanoq ko'rinib turibdi.
+A: И как это исправить? = Buni qanday tuzatish mumkin?
+B: Половину показателей можно собирать автоматически. На прошлом месте мы сократили время на отчёты в четыре раза. = Ko'rsatkichlarning yarmini avtomatik yig'sa bo'ladi. Avvalgi joyda hisobotga ketadigan vaqtni to'rt baravar qisqartirdik.
+A: Звучит убедительно. Мы свяжемся с вами до конца недели. = Ishonarli eshitilyapti. Hafta oxirigacha siz bilan bog'lanamiz.
+Q: Почему кандидат ушёл с работы? | Не было новых задач | Была низкая зарплата | Он переехал
+Q: Что он сделал бы сначала? | Наблюдал три недели | Уволил сотрудников | Купил новую программу
+Q: Какого результата он добился раньше? | Сократил время на отчёты | Удвоил прибыль | Открыл филиал
+
+@w.intro|О себе|O'zim haqimda|A1|W|g.pres2,g.have,v.people
+T: O'zingiz haqingizda 4–5 gap yozing: ismingiz, qayerda yashaysiz, kasbingiz, oilangiz.
+N: 25
+C: Ismingiz | меня зовут|моё имя
+C: Qayerda yashaysiz | живу в
+C: Kasbingiz yoki ishingiz | работаю|я учитель|я директор|я студент|я инженер|я врач|моя профессия|занимаюсь
+C: Oilangiz (у меня…) | у меня|моя семья|мой сын|моя дочь|мои дети|моя жена|мой муж
+M: Здравствуйте! Меня зовут Тимур. Я живу в Ташкенте и работаю в школе. Я учитель математики. У меня большая семья: жена, сын и дочь. Вечером мы вместе ужинаем и разговариваем.
+
+@w.mess|Сообщение: опаздываю|Xabar: kechikyapman|A2|W|g.aspfut,g.imp,v.phone,w.intro
+T: Hamkoringizga xabar yozing: uchrashuvga 20 daqiqa kechikasiz, sababini ayting va uzr so'rang.
+N: 18
+C: Salomlashish | здравствуйте|добрый день|добрый вечер|доброе утро|привет
+C: Uzr | извин|прост|сожалени
+C: Kechikish | опозда|опаздыва|задерж
+C: Qancha vaqt | двадцать минут|20 минут
+C: Sabab | потому что|из-за|пробк|так как
+M: Добрый день, Игорь! Извините, пожалуйста, я опоздаю на двадцать минут, потому что стою в пробке. Начинайте без меня, я подключусь, как только приеду.
+
+@w.story|Мои выходные|Dam olish kunlarim|A2|W|g.asp,g.go,v.time,w.mess
+T: O'tgan dam olish kunlaringizni tasvirlang: kamida 5 gap, o'tgan zamonda. Voqealar ketma-ketligini «сначала, потом» bilan bog'lang.
+N: 40
+C: Ketma-ketlik so'zlari | сначала|потом|затем|после этого|после
+C: O'tgan zamon fe'llari (kamida 3 ta) | re3:\S+(?:ал|ил|ел|ла|ли|лся|лась|лись)(?=[\s.,!?]|$)
+C: Kun nomi | суббот|воскресен
+C: Baho yoki his | понрави|хорош|весел|интересн|устал|вкусн|отличн|прекрасн
+M: В субботу я сначала поспал подольше, а потом мы всей семьёй поехали в парк. Дети катались на велосипедах, а мы с женой гуляли и разговаривали. После обеда к нам пришли друзья, и мы вместе приготовили плов. Он получился очень вкусный! В воскресенье я читал книгу и готовился к рабочей неделе. Мне понравились эти выходные.
+
+@w.req|Просьба партнёру|Hamkorga iltimos xati|B1|W|g.chtoby,g.time,v.docs,w.story
+T: Hamkorga rasmiy xat yozing: shartnoma loyihasini chorshanbagacha yuborishini so'rang, sababini tushuntiring, savollar bo'lsa qo'ng'iroq qilishni taklif qiling.
+N: 40
+C: Rasmiy murojaat | уважаем
+C: Iltimos | прошу|просим|не могли бы|пожалуйста|будем благодарны
+C: Muddat | до среды|к среде
+C: Maqsad yoki sabab | чтобы|потому что|так как|поскольку
+C: Savollar uchun taklif | если
+C: Yakun | с уважением|заранее
+M: Уважаемый Дмитрий Сергеевич! Просим вас прислать проект договора до среды, чтобы наш юрист успел его проверить. Для нас важно подписать документы до конца месяца, так как обучение начинается первого числа. Если у вас появятся вопросы, позвоните мне в любое время. Заранее благодарю. С уважением, Алишер Каримов.
+
+@w.opin|Моё мнение|Mening fikrim|B1|W|g.conj,g.comp,v.opinion,w.req
+T: «Bolalarga maktabda telefon ruxsat etilishi kerakmi?» Fikringizni kamida 6 gapda yozing: pozitsiya, 2 ta dalil, qarama-qarshi fikr, xulosa.
+N: 60
+C: Pozitsiya | я считаю|по-моему|я думаю|на мой взгляд|мне кажется
+C: Dalillar tartibi | во-первых|прежде всего|кроме того|во-вторых
+C: Sabab | потому что|так как|поэтому|ведь
+C: Qarama-qarshi fikr | с другой стороны|хотя|однако|конечно
+C: Xulosa | в целом|таким образом|поэтому я|итак|в итоге
+M: Я считаю, что телефоны на уроках лучше запретить. Во-первых, они отвлекают детей, потому что сообщения приходят каждую минуту. Во-вторых, без телефона ученики больше разговаривают друг с другом на перемене. С другой стороны, телефон может быть полезен: например, родителям спокойнее, когда они могут позвонить. Однако для этого достаточно включать его после уроков. Таким образом, телефон можно приносить в школу, но на уроке он должен лежать в сумке.
+
+@w.report|Отчёт о проекте|Loyiha hisoboti|B2|W|g.partpas,g.formal,v.manage,w.opin
+T: Loyihangiz bo'yicha qisqa rasmiy hisobot yozing: nima qilindi, qanday muammo bor, keyingi qadamlar.
+N: 55
+C: Majhul natija (открыто, проведено…) | re2:\S+(?:ен|ена|ено|ены|ан|ана|ано|аны|ыт|ыта|ыто|ыты)(?=[\s.,;!?]|$)
+C: Davr | в течение|за |с начала|в январе|в феврале|в марте|в апреле|в мае|в июне|в июле|в августе|в сентябре|в октябре|в ноябре|в декабре|квартал
+C: Muammo | проблем|трудност|препятств|не хватает|нехватк|задержк
+C: Natija | таким образом|в результате|благодаря
+C: Keyingi qadamlar | планируем|планируется|следующ|необходимо
+M: В течение первого квартала программа была внедрена в пяти школах. Проведено двенадцать занятий для учителей, подготовлены все учебные материалы. Благодаря поддержке директоров показатели учеников выросли на пятнадцать процентов. Вместе с тем есть проблема: в двух школах не хватает помещений. В связи с этим необходимо изменить расписание. В следующем квартале мы планируем открыть ещё три группы и провести встречу с родителями.
+
+@s.meet|Знакомство|Tanishuv|A1|S|g.this,g.poss
+R: Siz konferensiyadasiz. Yoningizda Viktor o'tiribdi, u bilan tanishasiz.
+B: Здравствуйте! Меня зовут Виктор. А вас как зовут? = Assalomu alaykum! Ismim Viktor. Sizniki-chi?
+G: Salomlashing va ismingizni ayting
+K: salom=здравств|добрый|привет ; ism=зовут|я
+M: Здравствуйте! Меня зовут Мухаммад.
+B: Очень приятно! Откуда вы? = Juda xursandman! Qayerdansiz?
+G: Qayerdanligingizni ayting (из + -а)
+K: qayerdan=из|живу в
+M: Я из Ташкента.
+B: О, прекрасный город! А кем вы работаете? = O, ajoyib shahar! Kim bo'lib ishlaysiz?
+G: Kasbingizni ayting
+K: kasb=работаю|директор|учител|преподава|предпринимател|инженер|врач|занимаюсь
+M: Я работаю директором компании.
+B: Интересно! Вот моя визитка. Будем на связи? = Qiziq! Mana tashrif qog'ozim. Aloqada bo'lamizmi?
+G: Rozi bo'ling va xayrlashing
+K: rozilik=да|конечно|хорошо|обязательно|с удовольствием ; xayr=до свидания|до встречи|всего|увидимся|приятно
+M: Да, конечно! Было очень приятно. До встречи!
+
+@s.cafe|В кафе|Kafeda|A1|S|g.acc,v.food,s.meet
+R: Siz kafedasiz. Ofitsiant buyurtma olishga keldi.
+B: Добрый день! Вы уже выбрали? = Xayrli kun! Tanladingizmi?
+G: Ovqat buyurtma qiling
+K: iltimos=пожалуйста|хочу|хотел|можно|мне|буду ; ovqat=суп|плов|салат|мясо|рыб|борщ|котлет|шашлык|пельмен|куриц|манты|лагман
+M: Здравствуйте! Мне, пожалуйста, суп и салат.
+B: Отлично. А что будете пить? = A'lo. Nima ichasiz?
+G: Ichimlik buyurtma qiling, shakar yoki sut haqida ayting
+K: ichimlik=чай|кофе|вод|сок|компот ; qo'shimcha=с |со |без
+M: Зелёный чай без сахара, пожалуйста.
+B: Хорошо. Что-нибудь ещё? = Yaxshi. Yana biror narsa?
+G: Rad eting va qancha kutishni so'rang
+K: rad=нет|спасибо|всё ; savol=сколько|долго|когда
+M: Нет, спасибо, это всё. Сколько времени ждать?
+B: Минут десять. … Вам всё понравилось? = O'n daqiqacha. … Hammasi yoqdimi?
+G: Maqtang va hisobni so'rang
+K: maqtov=вкусн|понрави|отличн|прекрасн|спасибо ; hisob=счёт|счет|рассчита|оплат|заплат
+M: Да, было очень вкусно! Счёт, пожалуйста.
+
+@s.way|Спросить дорогу|Yo'l so'rash|A2|S|g.where,v.city,s.cafe
+R: Notanish shahardasiz va vokzalga borishingiz kerak. Yo'lovchidan so'raysiz.
+B: Да, слушаю вас. = Ha, eshitaman.
+G: Uzr so'rab, vokzalga qanday borishni so'rang
+K: uzr=извините|простите|подскажите|скажите ; joy=вокзал
+M: Извините, вы не подскажете, как дойти до вокзала?
+B: Пешком далеко. Лучше на автобусе. Остановка за углом. = Piyoda uzoq. Avtobusda ma'qul. Bekat muyulishda.
+G: Qaysi avtobus ekanini so'rang
+K: qaysi=какой|какая|каком|какого|номер
+M: А какой автобус мне нужен?
+B: Двенадцатый. Ехать минут двадцать. = O'n ikkinchi. Yigirma daqiqacha yuriladi.
+G: Qayerda tushishni so'rang
+K: tushish=где|какой|какая|какой остановке ; fe'l=выходить|выйти|сойти|остановк
+M: А на какой остановке выходить?
+B: На конечной, не ошибётесь. = Oxirgisida, adashmaysiz.
+G: Rahmat ayting
+K: rahmat=спасибо|благодар
+M: Большое спасибо, вы мне очень помогли!
+
+@s.phone|Перенести встречу|Uchrashuvni ko'chirish|A2|S|g.aspfut,g.time,v.phone,s.way
+R: Hamkor ofisiga qo'ng'iroq qilasiz: seshanbadagi uchrashuvni boshqa kunga ko'chirish kerak.
+B: Компания «Восток», добрый день! = «Vostok» kompaniyasi, xayrli kun!
+G: Salomlashing, o'zingizni tanishtiring
+K: salom=здравств|добр ; tanishtirish=это|зовут|беспокоит|я
+M: Добрый день! Меня зовут Мухаммад, я директор компании «Альянс».
+B: Чем могу помочь? = Qanday yordam bera olaman?
+G: Uchrashuvni ko'chirmoqchi ekaningizni ayting
+K: istak=хочу|хотел|нужно|можно|можем|надо|давайте ; ko'chirish=перенес|перенос ; mavzu=встреч
+M: Я хотел бы перенести нашу встречу со вторника.
+B: Понятно. А что случилось? = Tushunarli. Nima bo'ldi?
+G: Sababini tushuntiring (safar, kasallik yoki boshqa)
+K: sabab=потому|командировк|уезжа|еду|болен|заболе|занят|другая|не могу|не смогу|поездк|улета
+M: Во вторник я уезжаю в командировку.
+B: Хорошо. На какой день перенесём? = Yaxshi. Qaysi kunga ko'chiramiz?
+G: Kun va vaqtni taklif qiling
+K: kun=понедельник|сред|четверг|пятниц|суббот|воскресен ; vaqt=час|утр|обед|вечер|десять|одиннадцать|два|три|четыре
+M: Давайте в четверг, в одиннадцать часов.
+B: Записала. Ещё вопросы? = Yozib oldim. Yana savol bormi?
+G: Rahmat aytib xayrlashing
+K: rahmat=спасибо|благодар ; xayr=до свидания|до встречи|всего|хорошего
+M: Нет, спасибо большое. Всего доброго!
+
+@s.school|Презентация программы директору|Direktorga dasturni tanishtirish|B1|S|g.chtoby,g.comp,v.school,s.phone
+R: Xususiy maktab direktoriga matematika dasturini taklif qilyapsiz. U shubha bilan tinglaydi.
+B: У меня есть десять минут. Что именно вы предлагаете? = O'n daqiqam bor. Aynan nima taklif qilyapsiz?
+G: Dasturingizni bir-ikki gapda tanishtiring
+K: taklif=предлага|программ|курс|метод ; fan=математик|обучени|ученик|дет
+M: Мы предлагаем программу по математике, в которой каждый ребёнок учится в своём темпе.
+B: У нас уже есть уроки математики. Чем ваша программа лучше? = Bizda matematika darslari bor. Dasturingiz nimasi bilan yaxshi?
+G: Kamida bitta afzallik va sababini ayting
+K: afzallik=лучше|эффективн|самостоятельн|темп|больше|быстрее|индивидуальн|уверенн ; bog'lovchi=потому что|поэтому|чтобы|так как|который|благодаря|ведь
+M: Она не заменяет уроки, а помогает: ученики становятся самостоятельнее, потому что задания подобраны по их уровню.
+B: А если детям станет скучно? = Bolalar zerikib qolsa-chi?
+G: E'tirozga javob bering (если… yoki misol bilan)
+K: javob=если|интерес|например|легк|успех|постепенн|уровн|видят
+M: Если задание посильное, ребёнок видит успех каждый день, и ему интересно продолжать.
+B: Хорошо, а сколько это стоит? = Yaxshi, bu qancha turadi?
+G: Narx haqida gapiring yoki batafsil uchrashuv taklif qiling
+K: narx=стоит|стоимость|цена|зависит|сум|доллар|месяц ; davomi=зависит|предлага|встреч|пришл|отправ|обсуд|скидк|ученик
+M: Стоимость зависит от числа учеников. Я пришлю вам подробное предложение сегодня.
+B: Присылайте. Но решение я приму после пробного урока. = Yuboring. Lekin qarorni sinov darsidan keyin qabul qilaman.
+G: Sinov darsi uchun vaqt kelishing
+K: rozilik=конечно|хорошо|отлично|согласен|с удовольствием|давайте ; vaqt=недел|понедельник|вторник|сред|четверг|пятниц|завтра|когда
+M: Отлично! Давайте проведём пробный урок на следующей неделе. Вам удобно в среду?
+
+@s.nego|Переговоры о цене|Narx bo'yicha muzokara|B1|S|g.esli,g.govern,v.money,s.school
+R: Yetkazib beruvchi bilan darslik narxini kelishyapsiz. Maqsad: 15% chegirma.
+B: Наша цена — сто тысяч сумов за комплект. = Narximiz — bir to'plami yuz ming so'm.
+G: Narx baland ekanini muloyim ayting
+K: baho=дорог|высок|больше, чем|многовато|бюджет ; muloyimlik=к сожалению|понима|честно говоря|для нас|боюсь|немного
+M: Честно говоря, для нас это немного дорого.
+B: Но и качество высокое. Какую цену вы ожидали? = Lekin sifati ham yuqori. Qanday narx kutgandingiz?
+G: 15% chegirma so'rang, shart bilan (если…)
+K: chegirma=скидк|процент|дешевле|снизить ; shart=если|при условии|готовы
+M: Если мы закажем пятьсот комплектов, вы сможете сделать скидку пятнадцать процентов?
+B: Пятнадцать — это много. Могу предложить десять. = O'n besh ko'p. O'n taklif qila olaman.
+G: Murosa taklif qiling: masalan, oldindan to'lov
+K: taklif=предлага|давайте|готов|можем|а если|тогда ; shart=предоплат|сразу|заранее|договор|год|доставк|больше
+M: Давайте найдём компромисс: мы готовы сделать предоплату, а вы дадите тринадцать процентов.
+B: Предоплата — это интересно. Хорошо, двенадцать, и доставка за наш счёт. = Oldindan to'lov — qiziq. Mayli, o'n ikki, yetkazib berish bizdan.
+G: Rozi bo'ling va keyingi qadamni ayting
+K: rozilik=соглас|договорились|хорошо|отлично|подходит ; qadam=договор|документ|подпи|пришл|отправ|счёт|жд
+M: Договорились! Пришлите, пожалуйста, договор, и мы сразу его подпишем.
+
+@s.parent|Разговор с родителем|Ota-ona bilan suhbat|B1|S|g.short,g.nikto,v.feel,s.nego
+R: Bir ona farzandining natijasidan norozi. Siz o'quv markazi rahbarisiz.
+B: Мой сын ходит к вам уже два месяца, а оценки не стали лучше! = O'g'lim sizga ikki oydan beri qatnaydi, baholari esa yaxshilanmadi!
+G: Avval hamdardlik bildiring
+K: hamdardlik=понима|спасибо|жаль|сожале|волну|важно
+M: Я понимаю ваше беспокойство. Спасибо, что сказали нам об этом.
+B: И что вы собираетесь делать? = Nima qilmoqchisiz?
+G: Vaziyatni bilish uchun savol bering yoki tahlil taklif qiling
+K: harakat=посмотр|провер|разбер|расскаж|какие|что именно|давайте|тест
+M: Давайте вместе посмотрим его работы и найдём темы, которые ему трудны.
+B: Он говорит, что задания слишком лёгкие. = Topshiriqlar juda oson, deydi.
+G: Nega oson topshiriqdan boshlanishini tushuntiring
+K: sabab=потому что|чтобы|сначала|основ|так как|поэтому|уверенн|пробел
+M: Мы начинаем с лёгких заданий, чтобы закрыть пробелы и дать ребёнку уверенность.
+B: Ладно. А когда будет результат? = Mayli. Natija qachon bo'ladi?
+G: Aniq muddat va keyingi aloqa haqida va'da bering
+K: muddat=недел|месяц|через|до ; aloqa=позвон|напиш|сообщ|встрет|покаж|расскаж
+M: Через месяц мы проведём тест, и я сам позвоню вам и расскажу о результатах.
+
+@s.interv|Интервью журналисту|Jurnalistga intervyu|B2|S|g.deepr,g.partic,v.link,v.manage,s.parent
+R: Mahalliy nashr jurnalisti ta'lim loyihangiz haqida intervyu olyapti. To'liq, bog'langan javoblar bering.
+B: С чего начался ваш проект? = Loyihangiz nimadan boshlangan?
+G: Loyiha tarixini 2 gapda aytib bering
+K: boshlanish=начал|начина|сначала|решил|идея|появил|открыл|заметил ; vaqt=год|лет|когда|назад|в две тысячи|однажды
+M: Всё началось три года назад, когда я заметил, что дети боятся математики.
+B: А почему именно математика? = Nega aynan matematika?
+G: Fikringizni asoslang (во-первых…, ведь…)
+K: tartib=во-первых|прежде всего|в первую очередь|ведь|потому что|дело в том ; g'oya=мышлен|думать|логик|жизн|уверенн|будущ|учит|развива
+M: Во-первых, математика учит думать. Кроме того, успех в ней даёт ребёнку уверенность.
+B: Критики говорят, что это просто механическая тренировка. = Tanqidchilar buni shunchaki mexanik mashq, deydi.
+G: Muloyim e'tiroz bildiring
+K: tan olish=понима|соглас|конечно|с одной стороны|отчасти ; e'tiroz=но|однако|зато|на самом деле|тем не менее
+M: Отчасти я с ними согласен. Однако без практики нет и понимания, как в спорте или музыке.
+B: Каким вы видите проект через пять лет? = Besh yildan keyin loyihani qanday ko'rasiz?
+G: Kelajak rejangizni ayting (СВ kelasi zamon)
+K: kelajak=будет|будем|откро|станет|надеюсь|планиру|хотим|хочу|сможе ; ko'lam=школ|город|стран|област|дет|учител
+M: Надеюсь, что мы откроем центры во всех областях, и тысячи детей полюбят математику.
+
+@m.self|Монолог: о себе|Monolog: o'zim haqimda|A2|M|g.past,g.ins,s.cafe
+T: 1 daqiqa gapiring: kimsiz, nima ish qilasiz, bo'sh vaqtingizda nima qilasiz.
+N: 35
+C: Tanishtirish | зовут|я
+C: Ish | работ|занима
+C: Bo'sh vaqt | свободн|люблю|нравится|выходн
+C: Bog'lovchi | потому что|поэтому|потом|также|кроме того|когда
+M: Меня зовут Тимур, мне тридцать пять лет. Я живу в Ташкенте и работаю директором небольшой компании. Мы занимаемся образованием. Мне нравится моя работа, потому что я вижу результат. В свободное время я люблю гулять с детьми и читать книги.
+
+@m.year|Монолог: мои планы на год|Monolog: yillik rejalarim|B1|M|g.aspfut,g.chtoby,v.meet,m.self
+T: 1,5 daqiqa gapiring: kelgusi yil uchun 3 ta maqsad, nega muhim va qanday erishasiz.
+N: 55
+C: Maqsad | цель|хочу|планиру|собира|мечта
+C: Kelasi zamon | буду|будем|будет|сделаю|открою|откроем|начну|закончу|выучу|постараюсь
+C: Tartib | во-первых|во-вторых|в-третьих|сначала|потом|кроме того
+C: Maqsad/sabab | чтобы|потому что|так как|поэтому
+C: Yakun | надеюсь|уверен|в итоге|таким образом|главное
+M: В следующем году у меня три цели. Во-первых, я хочу свободно говорить по-русски, поэтому буду заниматься каждый день по тридцать минут. Во-вторых, мы планируем открыть ещё две школы, чтобы больше детей могли учиться по нашей программе. Кроме того, я постараюсь чаще отдыхать с семьёй, потому что это даёт силы. Главное — не останавливаться после первой ошибки. Я уверен, что всё получится.
+
+@m.debate|Монолог: за и против|Monolog: yoqlab va qarshi|B2|M|g.conj,g.imps,v.link,m.year
+T: 2 daqiqa gapiring: «Onlayn ta'lim an'anaviy maktabdan yaxshiroqmi?» Ikkala tomonni ko'rib chiqib, xulosa qiling.
+N: 75
+C: Yoqlab | с одной стороны|преимуществ|плюс|удобн
+C: Qarshi | с другой стороны|однако|недостат|минус
+C: Misol | например|скажем|допустим
+C: Umumiy fikr | считается|говорят|многие|принято
+C: Xulosa | таким образом|в целом|скорее всего|на мой взгляд|я считаю|в итоге
+M: Сегодня многие считают, что онлайн-обучение заменит обычную школу. С одной стороны, у него есть преимущества: можно учиться дома, в удобное время, у лучших преподавателей. Например, ребёнок из маленького города может слушать лекции из столицы. С другой стороны, школа — это не только знания. Там дети учатся дружить, спорить, работать в команде. Кроме того, не каждый ученик способен организовать себя сам. Таким образом, на мой взгляд, лучший вариант — это сочетание: важные темы объясняет учитель в классе, а практика проходит онлайн.
