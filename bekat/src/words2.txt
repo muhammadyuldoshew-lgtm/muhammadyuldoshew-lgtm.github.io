@@ -1,0 +1,382 @@
+@p.clothes|Одежда|Kiyim-kechak|A2
+одежда|kiyim|Это детская [одежда].|Bu bolalar kiyimi.
+рубашка|ko'ylak (erkaklar)|Он гладит [рубашку].|U ko'ylagini dazmollayapti.
+брюки|shim|Эти [брюки] мне малы.|Bu shim menga kichik.
+платье|ko'ylak (ayollar)|Какое красивое [платье]!|Qanday chiroyli ko'ylak!
+юбка|yubka|Она купила [юбку].|U yubka oldi.
+костюм|kostyum|На встречу нужен [костюм].|Uchrashuvga kostyum kerak.
+куртка|kurtka|Возьми [куртку], холодно.|Kurtkangni ol, sovuq.
+пальто|palto|Зимой ношу [пальто].|Qishda palto kiyaman.
+шапка|shapka, qalpoq|Надень [шапку].|Shapkangni kiy.
+шарф|sharf|Мой [шарф] тёплый.|Sharfim issiq.
+перчатка|qo'lqop|Я потерял [перчатку].|Qo'lqopimni yo'qotdim.
+обувь|oyoq kiyim|Снимите [обувь] у двери.|Oyoq kiyimni eshik oldida yeching.
+туфли|tufli|Эти [туфли] неудобные.|Bu tufli noqulay.
+носок|paypoq|Где мой второй [носок]?|Ikkinchi paypog'im qani?
+карман|cho'ntak|Деньги в [кармане].|Pul cho'ntakda.
+сумка|sumka|Чья это [сумка]?|Bu kimning sumkasi?
+очки|ko'zoynak|Я забыл [очки] дома.|Ko'zoynagimni uyda unutdim.
+кольцо|uzuk|На пальце золотое [кольцо].|Barmog'ida tilla uzuk.
+надевать / надеть|kiymoq|[Наденьте] каску.|Kaska kiying.
+снимать / снять|yechmoq, ijaraga olmoq|Мы [снимаем] квартиру.|Kvartira ijaraga olganmiz.
+носить|kiyib yurmoq, tashimoq|Он [носит] очки.|U ko'zoynak taqadi.
+одеваться / одеться|kiyinmoq|Дети сами [одеваются].|Bolalar o'zi kiyinadi.
+модный|urfdagi|Это [модный] цвет.|Bu urfdagi rang.
+мокрый|ho'l|Вся одежда [мокрая].|Kiyimning hammasi ho'l.
+сухой|quruq|Полотенце уже [сухое].|Sochiq quridi.
+золотой|tilla|У неё [золотые] серьги.|Uning tilla sirg'asi bor.
+серебряный|kumush|Это [серебряная] ложка.|Bu kumush qoshiq.
+кожаный|charm|Он купил [кожаный] портфель.|U charm portfel oldi.
+
+@p.transp|Транспорт|Transport|A2
+транспорт|transport|Городской [транспорт] дешёвый.|Shahar transporti arzon.
+машина|mashina|Его [машина] в ремонте.|Uning mashinasi ta'mirda.
+автобус|avtobus|[Автобус] придёт через минуту.|Avtobus bir daqiqada keladi.
+метро|metro|Ехать лучше на [метро].|Metroda borgan ma'qul.
+поезд|poyezd|[Поезд] отправляется в семь.|Poyezd yettida jo'naydi.
+самолёт|samolyot|Наш [самолёт] приземлился.|Samolyotimiz qo'ndi.
+такси|taksi|Вызовите [такси].|Taksi chaqiring.
+велосипед|velosiped|Сын катается на [велосипеде].|O'g'lim velosiped uchyapti.
+корабль|kema|В порту стои'т [корабль].|Portda kema turibdi.
+водитель|haydovchi|[Водитель] ждёт внизу.|Haydovchi pastda kutyapti.
+пассажир|yo'lovchi|Все [пассажиры] вышли.|Hamma yo'lovchilar tushdi.
+дорога|yo'l|[Дорога] была пустой.|Yo'l bo'sh edi.
+путь|yo'l, yo'nalish|Счастливого [пути]!|Oq yo'l!
+станция|stansiya|Следующая [станция] — «Чорсу».|Keyingi stansiya — «Chorsu».
+аэропорт|aeroport|Мы едем в [аэропорт].|Aeroportga ketyapmiz.
+светофор|svetofor|На [светофоре] налево.|Svetoforda chapga.
+перекрёсток|chorraha|На [перекрёстке] авария.|Chorrahada avariya.
+скорость|tezlik|Снизьте [скорость].|Tezlikni pasaytiring.
+бензин|benzin|[Бензин] подорожал.|Benzin qimmatladi.
+колесо|g'ildirak|Надо поменять [колесо].|G'ildirakni almashtirish kerak.
+стоянка|avtoturargoh|Машина на [стоянке].|Mashina turargohda.
+выход|chiqish|[Выход] справа.|Chiqish o'ngda.
+вход|kirish|[Вход] свободный.|Kirish bepul.
+водить|haydamoq|Вы умеете [водить] машину?|Mashina hayday olasizmi?
+садиться / сесть|o'tirmoq (harakat), minmoq|[Садитесь], пожалуйста.|O'tiring, iltimos.
+лететь / полететь|uchmoq|Мы [летим] в Токио.|Tokioga uchyapmiz.
+останавливаться / остановиться|to'xtamoq|Машина [остановилась].|Mashina to'xtadi.
+поворачивать / повернуть|burilmoq|[Поверните] направо.|O'ngga buriling.
+переезжать / переехать|ko'chmoq|Мы [переехали] в центр.|Markazga ko'chdik.
+отправляться / отправиться|jo'namoq|Поезд [отправляется] вовремя.|Poyezd vaqtida jo'naydi.
+прибывать / прибыть|yetib kelmoq|Рейс [прибыл] в срок.|Reys o'z vaqtida keldi.
+терять / потерять|yo'qotmoq|Я [потерял] билет.|Chiptani yo'qotib qo'ydim.
+
+@p.city2|В городе|Shaharda|A2
+город|shahar|Это древний [город].|Bu qadimiy shahar.
+деревня|qishloq|Дед живёт в [деревне].|Bobom qishloqda yashaydi.
+район|tuman|В нашем [районе] тихо.|Tumanimiz tinch.
+центр|markaz|Мы живём в [центре].|Markazda yashaymiz.
+магазин|do'kon|[Магазин] открыт до девяти.|Do'kon to'qqizgacha ochiq.
+аптека|dorixona|[Аптека] за углом.|Dorixona muyulishda.
+банк|bank|Мне нужно в [банк].|Bankka borishim kerak.
+почта|pochta|Отправьте по [почте].|Pochta orqali yuboring.
+парк|bog', park|Дети гуляют в [парке].|Bolalar parkda sayr qilyapti.
+музей|muzey|Сегодня [музей] закрыт.|Bugun muzey yopiq.
+театр|teatr|Мы купили билеты в [театр].|Teatrga chipta oldik.
+кино|kino|Пойдём в [кино]?|Kinoga boramizmi?
+библиотека|kutubxona|В [библиотеке] нельзя шуметь.|Kutubxonada shovqin qilish mumkin emas.
+завод|zavod|Он работает на [заводе].|U zavodda ishlaydi.
+фабрика|fabrika|[Фабрика] выпускает мебель.|Fabrika mebel ishlab chiqaradi.
+мечеть|masjid|Рядом старая [мечеть].|Yonida eski masjid bor.
+памятник|yodgorlik|Встретимся у [памятника].|Yodgorlik oldida uchrashamiz.
+житель|aholi, yashovchi|[Жители] города довольны.|Shahar aholisi mamnun.
+адрес|manzil|Запишите [адрес].|Manzilni yozib oling.
+место|joy|Это моё [место].|Bu mening joyim.
+карта|xarita, karta|Посмотри на [карту].|Xaritaga qara.
+шум|shovqin|Мне мешает [шум].|Menga shovqin xalaqit beryapti.
+толпа|olomon|На площади [толпа].|Maydonda olomon.
+очередь|navbat|Кто последний в [очереди]?|Navbatda kim oxirgi?
+мусор|axlat|Вынеси [мусор].|Axlatni chiqarib tashla.
+полиция|politsiya|Вызовите [полицию]!|Politsiyani chaqiring!
+строить / построить|qurmoq|Здесь [строят] школу.|Bu yerda maktab qurishyapti.
+гулять / погулять|sayr qilmoq|Вечером мы [гуляем].|Kechqurun sayr qilamiz.
+находиться|joylashgan bo'lmoq|Где [находится] банк?|Bank qayerda joylashgan?
+слева|chapda|[Слева] вы видите музей.|Chapda muzeyni ko'rasiz.
+справа|o'ngda|Лифт [справа].|Lift o'ngda.
+близко|yaqin|Метро совсем [близко].|Metro juda yaqin.
+напротив|ro'parada|Он сидит [напротив].|U ro'parada o'tiribdi.
+вокруг|atrofda|[Вокруг] много людей.|Atrofda odam ko'p.
+местный|mahalliy|Это [местный] рынок.|Bu mahalliy bozor.
+городской|shaharga oid|Это [городской] парк.|Bu shahar parki.
+
+@p.verb2|Главные глаголы 2|Asosiy fe'llar 2|A2
+открывать / открыть|ochmoq|[Откройте] книгу.|Kitobni oching.
+закрывать / закрыть|yopmoq|[Закрой] окно.|Derazani yop.
+начинать / начать|boshlamoq|Давайте [начнём].|Boshlaylik.
+заканчивать / закончить|tugatmoq|Я [закончил] работу.|Ishni tugatdim.
+продолжать / продолжить|davom ettirmoq|[Продолжайте], пожалуйста.|Davom eting, iltimos.
+показывать / показать|ko'rsatmoq|[Покажите] ваш паспорт.|Pasportingizni ko'rsating.
+рассказывать / рассказать|gapirib bermoq|[Расскажи] сказку.|Ertak aytib ber.
+помнить|eslab yurmoq|Я [помню] этот день.|Bu kunni eslayman.
+забывать / забыть|unutmoq|Не [забудь] ключи.|Kalitni unutma.
+учить / выучить|o'rganmoq, yodlamoq|Я [учу] новые слова.|Yangi so'zlarni yodlayapman.
+учиться / научиться|o'qimoq, o'rganmoq|Он [учится] в университете.|U universitetda o'qiydi.
+получать / получить|olmoq (qabul qilmoq)|Вы [получили] посылку?|Jo'natmani oldingizmi?
+отправлять / отправить|yubormoq|[Отправьте] отчёт сегодня.|Hisobotni bugun yuboring.
+покупать / купить|sotib olmoq|Где вы [купили] это?|Buni qayerdan oldingiz?
+продавать / продать|sotmoq|Он [продал] машину.|U mashinasini sotdi.
+платить / заплатить|to'lamoq|Кто [платит] за обед?|Tushlikka kim to'laydi?
+приносить / принести|olib kelmoq|[Принесите] воды.|Suv olib keling.
+класть / положить|qo'ymoq (yotqizib)|[Положи] книгу на стол.|Kitobni stolga qo'y.
+ставить / поставить|qo'ymoq (tik)|[Поставь] чайник.|Choynakni qo'y.
+держать|ushlab turmoq|[Держите] дверь!|Eshikni ushlab turing!
+бросать / бросить|tashlamoq|Он [бросил] курить.|U chekishni tashladi.
+ломать / сломать|sindirmoq|Кто [сломал] стул?|Stulni kim sindirdi?
+падать / упасть|yiqilmoq, tushmoq|Осторожно, не [упади]!|Ehtiyot bo'l, yiqilma!
+бежать / побежать|yugurmoq|Он [бежит] к автобусу.|U avtobus tomon yuguryapti.
+приходить / прийти|kelmoq (piyoda)|Он [пришёл] рано.|U erta keldi.
+уходить / уйти|ketmoq (piyoda)|Мама [ушла] на работу.|Oyim ishga ketdi.
+приезжать / приехать|kelmoq (transportda)|Гости [приехали] ночью.|Mehmonlar tunda keldi.
+уезжать / уехать|ketmoq (transportda)|Они [уехали] домой.|Ular uyga ketdi.
+возвращаться / вернуться|qaytmoq|Когда ты [вернёшься]?|Qachon qaytasan?
+входить / войти|kirmoq|[Войдите]!|Kiring!
+выходить / выйти|chiqmoq|Он [вышел] на улицу.|U ko'chaga chiqdi.
+оставаться / остаться|qolmoq|Я [останусь] дома.|Uyda qolaman.
+становиться / стать|bo'lib qolmoq|Он [стал] директором.|U direktor bo'ldi.
+уметь|qila bilmoq|Она [умеет] плавать.|U suzishni biladi.
+казаться / показаться|tuyulmoq|Мне [кажется], он прав.|Nazarimda, u haq.
+нравиться / понравиться|yoqmoq|Мне [нравится] этот город.|Bu shahar menga yoqadi.
+
+@p.school2|Школа и учёба|Maktab va o'qish|A1
+школа|maktab|Наша [школа] большая.|Maktabimiz katta.
+урок|dars|[Урок] начался.|Dars boshlandi.
+учитель|o'qituvchi|Наш [учитель] строгий.|O'qituvchimiz qattiqqo'l.
+студент|talaba|Он [студент] первого курса.|U birinchi kurs talabasi.
+класс|sinf|В [классе] двадцать детей.|Sinfda yigirma bola bor.
+университет|universitet|Она поступила в [университет].|U universitetga kirdi.
+книга|kitob|Дайте мне эту [книгу].|Menga shu kitobni bering.
+тетрадь|daftar|Откройте [тетради].|Daftarlarni oching.
+ручка|ruchka|У вас есть [ручка]?|Ruchkangiz bormi?
+карандаш|qalam|Рисуйте [карандашом].|Qalamda chizing.
+бумага|qog'oz|Нужен лист [бумаги].|Bir varaq qog'oz kerak.
+доска|doska|Смотрите на [доску].|Doskaga qarang.
+слово|so'z|Я не знаю это [слово].|Bu so'zni bilmayman.
+буква|harf|Какая это [буква]?|Bu qaysi harf?
+вопрос|savol|Хороший [вопрос]!|Yaxshi savol!
+ответ|javob|Это правильный [ответ].|Bu to'g'ri javob.
+экзамен|imtihon|Завтра [экзамен].|Ertaga imtihon.
+тест|test|Вы прошли [тест].|Testdan o'tdingiz.
+страница|sahifa|Откройте десятую [страницу].|O'ninchi sahifani oching.
+текст|matn|Прочитайте [текст].|Matnni o'qing.
+пример|misol|Решите этот [пример].|Bu misolni yeching.
+правило|qoida|Запомните это [правило].|Bu qoidani eslab qoling.
+словарь|lug'at|Посмотри в [словаре].|Lug'atdan qara.
+перевод|tarjima|Это точный [перевод].|Bu aniq tarjima.
+математика|matematika|Мой любимый предмет — [математика].|Sevimli fanim — matematika.
+история|tarix, hikoya|Расскажи мне [историю].|Menga hikoya aytib ber.
+каникулы|ta'til (maktab)|Летние [каникулы] длинные.|Yozgi ta'til uzun.
+перемена|tanaffus|На [перемене] дети бегают.|Tanaffusda bolalar yuguradi.
+правильный|to'g'ri|Это [правильное] решение.|Bu to'g'ri yechim.
+домашний|uyga oid|Где [домашнее] задание?|Uy vazifasi qani?
+переводить / перевести|tarjima qilmoq|[Переведите] это слово.|Bu so'zni tarjima qiling.
+сдавать / сдать|topshirmoq|Он [сдал] экзамен.|U imtihonni topshirdi.
+считать / посчитать|sanamoq|Ребёнок [считает] до ста.|Bola yuzgacha sanaydi.
+рисовать / нарисовать|rasm chizmoq|Дочь [рисует] дом.|Qizim uy rasmini chizyapti.
+
+@p.study2|Обучение: шире|Ta'lim: kengroq|B1
+образование|ta'lim|У него высшее [образование].|Uning ma'lumoti oliy.
+обучение|o'qitish, o'qish|[Обучение] длится год.|O'qish bir yil davom etadi.
+предмет|fan, buyum|Какой [предмет] ты любишь?|Qaysi fanni yoqtirasan?
+наука|ilm-fan|[Наука] не стои'т на месте.|Ilm-fan bir joyda turmaydi.
+учёный|olim|Известный [учёный] читает лекцию.|Taniqli olim ma'ruza o'qiyapti.
+исследование|tadqiqot|Это новое [исследование].|Bu yangi tadqiqot.
+лекция|ma'ruza|[Лекция] была скучной.|Ma'ruza zerikarli edi.
+курс|kurs|Я записался на [курсы].|Kurslarga yozildim.
+навык|ko'nikma|Это полезный [навык].|Bu foydali ko'nikma.
+способность|qobiliyat|У неё [способности] к музыке.|Uning musiqaga qobiliyati bor.
+уровень|daraja|Какой у вас [уровень]?|Darajangiz qanday?
+результат|natija|[Результат] меня удивил.|Natija meni hayron qoldirdi.
+метод|usul|Этот [метод] работает.|Bu usul ishlaydi.
+практика|amaliyot|Нужно больше [практики].|Ko'proq amaliyot kerak.
+теория|nazariya|[Теория] важна.|Nazariya muhim.
+понятие|tushuncha|Это сложное [понятие].|Bu murakkab tushuncha.
+смысл|ma'no|В этом есть [смысл].|Bunda ma'no bor.
+значение|ma'no, ahamiyat|Какое [значение] у слова?|So'zning ma'nosi qanday?
+сочинение|insho|Напишите [сочинение].|Insho yozing.
+конспект|konspekt|Дай мне твой [конспект].|Konspektingni ber.
+дневник|kundalik|Она ведёт [дневник].|U kundalik yuritadi.
+расписание|dars jadvali|Где [расписание] уроков?|Dars jadvali qani?
+преподаватель|o'qituvchi (oliygoh)|[Преподаватель] задал вопрос.|O'qituvchi savol berdi.
+выпускник|bitiruvchi|Он [выпускник] нашей школы.|U maktabimiz bitiruvchisi.
+изучать / изучить|o'rganmoq (chuqur)|Мы [изучаем] рынок.|Bozorni o'rganyapmiz.
+преподавать|dars bermoq|Он [преподаёт] физику.|U fizikadan dars beradi.
+запоминать / запомнить|eslab qolmoq|[Запомните] это число.|Bu sonni eslab qoling.
+проверять / проверить|tekshirmoq|Учитель [проверяет] тетради.|O'qituvchi daftarlarni tekshiryapti.
+исправлять / исправить|tuzatmoq|[Исправьте] ошибку.|Xatoni tuzating.
+поступать / поступить|o'qishga kirmoq|Он хочет [поступить] в университет.|U universitetga kirmoqchi.
+заниматься / заняться|shug'ullanmoq|Я [занимаюсь] каждый день.|Har kuni shug'ullanaman.
+развивать / развить|rivojlantirmoq|Игра [развивает] память.|O'yin xotirani rivojlantiradi.
+способный|qobiliyatli|Это [способный] ученик.|Bu qobiliyatli o'quvchi.
+внимательный|diqqatli|Будьте [внимательны].|Diqqatli bo'ling.
+умный|aqlli|Какой [умный] ребёнок!|Qanday aqlli bola!
+ленивый|dangasa|Он не глупый, а [ленивый].|U ahmoq emas, dangasa.
+начальный|boshlang'ich|Это [начальная] школа.|Bu boshlang'ich maktab.
+подробный|batafsil|Дайте [подробный] ответ.|Batafsil javob bering.
+
+@p.job|Профессии|Kasblar|A1
+врач|shifokor|Вам нужен [врач].|Sizga shifokor kerak.
+инженер|muhandis|Мой отец — [инженер].|Otam muhandis.
+директор|direktor|[Директор] на совещании.|Direktor yig'ilishda.
+продавец|sotuvchi|Спросите у [продавца].|Sotuvchidan so'rang.
+повар|oshpaz|Он работает [поваром].|U oshpaz bo'lib ishlaydi.
+строитель|quruvchi|[Строители] закончили этаж.|Quruvchilar qavatni tugatdi.
+рабочий|ishchi|На заводе сто [рабочих].|Zavodda yuzta ishchi bor.
+юрист|huquqshunos|Нужен совет [юриста].|Huquqshunos maslahati kerak.
+бухгалтер|buxgalter|[Бухгалтер] считает зарплату.|Buxgalter maoshni hisoblayapti.
+журналист|jurnalist|[Журналист] задал вопрос.|Jurnalist savol berdi.
+переводчик|tarjimon|Мы нашли [переводчика].|Tarjimon topdik.
+писатель|yozuvchi|Чехов — великий [писатель].|Chexov buyuk yozuvchi.
+художник|rassom|[Художник] рисует портрет.|Rassom portret chizyapti.
+артист|artist|[Артист] вышел на сцену.|Artist sahnaga chiqdi.
+секретарь|kotib|Спросите у [секретаря].|Kotibdan so'rang.
+медсестра|hamshira|[Медсестра] сделала укол.|Hamshira ukol qildi.
+профессия|kasb|Какая у вас [профессия]?|Kasbingiz nima?
+программист|dasturchi|Наш [программист] заболел.|Dasturchimiz kasal bo'lib qoldi.
+охранник|qorovul|У входа стои'т [охранник].|Kiraverishda qorovul turibdi.
+менеджер|menejer|Я поговорю с [менеджером].|Menejer bilan gaplashaman.
+мастер|usta|Вызовите [мастера].|Usta chaqiring.
+хозяин|xo'jayin, egasi|Где [хозяин] дома?|Uy egasi qani?
+
+@p.work2|На работе|Ishxonada|A2
+офис|ofis|Наш [офис] на втором этаже.|Ofisimiz ikkinchi qavatda.
+компания|kompaniya|Это японская [компания].|Bu yapon kompaniyasi.
+отдел|bo'lim|Я работаю в [отделе] продаж.|Savdo bo'limida ishlayman.
+кабинет|xona, kabinet|Зайдите в мой [кабинет].|Xonamga kiring.
+дело|ish, masala|У меня к вам [дело].|Sizda ishim bor edi.
+план|reja|Какой у нас [план]?|Rejamiz qanday?
+проект|loyiha|[Проект] почти готов.|Loyiha deyarli tayyor.
+отчёт|hisobot|Когда будет [отчёт]?|Hisobot qachon bo'ladi?
+задача|vazifa, masala|Это важная [задача].|Bu muhim vazifa.
+письмо|xat|Я пишу [письмо].|Xat yozyapman.
+список|ro'yxat|Вот [список] участников.|Mana ishtirokchilar ro'yxati.
+файл|fayl|Откройте [файл].|Faylni oching.
+папка|papka|Документы в [папке].|Hujjatlar papkada.
+помощник|yordamchi|Мне нужен [помощник].|Menga yordamchi kerak.
+команда|jamoa, buyruq|У нас сильная [команда].|Jamoamiz kuchli.
+клиент|mijoz|[Клиент] доволен.|Mijoz mamnun.
+партнёр|hamkor|Это наш новый [партнёр].|Bu yangi hamkorimiz.
+собрание|yig'ilish|[Собрание] перенесли.|Yig'ilish ko'chirildi.
+график|jadval, grafik|У меня гибкий [график].|Ish jadvalim moslashuvchan.
+перерыв|tanaffus|Сделаем [перерыв].|Tanaffus qilamiz.
+должность|lavozim|Какая у него [должность]?|Uning lavozimi nima?
+резюме|rezyume|Пришлите ваше [резюме].|Rezyumengizni yuboring.
+премия|mukofot puli|Она получила [премию].|U mukofot oldi.
+руководитель|rahbar|Наш [руководитель] в отпуске.|Rahbarimiz ta'tilda.
+руководить|rahbarlik qilmoq|Она [руководит] отделом.|U bo'limga rahbarlik qiladi.
+увольнять / уволить|ishdan bo'shatmoq|Его [уволили] вчера.|Uni kecha ishdan bo'shatishdi.
+нанимать / нанять|ishga yollamoq|Мы [наняли] юриста.|Yurist yolladik.
+выполнять / выполнить|bajarmoq|Он [выполнил] обещание.|U va'dasini bajardi.
+успевать / успеть|ulgurmoq|Мы не [успеем].|Ulgurmaymiz.
+спешить / поспешить|shoshilmoq|Я очень [спешу].|Juda shoshyapman.
+срочный|shoshilinch|Это [срочный] заказ.|Bu shoshilinch buyurtma.
+готовый|tayyor|Документы [готовы].|Hujjatlar tayyor.
+важный|muhim|Это [важное] письмо.|Bu muhim xat.
+полезный|foydali|Был [полезный] разговор.|Foydali suhbat bo'ldi.
+главный|asosiy, bosh|Где [главный] вход?|Asosiy kirish qayerda?
+
+@p.free|Досуг и спорт|Hordiq va sport|A2
+музыка|musiqa|Играет тихая [музыка].|Sokin musiqa chalinyapti.
+песня|qo'shiq|Это моя любимая [песня].|Bu sevimli qo'shig'im.
+фильм|film|[Фильм] был скучный.|Film zerikarli edi.
+книжка|kitobcha|Купи детскую [книжку].|Bolalar kitobchasini ol.
+рассказ|hikoya|Это короткий [рассказ].|Bu qisqa hikoya.
+роман|roman|Она читает [роман].|U roman o'qiyapti.
+стихи|she'r|Он пишет [стихи].|U she'r yozadi.
+сказка|ertak|Дети слушают [сказку].|Bolalar ertak tinglayapti.
+картина|rasm (san'at)|На стене висит [картина].|Devorda rasm osilgan.
+фотография|fotosurat|Покажи [фотографии].|Fotosuratlarni ko'rsat.
+игра|o'yin|Это интересная [игра].|Bu qiziq o'yin.
+спорт|sport|Он любит [спорт].|U sportni yaxshi ko'radi.
+футбол|futbol|Мы играем в [футбол].|Futbol o'ynaymiz.
+шахматы|shaxmat|Дедушка играет в [шахматы].|Bobom shaxmat o'ynaydi.
+матч|o'yin (sport)|[Матч] закончился вничью.|O'yin durang tugadi.
+победа|g'alaba|Это наша [победа].|Bu bizning g'alabamiz.
+игрок|o'yinchi|Он лучший [игрок].|U eng yaxshi o'yinchi.
+мяч|to'p|Мальчик бросил [мяч].|Bola to'pni tashladi.
+бассейн|basseyn|По средам хожу в [бассейн].|Chorshanba kunlari basseynga boraman.
+праздник|bayram|Сегодня большой [праздник].|Bugun katta bayram.
+подарок|sovg'a|Спасибо за [подарок]!|Sovg'a uchun rahmat!
+день рождения|tug'ilgan kun|С [днём рождения]!|Tug'ilgan kuning bilan!
+концерт|konsert|Мы идём на [концерт].|Konsertga boramiz.
+игрушка|o'yinchoq|Убери свои [игрушки].|O'yinchoqlaringni yig'ishtir.
+хобби|mashg'ulot, xobbi|Моё [хобби] — рыбалка.|Xobbim — baliq ovlash.
+петь / спеть|qo'shiq aytmoq|Она красиво [поёт].|U chiroyli kuylaydi.
+танцевать|raqsga tushmoq|Все [танцевали].|Hamma raqsga tushdi.
+плавать|suzmoq|Он хорошо [плавает].|U yaxshi suzadi.
+бегать|yugurib yurmoq|По утрам я [бегаю].|Ertalablari yuguraman.
+выигрывать / выиграть|yutmoq|Наша команда [выиграла].|Jamoamiz yutdi.
+проигрывать / проиграть|yutqazmoq|Они [проиграли] матч.|Ular o'yinni yutqazdi.
+праздновать / отпраздновать|bayram qilmoq|Мы [празднуем] Навруз.|Navro'zni bayram qilamiz.
+дарить / подарить|sovg'a qilmoq|Муж [подарил] цветы.|Eri gul sovg'a qildi.
+фотографировать / сфотографировать|suratga olmoq|[Сфотографируйте] нас!|Bizni suratga oling!
+шутить / пошутить|hazillashmoq|Я просто [шучу].|Shunchaki hazillashyapman.
+смеяться / засмеяться|kulmoq|Дети громко [смеются].|Bolalar qattiq kulyapti.
+скучный|zerikarli|Это [скучная] книга.|Bu zerikarli kitob.
+интересный|qiziqarli|Был [интересный] разговор.|Qiziqarli suhbat bo'ldi.
+весёлый|quvnoq|Он [весёлый] человек.|U quvnoq odam.
+смешной|kulgili|Это [смешная] история.|Bu kulgili voqea.
+
+@p.anim|Животные и растения|Hayvonlar va o'simliklar|A2
+животное|hayvon|Какое [животное] самое быстрое?|Qaysi hayvon eng tez?
+собака|it|[Собака] лает всю ночь.|It tun bo'yi hurdi.
+кошка|mushuk (urg'ochi)|[Кошка] спит на диване.|Mushuk divanda uxlayapti.
+кот|mushuk (erkak)|Наш [кот] рыжий.|Mushugimiz malla.
+лошадь|ot|[Лошадь] бежит по полю.|Ot dalada chopyapti.
+корова|sigir|[Корова] даёт молоко.|Sigir sut beradi.
+овца|qo'y|На холме пасутся [овцы].|Tepalikda qo'ylar o'tlayapti.
+птица|qush|За окном поёт [птица].|Deraza ortida qush sayrayapti.
+волк|bo'ri|В лесу' живёт [волк].|O'rmonda bo'ri yashaydi.
+медведь|ayiq|[Медведь] любит мёд.|Ayiq asalni yaxshi ko'radi.
+лиса|tulki|Хитрая [лиса] убежала.|Ayyor tulki qochib ketdi.
+заяц|quyon|[Заяц] быстро бегает.|Quyon tez yuguradi.
+слон|fil|У [слона] длинный хобот.|Filning xartumi uzun.
+мышь|sichqon|Компьютерная [мышь] сломалась.|Kompyuter sichqonchasi buzildi.
+дерево|daraxt|Во дворе старое [дерево].|Hovlida eski daraxt bor.
+цветок|gul|Поливайте [цветы].|Gullarni sug'oring.
+трава|o't, maysa|[Трава] ещё мокрая.|O't hali ho'l.
+лист|barg, varaq|Упал жёлтый [лист].|Sariq barg tushdi.
+ветка|shox|Птица сидит на [ветке].|Qush shoxda o'tiribdi.
+корень|ildiz|У дерева глубокие [корни].|Daraxtning ildizi chuqur.
+зерно|don|[Зерно] хранят в сухом месте.|Don quruq joyda saqlanadi.
+хвост|dum|Собака машет [хвостом].|It dumini likillatyapti.
+крыло|qanot|Птица сломала [крыло].|Qush qanotini sindirdi.
+дикий|yovvoyi|Это [дикое] животное.|Bu yovvoyi hayvon.
+кормить / накормить|ovqatlantirmoq|Она [кормит] птиц.|U qushlarga don beryapti.
+расти / вырасти|o'smoq|Дети быстро [растут].|Bolalar tez o'sadi.
+сажать / посадить|ekmoq, o'tqazmoq|Мы [посадили] дерево.|Daraxt ekdik.
+
+@p.nat2|Природа и мир|Tabiat va dunyo|A2
+природа|tabiat|Здесь красивая [природа].|Bu yerning tabiati go'zal.
+мир|dunyo, tinchlik|Мы хотим [мира].|Biz tinchlik istaymiz.
+земля|yer|[Земля] круглая.|Yer dumaloq.
+страна|mamlakat|Япония — островная [страна].|Yaponiya orol mamlakat.
+море|dengiz|Летом мы едем на [море].|Yozda dengizga boramiz.
+озеро|ko'l|Дом стои'т у [озера].|Uy ko'l bo'yida.
+берег|qirg'oq|Мы сидели на [берегу].|Qirg'oqda o'tirdik.
+остров|orol|На [острове] живут рыбаки.|Orolda baliqchilar yashaydi.
+поле|dala|В [поле] растёт хлопок.|Dalada paxta o'sadi.
+пустыня|cho'l|В [пустыне] мало воды.|Cho'lda suv kam.
+камень|tosh|Дорога из [камня].|Tosh yo'l.
+песок|qum|Дети играют в [песке].|Bolalar qumda o'ynayapti.
+воздух|havo|Утром [воздух] свежий.|Ertalab havo toza.
+огонь|olov|[Огонь] погас.|Olov o'chdi.
+дым|tutun|Из трубы идёт [дым].|Mo'ridan tutun chiqyapti.
+лёд|muz|На дороге [лёд].|Yo'lda muz bor.
+облако|bulut|По небу плывут [облака].|Osmonda bulutlar suzyapti.
+луна|oy (osmonda)|Ночью светит [луна].|Tunda oy porlaydi.
+звезда|yulduz|На небе яркая [звезда].|Osmonda yorqin yulduz.
+туман|tuman (ob-havo)|Из-за [тумана] ничего не видно.|Tumandan hech narsa ko'rinmayapti.
+гроза|momaqaldiroq|Ночью была [гроза].|Tunda momaqaldiroq bo'ldi.
+мороз|qattiq sovuq|На улице сильный [мороз].|Ko'chada qattiq sovuq.
+север|shimol|На [севере] холоднее.|Shimolda sovuqroq.
+юг|janub|Птицы летят на [юг].|Qushlar janubga uchyapti.
+восток|sharq|Солнце встаёт на [востоке].|Quyosh sharqdan chiqadi.
+запад|g'arb|Ветер дует с [запада].|Shamol g'arbdan esyapti.
+глубокий|chuqur|Это [глубокое] озеро.|Bu chuqur ko'l.
+жаркий|issiq (havo)|Был [жаркий] день.|Issiq kun edi.
+солнечный|quyoshli|Завтра [солнечный] день.|Ertaga quyoshli kun.
+светить|nur sochmoq|Ярко [светит] солнце.|Quyosh charaqlab turibdi.
+дуть / подуть|esmoq|[Дует] холодный ветер.|Sovuq shamol esyapti.
+таять / растаять|erimoq|Снег уже [тает].|Qor eriyapti.
+загрязнять|ifloslantirmoq|Завод [загрязняет] реку.|Zavod daryoni ifloslantiryapti.

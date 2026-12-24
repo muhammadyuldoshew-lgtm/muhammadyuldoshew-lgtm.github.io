@@ -2,7 +2,7 @@
 
 O'zbek tilida so'zlashuvchilar uchun rus tili ilovasi: <https://muhammadyuldoshew-lgtm.github.io/bekat/>
 
-Bilimlar xaritasi metro sxemasi ko'rinishida: 109 ta bekat (54 grammatika, 22 lug'at, 8 o'qish, 8 tinglash, 6 yozish, 11 gapirish). Bekat poydevori o'zlashtirilgach ochiladi, keyin oraliq takrorlanadi.
+Bilimlar xaritasi metro sxemasi ko'rinishida: 109 ta bekat (54 grammatika, 22 lug'at, 8 o'qish, 8 tinglash, 6 yozish, 11 gapirish). Bundan tashqari 51 ta so'z to'plami bor, jami 2322 turli so'z. Bekat poydevori o'zlashtirilgach ochiladi, keyin oraliq takrorlanadi.
 
 ## Tuzilishi
 
@@ -18,7 +18,7 @@ Bilimlar xaritasi metro sxemasi ko'rinishida: 109 ta bekat (54 grammatika, 22 lu
 
 ## Dars qo'shish
 
-`src/grammar*.txt`, `vocab.txt` yoki `skills.txt` ga mavjud namunaga qarab yozing. Mashq qatori:
+`src/grammar*.txt`, `vocab.txt`, `words*.txt` yoki `skills.txt` ga mavjud namunaga qarab yozing. Mashq qatori:
 
     - Я живу в [Ташкенте|Ташкент|Ташкента|Ташкентом]. = Men Toshkentda yashayman. // izoh
 

@@ -20,7 +20,7 @@ export function graph(nodes, order) {
   nodes.forEach(n => { anc[n.id] = walk(n.id, i => N[i].pre); desc[n.id] = walk(n.id, i => kids[i]); });
   return { nodes, N, kids, anc, desc, rank: Object.fromEntries(order.map((x, i) => [x, i])) };
 }
-export const fresh = () => ({ v: 1, born: null, t: {}, w: {}, xp: {}, sk: {}, err: [], qz: 0, seen: {}, tok: { i: 0, o: 0 }, set: { goal: 30, stress: true, rate: 1, prov: 'gemini', key: '', model: '' } });
+export const fresh = () => ({ v: 1, born: null, t: {}, w: {}, xp: {}, sk: {}, err: [], qz: 0, seen: {}, tok: { i: 0, o: 0 }, set: { goal: 30, stress: true, rate: 1, nw: 15, prov: 'gemini', key: '', model: '' } });
 export const dayNo = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
 export const status = (G, S, id) => S.t[id] ? 'known' : G.N[id].pre.every(p => S.t[p]) ? 'open' : 'lock';
 export const totalXp = S => Object.values(S.xp).reduce((a, b) => a + b, 0);
@@ -83,11 +83,29 @@ export function pickLessons(G, S, n = 2) {
   for (const i of [...rest, ...f]) { if (out.length >= n) break; if (!lines.has(G.N[i].ln)) { out.push(i); lines.add(G.N[i].ln); } }
   return out;
 }
+// ---------- so'z to'plamlari ----------
+export const wordOrder = (S, packs) => S.pack ? [...packs].sort((a, b) => (b.id === S.pack) - (a.id === S.pack)) : packs;
+export const freshWords = (S, packs) => wordOrder(S, packs).flatMap(p => p.w.filter(w => !S.w[w.id]));
+export const newToday = (S, day) => S.nw && S.nw.d === day ? S.nw.n : 0;
+// Takror to'planib qolsa, yangi so'z kamayadi
+export function newQuota(S, day) { const due = dueCards(S, day).length, q = S.set.nw - newToday(S, day); return due > 120 ? 0 : due > 80 ? Math.min(q, 5) : Math.max(0, q); }
+export function addWord(S, id, day) { if (S.w[id]) return; S.w[id] = { i: 1, l: day, d: day + 1 }; S.nw = { d: day, n: newToday(S, day) + 1 }; }
+// Biladigan so'z: uzoq oraliq bilan qo'shiladi, 1–3 oydan keyin bir marta tekshiriladi
+export function markKnown(S, id, day, k = 0) { S.w[id] = { i: 60, l: day, d: day + 30 + (k * 7) % 61 }; }
+// Daraja testida deyarli to'liq bilingan darajaning so'z to'plamlari ham bilinadi deb olinadi
+export function knownPacks(G, S, packs, day) {
+  let n = 0; for (const L of LEVELS) {
+    const a = G.nodes.filter(x => x.lv === L && (x.t === 'g' || x.t === 'v')); if (a.filter(x => S.t[x.id]).length / a.length < .85) break;
+    packs.filter(p => p.lv === L).forEach(p => p.w.forEach(w => { if (!S.w[w.id]) markKnown(S, w.id, day, n++); }));
+  } return n;
+}
+export const strong = c => c && c.i >= 21;
 export const MIN = { g: 12, v: 12, r: 8, l: 8, w: 12, s: 8, m: 6 };
-export function plan(G, S, day) {
+export function plan(G, S, day, packs = []) {
   // Takror ko'payib ketsa, yangi dars kamayadi: avval eskisi mustahkamlanadi
   const load = dueTopics(G, S, day).length, lessons = pickLessons(G, S, load > 12 ? 0 : load > 6 ? 1 : 2), due = dueTopics(G, S, day, lessons), cards = dueCards(S, day), cap = load > 6 ? 6 : 4, out = [];
-  if (cards.length) out.push({ k: 'words', n: Math.min(cards.length, 20), xp: Math.max(2, Math.ceil(Math.min(cards.length, 20) / 4)) });
+  if (cards.length) out.push({ k: 'words', n: cards.length, xp: Math.max(2, Math.ceil(Math.min(cards.length, 30) / 6)) });
+  const nq = Math.min(newQuota(S, day), freshWords(S, packs).length); if (nq) out.push({ k: 'new', n: nq, xp: Math.max(2, Math.round(nq * .4)) });
   if (due.length) out.push({ k: 'review', ids: due.slice(0, cap), xp: Math.min(cap, due.length) * 3 });
   lessons.forEach(id => out.push({ k: 'lesson', id, xp: MIN[G.N[id].t] }));
   if (Object.keys(S.t).length) out.push({ k: 'speak', xp: 5 });

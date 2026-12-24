@@ -1,0 +1,357 @@
+@p.process|Процессы и изменения|Jarayon va o'zgarishlar|B1
+случай|holat, voqea|Это редкий [случай].|Bu kam uchraydigan holat.
+событие|voqea|Это важное [событие].|Bu muhim voqea.
+ситуация|vaziyat|[Ситуация] изменилась.|Vaziyat o'zgardi.
+положение|ahvol, holat|Он в трудном [положении].|U qiyin ahvolda.
+процесс|jarayon|Это долгий [процесс].|Bu uzoq jarayon.
+этап|bosqich|Начался новый [этап].|Yangi bosqich boshlandi.
+проблема|muammo|У нас серьёзная [проблема].|Bizda jiddiy muammo bor.
+трудность|qiyinchilik|Есть одна [трудность].|Bitta qiyinchilik bor.
+возможность|imkoniyat|Это хорошая [возможность].|Bu yaxshi imkoniyat.
+шанс|imkon, shans|Дайте мне ещё один [шанс].|Menga yana bir imkon bering.
+риск|xatar, tavakkal|Это большой [риск].|Bu katta xatar.
+следствие|oqibat|Это [следствие] ошибки.|Bu xatoning oqibati.
+условие|shart-sharoit|Здесь хорошие [условия].|Bu yerda sharoit yaxshi.
+порядок|tartib|Всё в [порядке].|Hammasi joyida.
+беспорядок|tartibsizlik|В комнате [беспорядок].|Xona tartibsiz.
+попытка|urinish|Это последняя [попытка].|Bu oxirgi urinish.
+усилие|harakat, kuch|Нужно больше [усилий].|Ko'proq harakat kerak.
+продолжение|davomi|[Продолжение] завтра.|Davomi ertaga.
+происходить / произойти|sodir bo'lmoq|Что здесь [происходит]?|Bu yerda nima bo'lyapti?
+случаться / случиться|yuz bermoq|Что [случилось]?|Nima bo'ldi?
+появляться / появиться|paydo bo'lmoq|[Появился] новый вопрос.|Yangi savol paydo bo'ldi.
+исчезать / исчезнуть|g'oyib bo'lmoq|Файл [исчез].|Fayl g'oyib bo'ldi.
+изменять / изменить|o'zgartirmoq|Это [изменит] всё.|Bu hammasini o'zgartiradi.
+меняться / измениться|o'zgarmoq|Город сильно [изменился].|Shahar juda o'zgardi.
+увеличивать / увеличить|oshirmoq|Мы [увеличили] продажи.|Savdoni oshirdik.
+уменьшать / уменьшить|kamaytirmoq|Надо [уменьшить] расходы.|Xarajatni kamaytirish kerak.
+повышать / повысить|ko'tarmoq (narx, daraja)|Они [повысили] цены.|Ular narxni oshirishdi.
+снижать / снизить|tushirmoq (narx, daraja)|Магазин [снизил] цены.|Do'kon narxni tushirdi.
+создавать / создать|yaratmoq|Мы [создали] команду.|Jamoa tuzdik.
+производить / произвести|ishlab chiqarmoq|Завод [производит] мебель.|Zavod mebel ishlab chiqaradi.
+использовать|foydalanmoq|Мы [используем] новый метод.|Yangi usuldan foydalanamiz.
+пользоваться|foydalanmoq (doimiy)|Я [пользуюсь] метро.|Metrodan foydalanaman.
+пытаться / попытаться|urinib ko'rmoq|Он [пытается] понять.|U tushunishga urinyapti.
+стараться / постараться|harakat qilmoq|Я [стараюсь] говорить чисто.|Toza gapirishga harakat qilaman.
+удаваться / удаться|muvaffaq bo'lmoq|Мне [удалось] найти билет.|Chipta topishga muvaffaq bo'ldim.
+получаться / получиться|o'xshamoq, chiqmoq|У вас всё [получится].|Hammasi o'xshaydi.
+прекращать / прекратить|to'xtatmoq|[Прекратите] шуметь!|Shovqinni to'xtating!
+завершать / завершить|yakunlamoq|Мы [завершили] проект.|Loyihani yakunladik.
+мешать / помешать|xalaqit bermoq|Я вам не [мешаю]?|Sizga xalaqit bermayapmanmi?
+решаться / решиться|jur'at etmoq|Он не [решился] спросить.|U so'rashga jur'at etmadi.
+
+@p.amount|Количество и мера|Miqdor va o'lchov|B1
+количество|miqdor, son|Проверьте [количество] мест.|Joylar sonini tekshiring.
+число|son, sana|Какое сегодня [число]?|Bugun nechanchi?
+цифра|raqam|Это большая [цифра].|Bu katta raqam.
+часть|qism|Это первая [часть].|Bu birinchi qismi.
+большинство|ko'pchilik|[Большинство] людей согласны.|Ko'pchilik rozi.
+меньшинство|ozchilik|Мы оказались в [меньшинстве].|Ozchilikda qoldik.
+процент|foiz|Скидка десять [процентов].|O'n foiz chegirma.
+килограмм|kilogramm|Дайте [килограмм] яблок.|Bir kilogramm olma bering.
+грамм|gramm|Добавьте сто [граммов] сахара.|Yuz gramm shakar qo'shing.
+литр|litr|Купи [литр] молока.|Bir litr sut ol.
+метр|metr|До остановки сто [метров].|Bekatgacha yuz metr.
+километр|kilometr|Мы прошли пять [километров].|Besh kilometr yurdik.
+градус|gradus|Сегодня двадцать [градусов].|Bugun yigirma gradus.
+длина|uzunlik|Какая [длина] стола?|Stolning uzunligi qancha?
+ширина|kenglik, en|Измерьте [ширину] двери.|Eshik enini o'lchang.
+высота|balandlik|[Высота] горы' — три километра.|Tog' balandligi uch kilometr.
+глубина|chuqurlik|Какая здесь [глубина]?|Bu yer qancha chuqur?
+расстояние|masofa|[Расстояние] небольшое.|Masofa uncha katta emas.
+площадь|maydon, yuza|[Площадь] квартиры — сто метров.|Kvartira maydoni yuz metr.
+объём|hajm|Большой [объём] работы.|Ish hajmi katta.
+средний|o'rtacha|Какая [средняя] зарплата?|O'rtacha maosh qancha?
+больше|ko'proq, kattaroq|Мне нужно [больше] времени.|Menga ko'proq vaqt kerak.
+меньше|kamroq, kichikroq|Говорите [меньше].|Kamroq gapiring.
+целый|butun|Мы ждали [целый] час.|Butun bir soat kutdik.
+остальной|qolgan|[Остальные] ушли домой.|Qolganlar uyga ketdi.
+максимум|ko'pi bilan|[Максимум] два дня.|Ko'pi bilan ikki kun.
+минимум|kamida|Нужно [минимум] три человека.|Kamida uch kishi kerak.
+дважды|ikki marta|Я звонил [дважды].|Ikki marta qo'ng'iroq qildim.
+измерять / измерить|o'lchamoq|[Измерьте] температуру.|Haroratni o'lchang.
+добавлять / добавить|qo'shmoq|[Добавьте] немного соли.|Ozgina tuz qo'shing.
+делить / разделить|bo'lmoq|[Разделите] на четыре части.|To'rt qismga bo'ling.
+умножать / умножить|ko'paytirmoq|[Умножьте] два на три.|Ikkini uchga ko'paytiring.
+складывать / сложить|qo'shmoq (son), taxlamoq|[Сложите] эти числа.|Bu sonlarni qo'shing.
+вычитать / вычесть|ayirmoq|[Вычтите] десять из ста.|Yuzdan o'nni ayiring.
+равный|teng|Дайте всем [равные] части.|Hammaga teng qism bering.
+хватать / хватить|yetmoq|Денег не [хватает].|Pul yetmayapti.
+
+@p.thing|Вещи и материалы|Buyumlar va materiallar|B1
+вещь|narsa|Это полезная [вещь].|Bu foydali narsa.
+коробка|quti|В [коробке] книги.|Qutida kitoblar bor.
+ящик|yashik, tortma|Ключ в верхнем [ящике].|Kalit yuqori tortmada.
+мешок|qop|Он несёт [мешок] муки.|U bir qop un ko'tarib ketyapti.
+пакет|paket|Вам нужен [пакет]?|Sizga paket kerakmi?
+чемодан|chamadon|Мой [чемодан] потерялся.|Chamadonim yo'qoldi.
+кошелёк|hamyon|Я забыл [кошелёк].|Hamyonimni unutibman.
+зонт|soyabon|Возьми [зонт].|Soyabon ol.
+спички|gugurt|Не играйте со [спичками].|Gugurt bilan o'ynamang.
+иголка|igna|Дай [иголку] с ниткой.|Ip bilan igna ber.
+нитка|ip|Нужна белая [нитка].|Oq ip kerak.
+верёвка|arqon|Привяжите [верёвкой].|Arqon bilan bog'lang.
+молоток|bolg'a|Где [молоток]?|Bolg'a qani?
+инструмент|asbob|Принеси [инструменты].|Asboblarni olib kel.
+материал|material|Это прочный [материал].|Bu mustahkam material.
+металл|metall|Дверь из [металла].|Metall eshik.
+железо|temir|Это сделано из [железа].|Bu temirdan qilingan.
+золото|oltin|Цена на [золото] растёт.|Oltin narxi oshyapti.
+серебро|kumush|Кольцо из [серебра].|Kumush uzuk.
+стекло|shisha, oyna|Осторожно, [стекло]!|Ehtiyot bo'ling, shisha!
+пластик|plastik|Стул из [пластика].|Plastik stul.
+ткань|mato|Это мягкая [ткань].|Bu yumshoq mato.
+хлопок|paxta|Рубашка из [хлопка].|Paxta ko'ylak.
+шёлк|ipak|Это узбекский [шёлк].|Bu o'zbek ipagi.
+кирпич|g'isht|Дом из [кирпича].|G'isht uy.
+деревянный|yog'och|Это [деревянный] стол.|Bu yog'och stol.
+железный|temir (sifat)|У него [железный] характер.|Uning irodasi temirdek.
+краска|bo'yoq|[Краска] ещё не высохла.|Bo'yoq hali qurimagan.
+машинка|mashinka|Сломалась стиральная [машинка].|Kir yuvish mashinasi buzildi.
+прибор|asbob, uskuna|Это точный [прибор].|Bu aniq asbob.
+сломаться|buzilib qolmoq|Телефон [сломался].|Telefon buzildi.
+чинить / починить|tuzatmoq (buyum)|Мастер [починил] кран.|Usta jo'mrakni tuzatdi.
+принадлежать|tegishli bo'lmoq|Кому [принадлежит] машина?|Mashina kimga tegishli?
+состоять|iborat bo'lmoq|Книга [состоит] из трёх частей.|Kitob uch qismdan iborat.
+
+@p.soc|Общество и государство|Jamiyat va davlat|B1
+общество|jamiyat|Семья — основа [общества].|Oila — jamiyat asosi.
+государство|davlat|[Государство] помогает школам.|Davlat maktablarga yordam beradi.
+народ|xalq|Это гостеприимный [народ].|Bu mehmondo'st xalq.
+население|aholi|[Население] города растёт.|Shahar aholisi ko'paymoqda.
+гражданин|fuqaro|Он [гражданин] Узбекистана.|U O'zbekiston fuqarosi.
+столица|poytaxt|Ташкент — [столица] страны.|Toshkent — mamlakat poytaxti.
+область|viloyat, soha|Он родом из этой [области].|U shu viloyatdan.
+правительство|hukumat|[Правительство] приняло программу.|Hukumat dasturni qabul qildi.
+президент|prezident|[Президент] подписал указ.|Prezident farmonni imzoladi.
+министерство|vazirlik|Письмо пришло из [министерства].|Xat vazirlikdan keldi.
+министр|vazir|[Министр] посетил школу.|Vazir maktabga tashrif buyurdi.
+власть|hokimiyat|Местная [власть] помогла.|Mahalliy hokimiyat yordam berdi.
+закон|qonun|Это новый [закон].|Bu yangi qonun.
+суд|sud|Дело передали в [суд].|Ish sudga topshirildi.
+выборы|saylov|[Выборы] пройдут в октябре.|Saylov oktabrda bo'ladi.
+партия|partiya|Он вступил в [партию].|U partiyaga kirdi.
+армия|armiya|Брат служит в [армии].|Akam armiyada xizmat qiladi.
+война|urush|[Война] закончилась.|Urush tugadi.
+свобода|erkinlik|Дайте детям [свободу].|Bolalarga erkinlik bering.
+безопасность|xavfsizlik|[Безопасность] важнее всего.|Xavfsizlik hammasidan muhim.
+организация|tashkilot|Это международная [организация].|Bu xalqaro tashkilot.
+учреждение|muassasa|Это учебное [учреждение].|Bu ta'lim muassasasi.
+поколение|avlod|Растёт новое [поколение].|Yangi avlod o'smoqda.
+традиция|an'ana|Это старая [традиция].|Bu eski an'ana.
+обычай|urf-odat|У нас есть такой [обычай].|Bizda shunday odat bor.
+культура|madaniyat|Мы изучаем японскую [культуру].|Yapon madaniyatini o'rganyapmiz.
+религия|din|Они уважают нашу [религию].|Ular dinimizni hurmat qiladi.
+реклама|reklama|[Реклама] стоит дорого.|Reklama qimmat turadi.
+газета|gazeta|Об этом пишут [газеты].|Bu haqda gazetalar yozyapti.
+журнал|jurnal|Это женский [журнал].|Bu ayollar jurnali.
+телевидение|televideniye|Он работает на [телевидении].|U televideniyeda ishlaydi.
+общественный|jamoat|Это [общественный] транспорт.|Bu jamoat transporti.
+политический|siyosiy|Это [политический] вопрос.|Bu siyosiy masala.
+социальный|ijtimoiy|Это [социальный] проект.|Bu ijtimoiy loyiha.
+независимый|mustaqil|Мы [независимая] страна.|Biz mustaqil mamlakatmiz.
+защищать / защитить|himoya qilmoq|Закон [защищает] детей.|Qonun bolalarni himoya qiladi.
+бороться|kurashmoq|Мы [боремся] с проблемой.|Muammo bilan kurashyapmiz.
+запрещать / запретить|taqiqlamoq|Здесь [запрещено] фотографировать.|Bu yerda suratga olish taqiqlangan.
+
+@p.biz|Бизнес и рынок|Biznes va bozor|B1
+бизнес|biznes|У него свой [бизнес].|Uning o'z biznesi bor.
+предприниматель|tadbirkor|Он молодой [предприниматель].|U yosh tadbirkor.
+предприятие|korxona|На [предприятии] сто человек.|Korxonada yuz kishi bor.
+фирма|firma|Это надёжная [фирма].|Bu ishonchli firma.
+товар|tovar|[Товар] пришёл вчера.|Tovar kecha keldi.
+услуга|xizmat|Это платная [услуга].|Bu pullik xizmat.
+продукт|mahsulot|Наш [продукт] популярен.|Mahsulotimiz mashhur.
+производство|ishlab chiqarish|[Производство] выросло.|Ishlab chiqarish o'sdi.
+продажа|sotuv|[Продажи] упали.|Sotuv tushib ketdi.
+торговля|savdo|[Торговля] идёт хорошо.|Savdo yaxshi ketyapti.
+заказ|buyurtma|Ваш [заказ] готов.|Buyurtmangiz tayyor.
+поставщик|yetkazib beruvchi|Мы ищем [поставщика].|Yetkazib beruvchi qidiryapmiz.
+доставка|yetkazib berish|[Доставка] бесплатная.|Yetkazib berish bepul.
+склад|ombor|Товар на [складе].|Tovar omborda.
+конкурент|raqobatchi|У нас сильный [конкурент].|Raqobatchimiz kuchli.
+спрос|talab (bozor)|[Спрос] на услугу растёт.|Xizmatga talab oshyapti.
+экономика|iqtisodiyot|[Экономика] страны растёт.|Mamlakat iqtisodiyoti o'smoqda.
+кредит|kredit|Мы взяли [кредит].|Kredit oldik.
+счёт в банке|bank hisobi|Откройте [счёт в банке].|Bank hisobini oching.
+валюта|valyuta|Где обменять [валюту]?|Valyutani qayerda almashtirsa bo'ladi?
+курс валют|valyuta kursi|Какой сегодня [курс валют]?|Bugun valyuta kursi qanday?
+деньги|pul|У меня нет [денег].|Pulim yo'q.
+монета|tanga|Он собирает [монеты].|U tanga yig'adi.
+чек|chek|Сохраните [чек].|Chekni saqlang.
+стоимость|qiymat, narx|Какая общая [стоимость]?|Umumiy narxi qancha?
+аренда|ijara|[Аренда] офиса подорожала.|Ofis ijarasi qimmatladi.
+собственность|mulk|Это частная [собственность].|Bu xususiy mulk.
+выгода|manfaat|В чём наша [выгода]?|Bizga nima manfaat?
+убыток|zarar (moliyaviy)|Компания несёт [убытки].|Kompaniya zarar ko'ryapti.
+бесплатный|bepul|Это [бесплатный] урок.|Bu bepul dars.
+платный|pullik|Вход [платный].|Kirish pullik.
+экономический|iqtisodiy|Это [экономический] вопрос.|Bu iqtisodiy masala.
+зарабатывать / заработать|pul topmoq|Он хорошо [зарабатывает].|U yaxshi pul topadi.
+занимать|qarzga olmoq, egallamoq|Он [занимает] важный пост.|U muhim lavozimni egallagan.
+обслуживать / обслужить|xizmat ko'rsatmoq|Нас быстро [обслужили].|Bizga tez xizmat ko'rsatishdi.
+подписывать / подписать|imzolamoq|[Подпишите] здесь.|Shu yerga imzo qo'ying.
+
+@p.work3|Управление и организация|Tashkiliy ishlar|B2
+сотрудничать|hamkorlik qilmoq|Мы давно [сотрудничаем].|Anchadan beri hamkorlik qilamiz.
+организовать|tashkil qilmoq|Она [организовала] семинар.|U seminar tashkil qildi.
+проводить / провести|o'tkazmoq|Мы [провели] встречу.|Uchrashuv o'tkazdik.
+участвовать|ishtirok etmoq|Сто школ [участвуют] в проекте.|Loyihada yuzta maktab ishtirok etadi.
+участие|ishtirok|Спасибо за [участие]!|Ishtirokingiz uchun rahmat!
+назначать / назначить|tayinlamoq|Его [назначили] директором.|Uni direktor qilib tayinlashdi.
+составлять / составить|tuzmoq|[Составьте] список.|Ro'yxat tuzing.
+обеспечивать / обеспечить|ta'minlamoq|Мы [обеспечим] школы учебниками.|Maktablarni darslik bilan ta'minlaymiz.
+контролировать|nazorat qilmoq|Кто [контролирует] качество?|Sifatni kim nazorat qiladi?
+контроль|nazorat|Всё под [контролем].|Hammasi nazoratda.
+оценивать / оценить|baholamoq|Как вы [оцениваете] результат?|Natijani qanday baholaysiz?
+планировать / запланировать|rejalashtirmoq|Мы [планируем] открыть филиал.|Filial ochishni rejalashtiryapmiz.
+поддерживать / поддержать|qo'llab-quvvatlamoq|Я [поддерживаю] вашу идею.|G'oyangizni qo'llab-quvvatlayman.
+поддержка|qo'llab-quvvatlash|Спасибо за [поддержку].|Qo'llab-quvvatlaganingiz uchun rahmat.
+требовать / потребовать|talab qilmoq|Работа [требует] внимания.|Ish diqqat talab qiladi.
+требоваться|talab etilmoq|[Требуется] учитель.|O'qituvchi talab etiladi.
+подготовка|tayyorgarlik|[Подготовка] заняла месяц.|Tayyorgarlik bir oy davom etdi.
+подготовить|tayyorlamoq (hujjat)|[Подготовьте] документы.|Hujjatlarni tayyorlang.
+мероприятие|tadbir|[Мероприятие] пройдёт в школе.|Tadbir maktabda o'tadi.
+совещание|kengash, majlis|У директора [совещание].|Direktorda majlis bor.
+заседание|yig'ilish (rasmiy)|[Заседание] закрыто.|Yig'ilish yopiq.
+филиал|filial|Открылся новый [филиал].|Yangi filial ochildi.
+специалист|mutaxassis|Нужен [специалист].|Mutaxassis kerak.
+обязанный|majbur, minnatdor|Вы не [обязаны] отвечать.|Javob berishga majbur emassiz.
+инициатива|tashabbus|Это ваша [инициатива].|Bu sizning tashabbusingiz.
+деятельность|faoliyat|С чем связана ваша [деятельность]?|Faoliyatingiz nima bilan bog'liq?
+функция|vazifa, funksiya|Это новая [функция].|Bu yangi funksiya.
+система|tizim|[Система] работает хорошо.|Tizim yaxshi ishlayapti.
+структура|tuzilma|Какая [структура] компании?|Kompaniya tuzilmasi qanday?
+стратегия|strategiya|Нам нужна [стратегия].|Bizga strategiya kerak.
+приоритет|ustuvorlik|Качество — наш [приоритет].|Sifat — ustuvor maqsadimiz.
+кандидат|nomzod|Это лучший [кандидат].|Bu eng yaxshi nomzod.
+конкурс|tanlov|Она выиграла [конкурс].|U tanlovda yutdi.
+награда|mukofot|Он получил [награду].|U mukofot oldi.
+комиссия|komissiya|[Комиссия] проверила школу.|Komissiya maktabni tekshirdi.
+распределять / распределить|taqsimlamoq|[Распределите] задачи.|Vazifalarni taqsimlang.
+обращаться / обратиться|murojaat qilmoq|[Обратитесь] к врачу.|Shifokorga murojaat qiling.
+согласие|rozilik|Нужно ваше [согласие].|Roziligingiz kerak.
+отказывать / отказать|rad qilmoq (kimgadir)|Мне [отказали] в визе.|Menga viza berishmadi.
+предоставлять / предоставить|taqdim etmoq|[Предоставьте] документы.|Hujjatlarni taqdim eting.
+
+@p.docs2|Документы и право|Hujjatlar va huquq|B1
+документ|hujjat|Это важный [документ].|Bu muhim hujjat.
+паспорт|pasport|Ваш [паспорт], пожалуйста.|Pasportingiz, iltimos.
+виза|viza|Мне нужна [виза].|Menga viza kerak.
+справка|ma'lumotnoma|Возьмите [справку] в банке.|Bankdan ma'lumotnoma oling.
+удостоверение|guvohnoma|Покажите [удостоверение].|Guvohnomangizni ko'rsating.
+сертификат|sertifikat|Мы вручили [сертификаты].|Sertifikatlarni topshirdik.
+лицензия|litsenziya|Школа получила [лицензию].|Maktab litsenziya oldi.
+копия|nusxa|Сделайте [копию].|Nusxa oling.
+оригинал|asl nusxa|Где [оригинал]?|Asl nusxasi qani?
+бланк|blanka|Заполните [бланк].|Blankani to'ldiring.
+анкета|anketa|Заполните [анкету].|Anketani to'ldiring.
+штраф|jarima|Он заплатил [штраф].|U jarima to'ladi.
+нарушение|qoidabuzarlik|Это серьёзное [нарушение].|Bu jiddiy qoidabuzarlik.
+ограничение|cheklov|Есть [ограничение] по возрасту.|Yosh bo'yicha cheklov bor.
+соглашение|kelishuv|Мы подписали [соглашение].|Kelishuvni imzoladik.
+пункт|band, punkt|Прочитайте третий [пункт].|Uchinchi bandni o'qing.
+содержание|mazmun|Мне нравится [содержание].|Mazmuni menga yoqadi.
+заполнять / заполнить|to'ldirmoq|[Заполните] форму.|Shaklni to'ldiring.
+нарушать / нарушить|buzmoq (qoida)|Он [нарушил] правило.|U qoidani buzdi.
+соблюдать|rioya qilmoq|[Соблюдайте] тишину.|Tinchlikka rioya qiling.
+действовать|amal qilmoq, harakat qilmoq|Договор [действует] год.|Shartnoma bir yil amal qiladi.
+подтверждать / подтвердить|tasdiqlamoq (to'g'rilagini)|[Подтвердите] участие.|Ishtirokingizni tasdiqlang.
+отменять / отменить|bekor qilmoq|Рейс [отменили].|Reysni bekor qilishdi.
+регистрировать / зарегистрировать|ro'yxatga olmoq|Нас [зарегистрировали].|Bizni ro'yxatga olishdi.
+официальный|rasmiy|Это [официальное] письмо.|Bu rasmiy xat.
+законный|qonuniy|Это [законное] требование.|Bu qonuniy talab.
+юридический|yuridik|Нужна [юридическая] помощь.|Yuridik yordam kerak.
+обязательный|majburiy|Это [обязательный] предмет.|Bu majburiy fan.
+действительный|amaldagi, haqiqiy|Паспорт ещё [действителен].|Pasport hali amalda.
+
+@p.tech2|Техника и интернет|Texnika va internet|A2
+компьютер|kompyuter|Мой [компьютер] медленный.|Kompyuterim sekin.
+ноутбук|noutbuk|Возьми [ноутбук] на встречу.|Uchrashuvga noutbuk ol.
+телефон|telefon|Где мой [телефон]?|Telefonim qani?
+экран|ekran|Посмотрите на [экран].|Ekranga qarang.
+клавиатура|klaviatura|Нужна русская [клавиатура].|Ruscha klaviatura kerak.
+интернет|internet|Здесь нет [интернета].|Bu yerda internet yo'q.
+сайт|sayt|Зайдите на наш [сайт].|Saytimizga kiring.
+пароль|parol|Я забыл [пароль].|Parolni unutdim.
+программа|dastur|Это удобная [программа].|Bu qulay dastur.
+электронная почта|elektron pochta|Напишите на [электронную почту].|Elektron pochtaga yozing.
+видео|video|Отправь мне [видео].|Menga videoni yubor.
+микрофон|mikrofon|Включите [микрофон].|Mikrofonni yoqing.
+камера|kamera|У вас выключена [камера].|Kamerangiz o'chiq.
+наушники|naushnik|Наденьте [наушники].|Naushnik taqing.
+зарядка|quvvatlagich|Где моя [зарядка]?|Quvvatlagichim qani?
+батарея|batareya|[Батарея] садится.|Batareya tugayapti.
+принтер|printer|[Принтер] не печатает.|Printer chiqarmayapti.
+искать в интернете|internetdan qidirmoq|Я люблю [искать в интернете].|Internetdan qidirishni yaxshi ko'raman.
+печатать / напечатать|chop etmoq, termoq|Она быстро [печатает].|U tez teradi.
+копировать / скопировать|nusxalamoq|[Скопируйте] ссылку.|Havolani nusxalang.
+удалять / удалить|o'chirib tashlamoq|Я [удалил] файл.|Faylni o'chirib tashladim.
+загружать / загрузить|yuklamoq|[Загрузите] фото.|Rasmni yuklang.
+обновлять / обновить|yangilamoq|[Обновите] страницу.|Sahifani yangilang.
+заряжать / зарядить|quvvatlamoq|Надо [зарядить] телефон.|Telefonni quvvatlash kerak.
+электричество|elektr|Нет [электричества].|Elektr yo'q.
+техника|texnika|Это сложная [техника].|Bu murakkab texnika.
+робот|robot|[Робот] убирает дом.|Robot uyni tozalayapti.
+цифровой|raqamli|Это [цифровая] школа.|Bu raqamli maktab.
+технический|texnik|Это [технический] вопрос.|Bu texnik masala.
+доступ|kirish huquqi|У меня нет [доступа].|Menda kirish huquqi yo'q.
+
+@p.travel2|В поездке: шире|Safarda: kengroq|B1
+путешествие|sayohat|Это было долгое [путешествие].|Bu uzoq sayohat bo'ldi.
+турист|sayyoh|В городе много [туристов].|Shaharda sayyoh ko'p.
+экскурсия|ekskursiya|Мы были на [экскурсии].|Ekskursiyada bo'ldik.
+гид|gid|Наш [гид] знает всё.|Gidimiz hammasini biladi.
+достопримечательность|diqqatga sazovor joy|Это главная [достопримечательность].|Bu asosiy diqqatga sazovor joy.
+отель|otel|Наш [отель] у моря.|Otelimiz dengiz bo'yida.
+номер в гостинице|mehmonxona xonasi|Я забронировал [номер в гостинице].|Mehmonxonadan xona band qildim.
+таможня|bojxona|Мы долго стояли на [таможне].|Bojxonada uzoq turdik.
+регистрация|ro'yxatdan o'tish|[Регистрация] закончилась.|Ro'yxatdan o'tish tugadi.
+посадка|chiqish, qo'nish (samolyot)|Началась [посадка].|Samolyotga chiqish boshlandi.
+пересадка|yo'lda almashish|У нас [пересадка] в Москве.|Moskvada boshqa reysga o'tamiz.
+задержка|kechikish|[Задержка] рейса — час.|Reys bir soat kechikyapti.
+сувенир|suvenir|Купи мне [сувенир].|Menga suvenir ol.
+пляж|plyaj|Дети бегут на [пляж].|Bolalar plyajga yuguryapti.
+палатка|chodir|Мы спали в [палатке].|Chodirda uxladik.
+рюкзак|ryukzak|Мой [рюкзак] тяжёлый.|Ryukzagim og'ir.
+за границей|chet elda|Он живёт [за границей].|U chet elda yashaydi.
+родина|vatan|Я скучаю по [родине].|Vatanni sog'indim.
+климат|iqlim|Здесь сухой [климат].|Bu yerning iqlimi quruq.
+расположен|joylashgan|Отель [расположен] в центре.|Otel markazda joylashgan.
+дальний|uzoq|Это [дальняя] дорога.|Bu uzoq yo'l.
+соседний|qo'shni|Он живёт в [соседнем] доме.|U qo'shni uyda yashaydi.
+провожать / проводить|kuzatib qo'ymoq|Я [провожу] вас.|Sizni kuzatib qo'yaman.
+встречать / встретить|kutib olmoq, uchratmoq|Нас [встретили] в аэропорту.|Bizni aeroportda kutib olishdi.
+посещать / посетить|tashrif buyurmoq|Мы [посетили] музей.|Muzeyga bordik.
+заблудиться|adashib qolmoq|Мы [заблудились] в лесу'.|O'rmonda adashib qoldik.
+плыть / поплыть|suzib ketmoq|Лодка [плывёт] к бе'регу.|Qayiq qirg'oqqa suzyapti.
+лодка|qayiq|Рыбак сидит в [лодке].|Baliqchi qayiqda o'tiribdi.
+направление|yo'nalish|Мы идём в другом [направлении].|Boshqa yo'nalishda ketyapmiz.
+обратно|qaytib, orqaga|Билет туда и [обратно].|Borish-kelish chiptasi.
+отдых|dam olish|Нам нужен [отдых].|Bizga dam kerak.
+
+@p.danger|Опасность и помощь|Xavf va yordam|B1
+помощь|yordam|Нужна ваша [помощь].|Yordamingiz kerak.
+опасность|xavf|[Опасность] миновала.|Xavf o'tib ketdi.
+авария|avariya|На дороге [авария].|Yo'lda avariya.
+пожар|yong'in|В доме был [пожар].|Uyda yong'in bo'ldi.
+землетрясение|zilzila|Ночью было [землетрясение].|Tunda zilzila bo'ldi.
+вор|o'g'ri|Полиция поймала [вора].|Politsiya o'g'rini ushladi.
+преступление|jinoyat|Это [преступление].|Bu jinoyat.
+свидетель|guvoh|Он единственный [свидетель].|U yagona guvoh.
+враг|dushman|У него нет [врагов].|Uning dushmani yo'q.
+оружие|qurol|Полиция нашла [оружие].|Politsiya qurol topdi.
+беда|kulfat|Друг познаётся в [беде].|Do'st kulfatda bilinadi.
+жертва|qurbon|К счастью, [жертв] нет.|Xayriyatki, qurbonlar yo'q.
+защита|himoya|Детям нужна [защита].|Bolalarga himoya kerak.
+охрана|qo'riqlash, qo'riqchilar|У входа стои'т [охрана].|Kiraverishda qo'riqchilar turibdi.
+спасать / спасти|qutqarmoq|Врачи [спасли] ребёнка.|Shifokorlar bolani qutqardi.
+гореть / сгореть|yonmoq|Смотри, дом [горит]!|Qara, uy yonyapti!
+тонуть / утонуть|cho'kmoq|Лодка [тонет].|Qayiq cho'kyapti.
+взрыв|portlash|Мы слышали [взрыв].|Portlash ovozini eshitdik.
+погибнуть|halok bo'lmoq|В аварии никто не [погиб].|Avariyada hech kim halok bo'lmadi.
+убивать / убить|o'ldirmoq|Волк [убил] овцу.|Bo'ri qo'yni o'ldirdi.
+нападать / напасть|hujum qilmoq|Собака [напала] на него.|It unga hujum qildi.
+красть / украсть|o'g'irlamoq|У меня [украли] телефон.|Telefonimni o'g'irlab ketishdi.
+избегать / избежать|qochmoq, chetlab o'tmoq|Он [избегает] споров.|U bahslardan qochadi.
+осторожно|ehtiyot bo'ling|[Осторожно], мокрый пол!|Ehtiyot bo'ling, pol ho'l!

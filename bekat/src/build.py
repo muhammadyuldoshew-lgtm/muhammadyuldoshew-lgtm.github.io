@@ -178,19 +178,29 @@ for fn in('grammar1.txt','grammar2.txt'):
             if an: q['m']=by_prep(q,an)
             cur['k'][-1]['q'].append(q)
         else: warn.append(f'{fn}: {l[:60]}')
-words=[]
+def wordline(l,wid):
+    w,uz,t,suz=l.split('|')
+    q=sent(t); an=analyse(bare(q['x']),re.split(' / ',w)[0],None); an=by_prep(q,an)
+    wr=ru(w); q.update(id=wid,w=wr,uz=uz,z=suz,wa=clip(wr.replace(' / ',', '),'w'))
+    if an: q['m']={k:v for k,v in an.items() if k!='h'}
+    first=re.split(' / ',w)[0]
+    if first in nounT and nounT[first]['gender']: q['g']=nounT[first]['gender'][0]
+    del q['o']; return q
 for l in open(f'{HERE}/vocab.txt',encoding='utf8'):
     l=l.strip()
     if not l: continue
     if l[0]=='@': cur=head(l,'v'); cur['w']=[]; nodes.append(cur); continue
-    w,uz,s,suz=l.split('|')
-    q=sent(s); an=analyse(bare(q['x']),re.split(' / ',w)[0],None)
-    wr=ru(w); q.update(id=f"{cur['id'][2:]}.{len(cur['w'])}",w=wr,uz=uz,z=suz,wa=clip(wr.replace(' / ',', ')))
-    by_prep(q,an)
-    if an: q['m']={k:v for k,v in an.items() if k!='h'}
-    first=re.split(' / ',w)[0]
-    if first in nounT and nounT[first]['gender']: q['g']=nounT[first]['gender'][0]
-    del q['o']; cur['w'].append(q)
+    cur['w'].append(wordline(l,f"{cur['id'][2:]}.{len(cur['w'])}"))
+packs=[];used=set()
+for i in range(1,6):
+    for l in open(f'{HERE}/words{i}.txt',encoding='utf8'):
+        l=l.strip()
+        if not l: continue
+        if l[0]=='@': p=l[1:].split('|'); packs.append(dict(id=p[0],ru=p[1],uz=p[2],lv=p[3],w=[])); continue
+        wid='w:'+l.split('|')[0].split(' / ')[0]      # id so'zning o'zidan: qator qo'shilsa ham natijalar buzilmaydi
+        while wid in used: wid+='+'
+        used.add(wid); packs[-1]['w'].append(wordline(l,wid))
+packs.sort(key=lambda p:'A1 A2 B1 B2'.split().index(p['lv']))
 gl={}
 def gloss(t):
     for w in re.findall(RW,bare(t)):
@@ -240,7 +250,7 @@ for n in nodes:
         for q in k['q']:
             o=[bare(q['x'])]+q['o']
             if len(set(o))!=4: warn.append(f"{n['id']}: variantlar {o}")
-src=''.join(open(f'{HERE}/{f}',encoding='utf8').read() for f in('grammar1.txt','grammar2.txt','vocab.txt','skills.txt'))
+src=''.join(open(f'{HERE}/{f}',encoding='utf8').read() for f in('grammar1.txt','grammar2.txt','vocab.txt','skills.txt',*[f'words{i}.txt' for i in range(1,6)]))
 for w in set(re.findall(r"\w+",src)):
     if re.search('[а-яё]',w,re.I) and re.search('[a-z]',w,re.I): warn.append('aralash alifbo: '+w)
 # ---------- trenajyor ----------
@@ -254,14 +264,13 @@ def okform(w,f,c,num):
     t=bare(f).lower().replace('ё','е'); return any(x.word.replace('ё','е')==t and x.tag.number==num and CASE.get(x.tag.case)==c for p in morph.parse(w)[:3] if p.tag.POS=='NOUN' for x in p.lexeme)
 SKIP={'год','родители','овощи','наличные','деньги','данные','переговоры','внимание','человек','ребёнок','знакомый','выходной','завтрак'}
 seen=set()
-for n in nodes:
-    if n['t']!='v': continue
+for n in [n for n in nodes if n['t']=='v']+packs:
     for w in n['w']:
         b=bare(w['w']).split(' / ')
         for x in b:
             if x in seen or x in SKIP: continue
             seen.add(x)
-            if x in nounT and nounT[x]['sg_gen'] and nounT[x]['gender'] and nounT[x]['pl_only']!='1':
+            if x in nounT and 't' in n and nounT[x]['sg_gen'] and nounT[x]['gender'] and nounT[x]['pl_only']!='1':
                 r=nounT[x]; c=('nom','gen','dat','acc','inst','prep')
                 sg=[f1(r['sg_'+k]) for k in c]; pl=[f1(r['pl_'+k]) for k in c]
                 if (x,'prep') in FIX: sg[5]=acc(FIX[x,'prep'])
@@ -284,22 +293,26 @@ for x,z in(('новый','yangi'),('хороший','yaxshi'),('большой',
 for n in nodes: n.pop('case',None)
 os.makedirs(f'{ROOT}/data',exist_ok=True)
 D=lambda o,f:json.dump(o,open(f'{ROOT}/data/{f}','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
-D(dict(v=1,nodes=nodes,order=order,gloss=gl),'content.json'); D(M,'morph.json'); D(dr,'drill.json')
+D(dict(v=1,nodes=nodes,order=order,gloss=gl),'content.json'); D(packs,'words.json'); D(M,'morph.json'); D(dr,'drill.json')
 if '-v' in sys.argv:
     print('NOANIQ URG\'U',len(amb)); [print(' ',k,'|',ctx[k.split()[0]][:70]) for k in sorted(amb)]
     print('LUG\'ATDA YO\'Q',len(unk)); print(' '.join(sorted(unk)))
+allw={x for g in [n for n in nodes if n['t']=='v']+packs for w in g['w'] for x in bare(w['w']).split(' / ')}
+print('SO\'ZLAR: to\'plam',len(packs),'yozuv',sum(len(p['w']) for p in packs),'jami turli so\'z',len(allw))
 print('OGOHLANTIRISH',len(warn)); [print(' ',w) for w in warn]
 c=collections.Counter(n['t'] for n in nodes); print(dict(c),'jami',len(nodes),'| mashq',sum(len(k['q']) for n in nodes for k in n.get('k',[])),'| so\'z',sum(len(n.get('w',[])) for n in nodes),'| audio',len(clips),'| drill',{k:len(v) for k,v in dr.items()},'| morph',len(M))
 # ---------- audio ----------
 if '--audio' in sys.argv:
     from piper_tts import PiperVoice,SynthesisConfig
     os.makedirs(f'{ROOT}/audio',exist_ok=True); pv=PiperVoice.load(VOICE)
+    part=[int(x) for x in os.environ.get('PART','0/1').split('/')]
     for i,(h,(s,v)) in enumerate(clips.items()):
+        if i%part[1]!=part[0]: continue
         out=f'{ROOT}/audio/{h}.mp3'
         if os.path.exists(out): continue
-        with wave.open('/tmp/a.wav','wb') as w: pv.synthesize_wav(s,w,syn_config=SynthesisConfig(length_scale=1.08))
+        with wave.open(f'/tmp/a{part[0]}.wav','wb') as w: pv.synthesize_wav(s+'.' if v=='w' else s,w,syn_config=SynthesisConfig(length_scale=1.08 if v!='w' else 1.75 if nv(bare(s))<2 else 1.35))   # yakka so'z sekinroq aytiladi
         fl='asetrate=22050*0.87,aresample=22050,atempo=1.11,' if v=='b' else ''
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-af',fl+'loudnorm=I=-18:TP=-2','-ar','22050','-ac','1','-b:a','32k',out],check=True)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'/tmp/a{part[0]}.wav','-af',fl+'loudnorm=I=-18:TP=-2'+(',adelay=60,apad=pad_dur=0.12' if v=='w' else ''),'-ar','22050','-ac','1','-b:a','32k',out],check=True)
     for f in os.listdir(f'{ROOT}/audio'):
         if f[:-4] not in clips: os.remove(f'{ROOT}/audio/{f}')
     print('audio tayyor',len(clips))

@@ -3,7 +3,7 @@ import * as E from './engine.js';
 import * as sp from './speech.js';
 import * as ai from './ai.js';
 import { bare, norm, meets, wordsIn, fillers, align } from './check.js';
-import { run, lessonSteps, reviewSteps, requeue, byTopic, wordSteps, logErr, exs } from './player.js';
+import { run, lessonSteps, reviewSteps, requeue, byTopic, wordSteps, newWordSteps, logErr, exs } from './player.js';
 import { T, table } from './steps.js';
 import { metro } from './map.js';
 import { drillView } from './drill.js';
@@ -36,11 +36,27 @@ function reviewSession(ids, title = 'Takrorlash') {
   run({ title, ln: N(ids[0]).ln, steps: reviewSteps(ids), onStep: requeue, exit: back, onEnd: r => { const b = byTopic(r.res); Object.entries(b).forEach(([i, s]) => { if (A.S.t[i]) E.review(A.G, A.S, i, s, A.day); }); const xp = reward(ids.length * 3 * (.5 + r.score * .6)); return [h('h1', 'Takrorlandi'), h('p.tr', `+${xp} XP`), h('div.rows', Object.entries(b).map(([i, s]) => h('p', bullet(N(i).ln), h('span', N(i).uz), h('b', s >= .8 && A.S.t[i] ? `${Math.round(A.S.t[i].i)} kundan keyin` : 'ertaga yana'))))]; } });
 }
 function wordsSession() {
-  const c = E.dueCards(A.S, A.day).slice(0, 20); if (!c.length) return toast("Hozir takrorlanadigan so'z yo'q.");
-  run({ title: "So'zlar", ln: 'V', steps: wordSteps(c), exit: back, onStep: (x, r, Q, at) => { if (!x.again) E.card(A.S, x.wid, r.score, A.day); if (r.score < .8 && !x.again) Q.splice(Math.min(Q.length, at + 3), 0, { t: 'mean', w: x.w || x.q, pool: x.pool || poolOf(x.wid), again: 1 }); },
-    onEnd: r => { const xp = reward(r.total / 4 * (.6 + r.score * .5)); return [h('h1', `${r.total} ta so'z takrorlandi`), h('p.tr', `Aniqlik ${Math.round(r.score * 100)}%, +${xp} XP`)]; } });
+  const c = shuffle(E.dueCards(A.S, A.day).filter(i => A.WI[i]).slice(0, 30)); if (!c.length) return toast("Hozir takrorlanadigan so'z yo'q.");
+  run({ title: "So'zlar", ln: 'V', keep: true, steps: wordSteps(c), exit: back, onStep: (x, r, Q, at) => { if (!x.again) E.card(A.S, x.wid, r.score, A.day); if (r.score < .8 && !x.again) Q.splice(Math.min(Q.length, at + 3), 0, { t: 'mean', w: x.w || x.q, pool: x.pool || poolOf(x.wid), again: 1 }); },
+    onEnd: r => { const xp = reward(r.total / 6 * (.6 + r.score * .5)), left = E.dueCards(A.S, A.day).length; return [h('h1', `${r.total} ta so'z takrorlandi`), h('p.tr', `Aniqlik ${Math.round(r.score * 100)}%, +${xp} XP`), left > 0 && h('button.btn', { type: 'button', onclick: () => { r.close(); wordsSession(); } }, `Yana ${left} ta qoldi, davom etish`)]; } });
 }
-const poolOf = wid => A.G.nodes.find(n => n.t === 'v' && n.w.some(w => w.id === wid)).w;
+export function newWords(n = E.newQuota(A.S, A.day)) {
+  const list = E.freshWords(A.S, A.P).slice(0, n || A.S.set.nw); if (!list.length) return toast("Yangi so'z qolmadi.");
+  run({ title: "Yangi so'zlar", ln: 'V', keep: true, steps: newWordSteps(list), exit: back, onStep: (x, r, Q, at) => { if (x.add) E.addWord(A.S, x.wid, A.day); requeue(x, r, Q, at); },
+    onEnd: r => { const xp = reward(list.length * .4); return [h('h1', `${list.length} ta yangi so'z`), h('p.tr', `Aniqlik ${Math.round(r.score * 100)}%, +${xp} XP`), h('p', "Ertaga yana so'raladi. Bugun bittasini suhbatda ishlatib ko'ring.")]; } });
+}
+// Bilganlarni chiqarish: 30 tadan guruh, har guruhdan 4 tasi tekshiriladi. 3 tasi to'g'ri bo'lsa, guruh qabul qilinadi.
+export function sweep(pack) {
+  const src = (pack ? pack.w.filter(w => !A.S.w[w.id]) : E.freshWords(A.S, A.P)), groups = []; for (let i = 0; i < src.length && groups.length < 4; i += 30) groups.push(src.slice(i, i + 30));
+  if (!groups.length) return toast("Belgilanmagan so'z qolmadi."); let known = 0, unk = 0, rej = 0;
+  const steps = groups.map((list, gi) => ({ t: 'sweep', list, n: gi + 1, of: groups.length, after: (r, Q, at) => {
+    const yes = list.filter(w => !r.unknown.has(w.id)); unk += r.unknown.size; const T = sample(yes, Math.min(4, yes.length)), G = { left: T.length, bad: [] };
+    Q.splice(at, 0, ...T.map(w => ({ t: 'mean', w, pool: A.WI[w.id][1].w, chk: G, yes })));
+  } }));
+  run({ title: "Bilganlarimni belgilash", ln: 'V', keep: true, steps, exit: () => { back(); }, onStep: (x, r) => { const G = x.chk; if (!G) return; if (r.score < .8) G.bad.push(x.w.id); if (--G.left) return; if (G.bad.length > 1) { rej += x.yes.length; return; } x.yes.forEach((w, i) => { if (!G.bad.includes(w.id)) { E.markKnown(A.S, w.id, A.day, i); known++; } }); unk += G.bad.length; },
+    onEnd: r => { const left = E.freshWords(A.S, A.P).length; return [h('h1', `${known} ta so'z bilganlarga qo'shildi`), h('p', `${unk} ta yangi so'z o'rganishga qoldi.`, rej ? ` ${rej} tasi qabul qilinmadi: tekshiruvda ikkitadan ko'p xato chiqdi.` : ''), h('p.tr', `Belgilanmagan so'zlar: ${left}`), left > 0 && !pack && h('button.btn', { type: 'button', onclick: () => { r.close(); sweep(); } }, 'Yana 120 ta')]; } });
+}
+const poolOf = wid => A.WI[wid][1].w;
 function quiz() {
   const ids = Object.keys(A.S.t).filter(i => N(i) && exs(N(i)).length), last = ids.sort((a, b) => A.S.t[b].l - A.S.t[a].l).slice(0, 14);
   const steps = sample(last, 10).flatMap(i => { const q = shuffle(exs(N(i)))[0]; return N(i).t === 'v' ? { t: 'mean', w: q, pool: N(i).w, id: i } : { t: q.m?.h && Math.random() < .6 ? 'type' : 'choice', q, id: i }; });
@@ -65,16 +81,16 @@ export function diagnostic(first) {
   run({ title: 'Daraja testi', ln: 'S', steps: [one(E.diagNext(A.G, D))], quiet: true, exit: back,
     onStep: (x, r, Q) => { E.diagAnswer(A.G, D, x.id, r.score >= .8); const nx = E.diagNext(A.G, D); if (nx) Q.push(one(nx)); },
     onEnd: r => {
-      const known = E.diagApply(A.G, A.S, D, A.day); A.S.born = A.S.born || A.day; reward(8); const lv = E.levelOf(A.G, A.S), fr = E.pickLessons(A.G, A.S)[0];
-      return [h('h1', `Darajangiz: ${lv}`), h('p.big', `${known.size} ta bekat ochiq holda qabul qilindi`), h('p', "Bu taxmin 30 tagacha savolga asoslangan. Noto'g'ri chiqqan joyi keyingi takrorlarda o'zi tuzatiladi."), h('div.rows', E.LEVELS.map(L => { const a = A.G.nodes.filter(n => n.lv === L && 'gv'.includes(n.t)), k = a.filter(n => A.S.t[n.id]).length; return h('p', h('b', L), h('span.meter', h('i', { style: `width:${k / a.length * 100}%` })), h('b', `${k}/${a.length}`)); })), fr && h('p.tr', `Sizning birinchi bekatingiz: ${N(fr).uz}`)];
+      const known = E.diagApply(A.G, A.S, D, A.day); A.S.born = A.S.born || A.day; const nk = E.knownPacks(A.G, A.S, A.P, A.day); reward(8); const lv = E.levelOf(A.G, A.S), fr = E.pickLessons(A.G, A.S)[0];
+      return [h('h1', `Darajangiz: ${lv}`), h('p.big', `${known.size} ta bekat ochiq holda qabul qilindi`), h('p', "Bu taxmin 30 tagacha savolga asoslangan. Noto'g'ri chiqqan joyi keyingi takrorlarda o'zi tuzatiladi."), h('div.rows', E.LEVELS.map(L => { const a = A.G.nodes.filter(n => n.lv === L && 'gv'.includes(n.t)), k = a.filter(n => A.S.t[n.id]).length; return h('p', h('b', L), h('span.meter', h('i', { style: `width:${k / a.length * 100}%` })), h('b', `${k}/${a.length}`)); })), nk > 0 && h('p', `Sodda so'zlardan ${nk} tasi bilganlarga qo'shildi. Qolganini «Lug'at» bo'limida tez belgilab chiqing.`), fr && h('p.tr', `Sizning birinchi bekatingiz: ${N(fr).uz}`)];
     } });
 }
 // ---------- o'qish va tinglash ----------
 let glossBox;
 function word(w) {
   const k = norm(w), g = A.C.gloss[Object.keys(A.C.gloss).find(x => x.replace(/ё/g, 'е') === k)]; if (!g) return;
-  const v = A.G.nodes.filter(n => n.t === 'v').flatMap(n => n.w).find(x => bare(x.w).split(' / ').includes(bare(g[0])));
-  toast(''); const t = document.querySelector('.toast'); t.replaceChildren(ru(g[0]), ' — ', v ? v.uz : g[1] || "tarjimasi yo'q", !v && g[1] ? h('small', ' (inglizcha)') : '');
+  const v = A.WU.get(bare(g[0]));
+  toast(''); const t = document.querySelector('.toast'); t.replaceChildren(ru(g[0]), ' — ', v || g[1] || "tarjimasi yo'q", !v && g[1] ? h('small', ' (inglizcha)') : '');
 }
 const tappable = r => st(r).split(' ').flatMap(x => [h('span.tw1', { onclick: () => word(x) }, x), ' ']);
 function text(n) {
@@ -172,25 +188,26 @@ const V = {};
 let view = 'home', arg = null;
 export const go = (v, a = null) => { view = v; arg = a; render(); scrollTo(0, 0); };
 const page = (title, ...k) => h('main.page', title && h('h1', title), ...k);
-const TASK = { words: ["So'zlarni takrorlash", 'V'], review: ['Mavzularni takrorlash', 'K'], speak: ['Ovoz chiqarib gapirish', 'S'], quiz: ['Nazorat testi', 'S'] };
-function startTask(t) { if (t.k === 'words') wordsSession(); else if (t.k === 'review') reviewSession(t.ids); else if (t.k === 'lesson') openNode(t.id); else if (t.k === 'speak') speakSession(); else quiz(); }
+const TASK = { words: ["So'zlarni takrorlash", 'V'], new: ["Yangi so'zlar", 'V'], review: ['Mavzularni takrorlash', 'K'], speak: ['Ovoz chiqarib gapirish', 'S'], quiz: ['Nazorat testi', 'S'] };
+function startTask(t) { if (t.k === 'words') wordsSession(); else if (t.k === 'new') newWords(t.n); else if (t.k === 'review') reviewSession(t.ids); else if (t.k === 'lesson') openNode(t.id); else if (t.k === 'speak') speakSession(); else quiz(); }
 V.home = () => {
   const S = A.S, G = A.G;
   if (S.born == null) return welcome();
-  const P = E.plan(G, S, A.day), cur = P.find(t => t.k === 'lesson'), xp = S.xp[A.day] || 0, goal = S.set.goal;
+  const P = E.plan(G, S, A.day, A.P), cur = P.find(t => t.k === 'lesson'), xp = S.xp[A.day] || 0, goal = S.set.goal;
   const n = cur && N(cur.id), line = n ? G.nodes.filter(x => x.ln === n.ln).sort((a, b) => E.LV[a.lv] - E.LV[b.lv] || G.rank[a.id] - G.rank[b.id]) : [], i = line.indexOf(n);
   const done = xp >= goal;
   return h('main.page.home',
     n ? h('section.sign.l' + n.ln, h('div.track', h('span.st.prev', line[i - 1] ? line[i - 1].uz : ''), h('span.st.now', h('i'), ''), h('span.st.next', line[i + 1] ? line[i + 1].uz : 'Oxirgi bekat')), h('p.sl', bullet(n.ln), `${LINE[n.ln][0]} yo'nalishi, ${n.lv}`), h('h1', n.uz), h('p.sr.ru', { lang: 'ru' }, n.ru), h('button.btn.main', { type: 'button', onclick: () => openNode(n.id) }, 'Darsni boshlash')) : h('section.sign.lS', h('h1', E.frontier(G, S).length ? 'Bugun takrorlash kuni' : "Hamma bekatlar o'zlashtirilgan"), h('p.big', E.frontier(G, S).length ? "Takrorlar to'planib qoldi. Avval ularni yopamiz, keyin yangi bekat ochiladi." : 'Endi takrorlash va suhbat bilan darajani ushlab turing.')),
     h('section.route', h('h2', "Bugungi yo'nalish"), h('div.goal', { role: 'img', 'aria-label': `Bugun ${xp} XP, maqsad ${goal}` }, h('span.meter', h('i', { style: `width:${Math.min(100, xp / goal * 100)}%` })), h('b', `${xp} / ${goal} XP`)), done && h('p.tr', "Bugungi maqsad bajarildi. Istasangiz, davom eting."),
-      h('ol.stops', P.map(t => { const m = t.k === 'lesson' ? [N(t.id).uz, N(t.id).ln] : TASK[t.k]; const sub = t.k === 'words' ? `${t.n} ta so'z` : t.k === 'review' ? t.ids.map(x => N(x).uz).join(', ') : t.k === 'lesson' ? `Yangi dars, ${LINE[N(t.id).ln][0].toLowerCase()}` : t.k === 'speak' ? "6 ta gap: avval takrorlab, keyin o'zingiz" : "10 savol, javoblar oxirida ko'rinadi"; return h('li.l' + m[1], h('button', { type: 'button', onclick: () => startTask(t) }, h('span.dot'), h('span.tt', h('b', m[0]), h('small', sub)), h('span.xp', `${t.xp} daq`))); }))),
-    h('section.tips', h('button.row', { type: 'button', onclick: () => go('talk') }, bullet('S'), h('span', h('b', 'Suhbat vaziyatlari'), h('small', "Kafe, telefon, muzokara, intervyu"))), S.err.length > 2 && h('button.row', { type: 'button', onclick: () => fixErrors() }, bullet('K'), h('span', h('b', 'Xatolar ustida ishlash'), h('small', `${S.err.length} ta yozuv`)))));
+      h('ol.stops', P.map(t => { const m = t.k === 'lesson' ? [N(t.id).uz, N(t.id).ln] : TASK[t.k]; const sub = t.k === 'words' ? `${t.n} ta so'z` : t.k === 'new' ? `${t.n} ta, ${E.freshWords(S, A.P)[0] ? A.WI[E.freshWords(S, A.P)[0].id][1].uz.toLowerCase() : ''}` : t.k === 'review' ? t.ids.map(x => N(x).uz).join(', ') : t.k === 'lesson' ? `Yangi dars, ${LINE[N(t.id).ln][0].toLowerCase()}` : t.k === 'speak' ? "6 ta gap: avval takrorlab, keyin o'zingiz" : "10 savol, javoblar oxirida ko'rinadi"; return h('li.l' + m[1], h('button', { type: 'button', onclick: () => startTask(t) }, h('span.dot'), h('span.tt', h('b', m[0]), h('small', sub)), h('span.xp', `${t.xp} daq`))); }))),
+    h('section.tips', h('button.row', { type: 'button', onclick: () => go('words') }, bullet('V'), h('span', h('b', `Lug'at: ${A.NW} ta so'z`), h('small', Object.keys(S.w).length < 60 ? "Bilganlaringizni belgilang, ularni qayta o'rganmaysiz" : `${count(Object.keys(S.w).filter(i => A.WI[i] && E.strong(S.w[i])))} tasini bilasiz`))), h('button.row', { type: 'button', onclick: () => go('talk') }, bullet('S'), h('span', h('b', 'Suhbat vaziyatlari'), h('small', "Kafe, telefon, muzokara, intervyu"))), S.err.length > 2 && h('button.row', { type: 'button', onclick: () => fixErrors() }, bullet('K'), h('span', h('b', 'Xatolar ustida ishlash'), h('small', `${S.err.length} ta yozuv`)))));
 };
 function welcome() {
-  return h('main.page.hello', h('section.sign.lK', h('div.track', h('span.st.prev', "Toshkent"), h('span.st.now', h('i')), h('span.st.next', 'Москва')), h('h1', 'Bekat'), h('p.big', "Rus tili metro xaritasi: 109 ta bekat, 8 ta yo'nalish, A1 dan B2 gacha.")),
+  return h('main.page.hello', h('section.sign.lK', h('div.track', h('span.st.prev', "Toshkent"), h('span.st.now', h('i')), h('span.st.next', 'Москва')), h('h1', 'Bekat'), h('p.big', "Rus tili metro xaritasi: 109 ta bekat, 2300 dan ortiq so'z, A1 dan B2 gacha.")),
     h('section', h('h2', 'Qayerdan chiqasiz?'), h('p', "Daraja testi bilganlaringizni topadi, ularni qayta o'qimaysiz. 15–30 savol, 6 daqiqacha. Bilmasangiz, taxmin qilmay «Bilmayman»ni bosing."), btn('Daraja testini boshlash', () => diagnostic(1), '.main'), btn('Eng boshidan boshlayman', () => { A.S.born = A.day; A.save(); render(); })),
     h('section', h('h2', 'Qanday ishlaydi'), h('ol.how', h('li', "Har bekat — bitta mavzu. Poydevori o'zlashtirilmagan bekat yopiq turadi."), h('li', "O'zlashtirilgan mavzu 1, 3, 6, 15 kundan keyin yana so'raladi. Xato qilsangiz, tezroq qaytadi."), h('li', "Hamma dars, audio va tekshiruv oldindan tayyor. AI faqat erkin suhbatda ishlaydi."))));
 }
+const count = ids => ids.reduce((a, i) => a + A.WI[i][0].w.split(' / ').length, 0);   // fe'l juftligi ikki so'z
 let mapMode = 'map', lineSel = null;
 V.map = () => {
   const sheet = h('div.sheet', { hidden: true }), G = A.G, S = A.S, fr = E.pickLessons(G, S)[0];
@@ -215,9 +232,18 @@ V.rule = () => {
     n.k.map(k => h('section', h('h2', k.n), h('p', rich(k.r)), [...k.e, ...k.q.map(q => ({ r: q.a + q.x + q.b, z: q.z, au: q.au }))].map(e => h('div.ex', audioBtn(e.au), h('div', ru(e.r), h('small', e.z)))))), h('div.acts', btn('Mashq qilish', () => A.S.t[n.id] ? reviewSession([n.id]) : openNode(n.id), '.main')));
 };
 V.words = () => {
-  const S = A.S, q = h('input.ta1', { type: 'search', placeholder: "So'z qidirish: ruscha yoki o'zbekcha", oninput: () => draw() }), out = h('div');
-  const draw = () => { const k = norm(q.value), u = q.value.trim().toLowerCase(); out.replaceChildren(...A.G.nodes.filter(n => n.t === 'v').flatMap(n => { const w = n.w.filter(w => !u || norm(w.w).includes(k) || w.uz.toLowerCase().includes(u)); return w.length ? [h('h2', `${n.uz}, ${n.lv}`), h('div.wl', w.map(w => h('div.ex', audioBtn(w.wa), h('div', ru(w.w), h('small', w.uz)), h('span.str', { title: 'Yodda qolish kuchi' }, S.w[w.id] ? `${Math.round(S.w[w.id].i)} kun` : '')))) ] : []; })); };
-  draw(); return page("Lug'at", q, out);
+  const S = A.S, all = Object.values(A.WI), ks = Object.keys(S.w).filter(i => A.WI[i]), kn = count(ks.filter(i => E.strong(S.w[i]))), lr = count(ks) - kn, left = Math.max(0, A.NW - kn - lr), pk = arg && A.P.find(p => p.id === arg);
+  const row = w => h('div.ex', audioBtn(w.wa), h('div', ru(w.w), h('small', w.uz)), h('span.str', { title: "Keyingi takrorgacha oraliq" }, S.w[w.id] ? (E.strong(S.w[w.id]) ? 'bilaman' : `${Math.round(S.w[w.id].i)} kun`) : ''));
+  if (pk) { const fr = pk.w.filter(w => !S.w[w.id]).length; return page(null, h('button.lnk', { type: 'button', onclick: () => go('words') }, icon('back'), "Hamma to'plamlar"), h('h1', pk.uz), h('p.tr', `${pk.ru}, ${pk.lv}. ${pk.w.length} ta yozuv, ${fr} tasi hali boshlanmagan.`), h('div.acts', fr > 0 && btn("Shu to'plamni o'rganish", () => { S.pack = pk.id; A.save(); newWords(S.set.nw || 15); }, '.main'), fr > 0 && btn('Bilganlarimni belgilash', () => sweep(pk))), h('div.wl', pk.w.map(row))); }
+  const q = h('input.ta1', { type: 'search', placeholder: "So'z qidirish: ruscha yoki o'zbekcha", oninput: () => draw() }), out = h('div');
+  const draw = () => {
+    const u = q.value.trim().toLowerCase(), k = norm(q.value); out.replaceChildren();
+    if (u) { const r = all.filter(([w]) => norm(w.w).includes(k || '\0') || w.uz.toLowerCase().includes(u)).slice(0, 60); add(out, r.length ? [h('div.wl', r.map(([w]) => row(w)))] : [h('p', 'Topilmadi.')]); return; }
+    add(out, E.LEVELS.map(L => [h('h2', L), h('ol.stops.lV.pk', A.P.filter(p => p.lv === L).map(p => { const n = p.w.filter(w => S.w[w.id]).length, s = p.w.filter(w => E.strong(S.w[w.id])).length; return h('li.' + (n === p.w.length ? 'known' : 'open'), h('button', { type: 'button', onclick: () => go('words', p.id) }, h('span.dot'), h('span.tt', h('b', p.uz), h('small', p.ru)), h('span.xp', s ? `${s} / ${p.w.length}` : `${p.w.length}`))); }))]));
+  };
+  draw();
+  return page("Lug'at", h('p.big', `${A.NW} ta so'z. Bilasiz: ${kn}, o'rganyapsiz: ${lr}, boshlanmagan: ${left}.`), h('span.meter.lV.two', h('i', { style: `width:${kn / A.NW * 100}%` }), h('i.lr', { style: `width:${lr / A.NW * 100}%` })),
+    h('div.acts', left > 0 && btn('Bilganlarimni belgilash', () => sweep(), '.main'), left > 0 && btn(`Yangi ${S.set.nw || 15} ta so'z`, () => newWords(S.set.nw || 15))), h('p.tr', "Belgilash tez: 30 ta so'zdan bilmaganlaringizni bosasiz, qolganidan 4 tasini tekshiramiz."), q, out);
 };
 V.errs = () => { const S = A.S; return page('Xatolar daftari', S.err.length ? [h('div.acts', btn('Xatolar ustida ishlash', fixErrors, '.main')), h('div.elist', S.err.slice(0, 80).map(e => h('div.er', h('p', e.w ? h('s.ru', { lang: 'ru' }, e.w) : '', ' ', h('b.ru', { lang: 'ru' }, e.r)), e.s && h('small.ru', { lang: 'ru' }, e.s), e.m && h('small', rich(e.m)), e.n && N(e.n) && h('button.lnk', { type: 'button', onclick: () => N(e.n).t === 'g' ? go('rule', e.n) : openNode(e.n) }, N(e.n).uz))))] : h('p', "Hali xato yo'q. Mashqlardagi va suhbatdagi xatolar shu yerga yig'iladi.")); };
 V.me = () => {
@@ -226,7 +252,7 @@ V.me = () => {
     h('p.big', `Daraja: ${E.levelOf(G, S)}. ${Object.keys(S.t).length} / ${G.nodes.length} bekat. Jami ${E.totalXp(S)} XP.`),
     h('section', h('h2', "Olti ko'nikma"), h('div.skills', Object.keys(SKILLS).map(k => { const s = S.sk[k]; return h('div.sk.l' + SKLINE[k], h('span', SKILLS[k]), h('span.meter', h('i', { style: `width:${s ? s.e * 100 : 0}%` })), h('b', s ? Math.round(s.e * 100) + '%' : '—'), h('small', s ? `${s.n} mashq` : "hali yo'q")); })), h('p.tr', "Foiz — oxirgi mashqlardagi aniqlik.")),
     h('section', h('h2', 'Oxirgi 14 kun'), h('div.bars', days.map(d => { const v = S.xp[d] || 0, dt = new Date((d + .5) * 864e5); return h('div', { title: `${dt.getUTCDate()}.${dt.getUTCMonth() + 1}: ${v} XP` }, h('i' + (v >= S.set.goal ? '.full' : ''), { style: `height:${v / mx * 100}%` }), h('small', dt.getUTCDate())); })), h('p.tr', streak > 1 ? `Ketma-ket ${streak} kun.` : 'XP taxminan daqiqaga teng.')),
-    h('section.menu', [['errs', 'Xatolar daftari', `${S.err.length} ta yozuv`, 'K'], ['rule', 'Grammatika', "54 mavzu, qoidalar va misollar", 'G'], ['words', "Lug'at", `${Object.keys(S.w).length} ta so'z o'rganilmoqda`, 'V'], ['set', 'Sozlamalar', 'AI kaliti, ovoz, zaxira nusxa', 'W']].map(([v, t, s, l]) => h('button.row', { type: 'button', onclick: () => go(v) }, bullet(l), h('span', h('b', t), h('small', s))))));
+    h('section.menu', [['errs', 'Xatolar daftari', `${S.err.length} ta yozuv`, 'K'], ['rule', 'Grammatika', "54 mavzu, qoidalar va misollar", 'G'], ['words', "Lug'at", `${A.NW} ta so'z, ${count(Object.keys(S.w).filter(i => A.WI[i] && E.strong(S.w[i])))} tasini bilasiz`, 'V'], ['set', 'Sozlamalar', 'AI kaliti, ovoz, zaxira nusxa', 'W']].map(([v, t, s, l]) => h('button.row', { type: 'button', onclick: () => go(v) }, bullet(l), h('span', h('b', t), h('small', s))))));
 };
 V.set = () => {
   const S = A.S, s = S.set, sv = () => A.save(), P = () => ai.PROV[s.prov], msg = h('p.tr', { role: 'status' });
@@ -242,7 +268,7 @@ V.set = () => {
   return page('Sozlamalar',
     h('section', h('h2', 'AI suhbat'), h('p.tr', 'Faqat «Erkin suhbat» uchun. Kalit shu brauzerda saqlanadi, GitHub\'ga chiqmaydi va zaxira fayliga yozilmaydi.'), h('div.form', pr, key, btn('Ulash', conn, '.main'), mod), link, msg, h('p.tr', `Shu paytgacha sarflangan: ${S.tok.i} kirish, ${S.tok.o} chiqish tokeni.`)),
     h('section', h('h2', 'Ovoz'), h('div.form', h('label', 'AI suhbatdosh ovozi', vsel)), h('p.tr', sp.canListen ? "Nutqni tanish brauzerning o'z xizmati orqali ishlaydi: Chrome'da ovoz Google'ga, Safari'da Apple'ga yuboriladi." : "Bu brauzer nutqni tanimaydi. Chrome yoki Safari'da oching.")),
-    h('section', h('h2', "Ko'rinish va mashq"), tog('stress', "Urg'u belgilari", "Ruscha so'zlarda urg'uli unlini ko'rsatish"), tog('auto', "To'g'ri javobdan keyin audio", "Gapni avtomatik eshittirish"), h('div.form', h('label', 'Kunlik maqsad', h('select', { onchange: e => { s.goal = +e.target.value; sv(); } }, [15, 30, 45, 60].map(g => h('option', { value: g, selected: g === s.goal }, `${g} XP (taxminan ${g} daqiqa)`)))))),
+    h('section', h('h2', "Ko'rinish va mashq"), tog('stress', "Urg'u belgilari", "Ruscha so'zlarda urg'uli unlini ko'rsatish"), h('div.form', h('label', "Kunlik yangi so'z", h('select', { onchange: e => { s.nw = +e.target.value; sv(); } }, [0, 5, 10, 15, 20, 30].map(g => h('option', { value: g, selected: g === s.nw }, g ? `${g} ta` : "Yangi so'z kerak emas"))))), tog('auto', "To'g'ri javobdan keyin audio", "Gapni avtomatik eshittirish"), h('div.form', h('label', 'Kunlik maqsad', h('select', { onchange: e => { s.goal = +e.target.value; sv(); } }, [15, 30, 45, 60].map(g => h('option', { value: g, selected: g === s.goal }, `${g} XP (taxminan ${g} daqiqa)`)))))),
     h('section', h('h2', 'Natijalar'), h('p.tr', "Natijalar shu qurilmada saqlanadi. Boshqa qurilmaga o'tkazish uchun zaxira faylidan foydalaning."), h('div.acts', btn('Zaxira nusxa olish', () => { const o = { ...S, set: { ...s, key: '' } }, a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' })), download: 'bekat-zaxira.json' }); a.click(); }), btn('Zaxiradan tiklash', () => file.click()), file, btn('Daraja testini qayta topshirish', () => diagnostic())), h('button.lnk.dan', { type: 'button', onclick: e => arm(e.currentTarget) }, "Hammasini o'chirish")),
     h('section', h('h2', 'Manbalar'), h('p.tr', "Urg'u va so'z shakllari: OpenRussian.org (CC BY-SA 4.0), OpenCorpora/pymorphy3. Ovoz: Piper «dmitri» (CC0). Shriftlar: Golos Text, Jost (OFL). Darslar va mashqlar Claude yordamida yozilgan; shubhali joyni o'qituvchidan so'rang.")));
 };
@@ -253,9 +279,10 @@ function render() {
   app.replaceChildren(h('nav.nav', { 'aria-label': 'Asosiy' }, h('span.logo', h('i'), 'Bekat'), NAV.map(([v, t]) => h('button' + (cur === v ? '.on' : ''), { type: 'button', 'aria-current': cur === v ? 'page' : null, onclick: () => go(v) }, h('i'), t))), V[view]());
 }
 async function boot() {
-  try { [A.C, A.M, A.D] = await Promise.all(['content', 'morph', 'drill'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }))); }
+  try { [A.C, A.M, A.D, A.P] = await Promise.all(['content', 'morph', 'drill', 'words'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }))); }
   catch { app.replaceChildren(h('main.page', h('h1', 'Darslar yuklanmadi'), h('p', 'Internetni tekshirib, sahifani yangilang.'), btn('Yangilash', () => location.reload(), '.main'))); return; }
-  A.G = E.graph(A.C.nodes, A.C.order); A.S = load(); A.day = E.dayNo(); A.dev = { E, go, openNode }; render();
+  A.G = E.graph(A.C.nodes, A.C.order);
+  A.WI = {}; A.WU = new Map(); [...A.G.nodes.filter(n => n.t === 'v'), ...A.P].forEach(p => p.w.forEach(w => { A.WI[w.id] = [w, p]; bare(w.w).split(' / ').forEach(x => A.WU.has(x) || A.WU.set(x, w.uz)); })); A.NW = A.WU.size; A.S = load(); A.day = E.dayNo(); A.dev = { E, go, openNode }; render();
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
   document.addEventListener('visibilitychange', () => { if (!document.hidden && E.dayNo() !== A.day && !document.querySelector('.player')) back(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });

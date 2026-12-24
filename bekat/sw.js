@@ -1,6 +1,6 @@
 // Ilova qobig'i: avval tarmoq, bo'lmasa kesh. Audio va shrift: avval kesh. Faqat /bekat/ doirasida ishlaydi.
-const C = 'bekat-1', AU = 'bekat-audio-1';
-const SHELL = ['./', 'css/app.css', ...['app', 'ui', 'engine', 'check', 'speech', 'ai', 'steps', 'player', 'map', 'drill'].map(f => `js/${f}.js`), ...['content', 'morph', 'drill'].map(f => `data/${f}.json`)];
+const C = 'bekat-2', AU = 'bekat-audio-2';
+const SHELL = ['./', 'css/app.css', ...['app', 'ui', 'engine', 'check', 'speech', 'ai', 'steps', 'player', 'map', 'drill'].map(f => `js/${f}.js`), ...['content', 'morph', 'drill', 'words'].map(f => `data/${f}.json`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('bekat-') && x !== C && x !== AU).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {

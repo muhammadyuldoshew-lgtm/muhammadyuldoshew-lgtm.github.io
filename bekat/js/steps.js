@@ -92,6 +92,11 @@ export const T = {
     return h('div', ask(rev ? 'Ruschasi qaysi?' : "Ma'nosi qaysi?"), aud ? audioBtn(w.wa, { slow: true, big: true }) : h('p.wbig', rev ? w.uz : ru(w.w), !rev && audioBtn(w.wa)),
       h('div.ops', ops.map((o, i) => h('button.op', { type: 'button', 'data-k': i + 1, onclick: e => pick(o, e) }, h('kbd', i + 1), rev ? ru(o.w) : o.uz))), dunno && h('button.lnk', { type: 'button', onclick: () => done({ score: 0, skip: 1 }) }, 'Bilmayman'));
   },
+  // ----- bilganlarni tez chiqarish -----
+  sweep({ list, n, of }, done) {
+    const un = new Set(), go = btn('', () => done({ info: 1, unknown: un }), '.main'), lab = () => go.textContent = un.size ? `${list.length - un.size} tasini bilaman` : 'Hammasini bilaman';
+    lab(); return h('div.sweep', ask("Bilmaydigan so'zlaringizni bosing. Bosganda tarjimasi chiqadi."), h('div.bank', list.map(w => { const z = h('small', { hidden: true }, w.uz), b = h('button.chip.ru', { type: 'button', 'aria-pressed': 'false', onclick: () => { const on = !un.has(w.id); on ? un.add(w.id) : un.delete(w.id); b.classList.toggle('unk', on); b.setAttribute('aria-pressed', on); z.hidden = !on; lab(); } }, h('span', st(w.w)), z); return b; })), go, h('p.tr', `${n}-guruh, jami ${of}. Keyin 4 tasini tekshirib ko'ramiz.`));
+  },
   // ----- matn bo'yicha savol -----
   quest({ x }, done) {
     const ops = shuffle([x.a, ...x.o]);

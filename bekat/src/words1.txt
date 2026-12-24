@@ -1,0 +1,429 @@
+@p.pron|Местоимения и вопросы|Olmoshlar va so'roqlar|A1
+я|men|[Я] живу здесь.|Men shu yerda yashayman.
+ты|sen|Где [ты]?|Qayerdasan?
+он|u (erkak)|[Он] мой брат.|U mening akam.
+она|u (ayol)|[Она] врач.|U shifokor.
+мы|biz|[Мы] готовы.|Biz tayyormiz.
+вы|siz|Как [вы] думаете?|Siz qanday o'ylaysiz?
+они|ular|[Они] уже ушли.|Ular ketib bo'ldi.
+кто|kim|[Кто] там?|Kim u yerda?
+что|nima|[Что] случилось?|Nima bo'ldi?
+где|qayerda|[Где] ваш офис?|Ofisingiz qayerda?
+куда|qayerga|[Куда] вы идёте?|Qayerga ketyapsiz?
+откуда|qayerdan|[Откуда] ты знаешь?|Qayerdan bilasan?
+когда|qachon|[Когда] начало?|Boshlanishi qachon?
+почему|nega|[Почему] вы молчите?|Nega jimsiz?
+зачем|nima uchun|[Зачем] тебе это?|Bu senga nima uchun kerak?
+как|qanday|[Как] это работает?|Bu qanday ishlaydi?
+сколько|qancha|[Сколько] вам лет?|Yoshingiz nechada?
+какой|qanday, qaysi|[Какой] у вас план?|Rejangiz qanday?
+который|qaysi, qaysiki|[Который] час?|Soat necha?
+чей|kimning|[Чей] это телефон?|Bu kimning telefoni?
+этот|bu|[Этот] стул сломан.|Bu stul singan.
+тот|anavi, o'sha|Дайте [тот] журнал.|Anavi jurnalni bering.
+такой|bunday|Мне нужен [такой] же.|Menga xuddi shunday kerak.
+весь|butun|[Весь] город спит.|Butun shahar uxlayapti.
+каждый|har bir|[Каждый] день важен.|Har bir kun muhim.
+сам|o'zi|Он [сам] всё сделал.|Hammasini o'zi qildi.
+никто|hech kim|[Никто] не пришёл.|Hech kim kelmadi.
+ничего|hech narsa|Я [ничего] не вижу.|Hech narsa ko'rmayapman.
+
+@p.num|Числа|Sonlar|A1
+один|bir|У меня [один] вопрос.|Bitta savolim bor.
+два|ikki|Осталось [два] дня.|Ikki kun qoldi.
+три|uch|Мы ждали [три] часа.|Uch soat kutdik.
+четыре|to'rt|В году [четыре] сезона.|Yilda to'rt fasl bor.
+пять|besh|Дайте мне [пять] минут.|Menga besh daqiqa bering.
+шесть|olti|Я встаю в [шесть].|Oltida turaman.
+семь|yetti|В неделе [семь] дней.|Haftada yetti kun bor.
+восемь|sakkiz|Рабочий день — [восемь] часов.|Ish kuni sakkiz soat.
+девять|to'qqiz|Сейчас [девять] утра.|Hozir ertalab to'qqiz.
+десять|o'n|Прошло [десять] лет.|O'n yil o'tdi.
+двадцать|yigirma|Нас [двадцать] человек.|Biz yigirma kishimiz.
+тридцать|o'ttiz|В месяце [тридцать] дней.|Oyda o'ttiz kun bor.
+сорок|qirq|Ему уже [сорок] лет.|U qirq yoshda.
+пятьдесят|ellik|Это стоит [пятьдесят] рублей.|Bu ellik rubl turadi.
+сто|yuz|В зале [сто] мест.|Zalda yuz joy bor.
+двести|ikki yuz|До города [двести] километров.|Shahargacha ikki yuz kilometr.
+пятьсот|besh yuz|Нам нужно [пятьсот] книг.|Bizga besh yuz kitob kerak.
+тысяча|ming|Пришла [тысяча] человек.|Ming kishi keldi.
+миллион|million|Город вырос на [миллион].|Shahar bir millionga o'sdi.
+первый|birinchi|Это мой [первый] день.|Bu mening birinchi kunim.
+второй|ikkinchi|Откройте [второй] файл.|Ikkinchi faylni oching.
+третий|uchinchi|Мы живём на [третьем] этаже.|Uchinchi qavatda yashaymiz.
+последний|oxirgi|Это [последний] шанс.|Bu oxirgi imkoniyat.
+половина|yarim, yarmi|Прошла [половина] урока.|Darsning yarmi o'tdi.
+треть|uchdan bir|Осталась [треть] пути.|Yo'lning uchdan biri qoldi.
+четверть|chorak|Сейчас [четверть] пятого.|Hozir to'rtdan chorak o'tdi.
+пара|juft|Я купил [пару] перчаток.|Bir juft qo'lqop oldim.
+несколько|bir necha|Прошло [несколько] минут.|Bir necha daqiqa o'tdi.
+
+@p.verb1|Главные глаголы 1|Asosiy fe'llar 1|A1
+быть|bo'lmoq|Он хочет [быть] врачом.|U shifokor bo'lmoqchi.
+жить|yashamoq|Мы [живём] в центре.|Biz markazda yashaymiz.
+знать|bilmoq|Я [знаю] этого человека.|Bu odamni taniyman.
+думать / подумать|o'ylamoq|Дайте мне [подумать].|O'ylab olishimga imkon bering.
+хотеть / захотеть|xohlamoq|Дети [хотят] играть.|Bolalar o'ynashni xohlaydi.
+мочь / смочь|qila olmoq|Я не [могу] спать.|Uxlay olmayapman.
+говорить / сказать|gapirmoq, aytmoq|Что он [сказал]?|U nima dedi?
+делать / сделать|qilmoq|Что ты [делаешь]?|Nima qilyapsan?
+работать|ishlamoq|Лифт не [работает].|Lift ishlamayapti.
+видеть / увидеть|ko'rmoq|Я вас [вижу].|Sizni ko'ryapman.
+смотреть / посмотреть|qaramoq, tomosha qilmoq|Мы [смотрим] фильм.|Biz film ko'ryapmiz.
+слушать / послушать|tinglamoq|Он [слушает] музыку.|U musiqa tinglayapti.
+читать / прочитать|o'qimoq|Я [прочитал] ваше письмо.|Xatingizni o'qib chiqdim.
+писать / написать|yozmoq|[Напишите] свой адрес.|Manzilingizni yozing.
+понимать / понять|tushunmoq|Я вас не [понял].|Sizni tushunmadim.
+спрашивать / спросить|so'ramoq|Можно [спросить]?|So'rasam bo'ladimi?
+идти / пойти|bormoq (piyoda)|Нам пора [идти].|Ketish vaqti bo'ldi.
+ехать / поехать|bormoq (transportda)|Мы [едем] на такси.|Taksida ketyapmiz.
+давать / дать|bermoq|[Дайте] мне ручку.|Menga ruchka bering.
+брать / взять|olmoq|Можно [взять] стул?|Stulni olsam bo'ladimi?
+есть / съесть|yemoq|Я не [ем] сладкое.|Shirinlik yemayman.
+пить / выпить|ichmoq|Он [пьёт] воду.|U suv ichyapti.
+спать|uxlamoq|Ребёнок ещё [спит].|Bola hali uxlayapti.
+любить / полюбить|yaxshi ko'rmoq|Она [любит] цветы.|U gullarni yaxshi ko'radi.
+ждать / подождать|kutmoq|Вас [ждут] у входа.|Sizni kiraverishda kutishyapti.
+иметь|ega bo'lmoq|Мы [имеем] большой опыт.|Katta tajribaga egamiz.
+играть / сыграть|o'ynamoq|Дети [играют] во дворе.|Bolalar hovlida o'ynayapti.
+сидеть|o'tirmoq (holat)|Он [сидит] у окна.|U deraza yonida o'tiribdi.
+стоять|turmoq (tik)|Машина [стои'т] у дома.|Mashina uy oldida turibdi.
+лежать|yotmoq (holat)|Ключи [лежат] на полке.|Kalitlar tokchada yotibdi.
+
+@p.fam2|Семья и родственники|Oila va qarindoshlar|A1
+мама|ona, oyi|[Мама] дома.|Oyim uyda.
+папа|dada|[Папа] на работе.|Dadam ishda.
+мать|ona|Его [мать] учительница.|Uning onasi o'qituvchi.
+отец|ota|Мой [отец] родился в Бухаре.|Otam Buxoroda tug'ilgan.
+сын|o'g'il|Их [сын] уже взрослый.|Ularning o'g'li katta bo'lib qolgan.
+дочь|qiz (farzand)|Наша [дочь] любит рисовать.|Qizimiz rasm chizishni yaxshi ko'radi.
+брат|aka, uka|Мой [брат] живёт в Корее.|Akam Koreyada yashaydi.
+сестра|opa, singil|У меня есть [сестра].|Singlim bor.
+дедушка|bobo|[Дедушка] читает газету.|Bobom gazeta o'qiyapti.
+бабушка|buvi|[Бабушка] печёт пирог.|Buvim pirog pishiryapti.
+внук|nevara|У него родился [внук].|U nevarali bo'ldi.
+дядя|amaki, tog'a|Мой [дядя] — водитель.|Amakim haydovchi.
+тётя|xola, amma|[Тётя] приедет летом.|Xolam yozda keladi.
+мужчина|erkak|В дверь вошёл [мужчина].|Eshikdan bir erkak kirdi.
+женщина|ayol|Эта [женщина] — наш директор.|Bu ayol bizning direktorimiz.
+мальчик|o'g'il bola|[Мальчик] бежит к маме.|Bola onasi tomon yuguryapti.
+девочка|qizcha|[Девочка] рисует солнце.|Qizcha quyosh rasmini chizyapti.
+девушка|qiz|Эта [девушка] говорит по-японски.|Bu qiz yaponcha gapiradi.
+парень|yigit|Он хороший [парень].|U yaxshi yigit.
+взрослый|katta yoshli|Билет для [взрослого] дороже.|Kattalar chiptasi qimmatroq.
+свадьба|to'y|Их [свадьба] в субботу.|Ularning to'yi shanbada.
+родственник|qarindosh|К нам приехали [родственники].|Biznikiga qarindoshlar keldi.
+подруга|dugona|Её [подруга] живёт рядом.|Dugonasi yaqinda yashaydi.
+фамилия|familiya|Как ваша [фамилия]?|Familiyangiz nima?
+родиться|tug'ilmoq|Где вы [родились]?|Qayerda tug'ilgansiz?
+жениться|uylanmoq|Он [женился] в прошлом году.|U o'tgan yili uylandi.
+молодой|yosh|Наш учитель совсем [молодой].|O'qituvchimiz juda yosh.
+старый|eski, qari|Это [старый] дом.|Bu eski uy.
+
+@p.day|Дни, месяцы, сезоны|Kunlar, oylar, fasllar|A1
+день|kun|Хорошего [дня]!|Kuningiz xayrli o'tsin!
+ночь|tun|Спокойной [ночи]!|Xayrli tun!
+неделя|hafta|Эта [неделя] трудная.|Bu hafta og'ir.
+месяц|oy|Прошёл целый [месяц].|Butun bir oy o'tdi.
+год|yil|С Новым [годом]!|Yangi yil muborak!
+час|soat (vaqt)|Урок длится [час].|Dars bir soat davom etadi.
+минута|daqiqa|Одну [минуту]!|Bir daqiqa!
+секунда|soniya|Подождите [секунду].|Bir soniya kuting.
+время|vaqt|[Время] летит быстро.|Vaqt tez o'tadi.
+понедельник|dushanba|В [понедельник] экзамен.|Dushanbada imtihon.
+вторник|seshanba|Сегодня [вторник].|Bugun seshanba.
+среда|chorshanba|Встретимся в [среду].|Chorshanba kuni ko'rishamiz.
+четверг|payshanba|До [четверга]!|Payshanbagacha!
+пятница|juma|В [пятницу] я свободен.|Juma kuni bo'shman.
+суббота|shanba|По [субботам] мы дома.|Shanba kunlari uydamiz.
+воскресенье|yakshanba|[Воскресенье] — выходной.|Yakshanba dam olish kuni.
+январь|yanvar|В [январе] холодно.|Yanvarda sovuq.
+февраль|fevral|[Февраль] — короткий месяц.|Fevral qisqa oy.
+март|mart|В [марте] цветут сады.|Martda bog'lar gullaydi.
+апрель|aprel|Это было в [апреле].|Bu aprelda bo'lgandi.
+май|may|В [мае] много праздников.|Mayda bayram ko'p.
+июнь|iyun|Каникулы начнутся в [июне].|Ta'til iyunda boshlanadi.
+июль|iyul|[Июль] — самый жаркий месяц.|Iyul eng issiq oy.
+август|avgust|В [августе] мы отдыхаем.|Avgustda dam olamiz.
+сентябрь|sentabr|Школа начинается в [сентябре].|Maktab sentabrda boshlanadi.
+октябрь|oktabr|В [октябре] уже прохладно.|Oktabrda havo salqin.
+ноябрь|noyabr|Он уехал в [ноябре].|U noyabrda ketdi.
+декабрь|dekabr|Отчёт нужен в [декабре].|Hisobot dekabrda kerak.
+весна|bahor|Пришла [весна].|Bahor keldi.
+лето|yoz|[Лето] будет жарким.|Yoz issiq bo'ladi.
+осень|kuz|Я люблю [осень].|Kuzni yaxshi ko'raman.
+
+@p.house2|Дом и мебель|Uy va mebel|A1
+дом|uy|Это наш новый [дом].|Bu bizning yangi uyimiz.
+дверь|eshik|Закройте [дверь]!|Eshikni yoping!
+стена|devor|На [стене] висит карта.|Devorda xarita osilgan.
+пол|pol|Кошка спит на [полу].|Mushuk polda uxlayapti.
+потолок|shift|Здесь высокий [потолок].|Bu yerda shift baland.
+крыша|tom|[Крыша] нового дома красная.|Yangi uyning tomi qizil.
+этаж|qavat|Лифт идёт на пятый [этаж].|Lift beshinchi qavatga chiqadi.
+лестница|zina|Осторожно, [лестница]!|Ehtiyot bo'ling, zina!
+лифт|lift|[Лифт] не работает.|Lift ishlamayapti.
+стул|stul|Возьмите [стул].|Stul oling.
+кресло|kreslo|Дедушка сидит в [кресле].|Bobo kresloda o'tiribdi.
+кровать|karavot|Книга лежит на [кровати].|Kitob karavotda yotibdi.
+диван|divan|Мы купили [диван].|Divan oldik.
+шкаф|shkaf|Одежда висит в [шкафу].|Kiyim shkafda osilgan.
+полка|tokcha|Поставь книгу на [полку].|Kitobni tokchaga qo'y.
+зеркало|oyna, ko'zgu|Она смотрит в [зеркало].|U ko'zguga qarayapti.
+лампа|chiroq, lampa|На столе горит [лампа].|Stolda chiroq yonib turibdi.
+свет|yorug'lik, chiroq|Выключите [свет].|Chiroqni o'chiring.
+ванная|vannaxona|[Ванная] справа.|Vannaxona o'ng tomonda.
+туалет|hojatxona|Где здесь [туалет]?|Hojatxona qayerda?
+спальня|yotoqxona|В [спальне] тихо.|Yotoqxona tinch.
+коридор|yo'lak|Они ждут в [коридоре].|Ular yo'lakda kutyapti.
+двор|hovli|Во [дворе] растёт дерево.|Hovlida daraxt o'sadi.
+сад|bog'|У бабушки большой [сад].|Buvimning bog'i katta.
+ковёр|gilam|На полу лежит [ковёр].|Polda gilam to'shalgan.
+холодильник|muzlatgich|Молоко в [холодильнике].|Sut muzlatgichda.
+телевизор|televizor|[Телевизор] сломался.|Televizor buzilib qoldi.
+часы|soat (buyum)|Мои [часы] спешат.|Soatim oldinda yuradi.
+полотенце|sochiq|Дайте чистое [полотенце].|Toza sochiq bering.
+мыло|sovun|Мойте руки с [мылом].|Qo'lingizni sovunlab yuving.
+
+@p.food2|Продукты и напитки|Mahsulotlar va ichimliklar|A1
+хлеб|non|Купи свежий [хлеб].|Yangi non ol.
+вода|suv|Мне стакан [воды].|Menga bir stakan suv.
+молоко|sut|Дети пьют [молоко].|Bolalar sut ichadi.
+чай|choy|Хотите [чаю]?|Choy ichasizmi?
+кофе|kofe|Утром я пью [кофе].|Ertalab kofe ichaman.
+сок|sharbat|Это яблочный [сок].|Bu olma sharbati.
+сахар|shakar|Чай без [сахара].|Shakarsiz choy.
+соль|tuz|Передайте [соль].|Tuzni uzatib yuboring.
+масло|yog', moy|Хлеб с [маслом].|Yog'li non.
+сыр|pishloq|Я люблю [сыр].|Pishloqni yaxshi ko'raman.
+яйцо|tuxum|На завтрак варёное [яйцо].|Nonushtaga qaynatilgan tuxum.
+рис|guruch|Для плова нужен [рис].|Palovga guruch kerak.
+курица|tovuq|На обед жареная [курица].|Tushlikka qovurilgan tovuq.
+колбаса|kolbasa|Бутерброд с [колбасой].|Kolbasali buterbrod.
+суп|sho'rva|[Суп] очень горячий.|Sho'rva juda issiq.
+салат|salat|Она режет [салат].|U salat to'g'rayapti.
+картофель|kartoshka|Мясо с [картофелем].|Kartoshkali go'sht.
+морковь|sabzi|Для плова нужна [морковь].|Palovga sabzi kerak.
+лук|piyoz|Он режет [лук].|U piyoz to'g'rayapti.
+помидор|pomidor|Красный [помидор] самый вкусный.|Qizil pomidor eng mazalisi.
+огурец|bodring|Салат из [огурцов].|Bodring salati.
+капуста|karam|Суп из [капусты].|Karam sho'rva.
+яблоко|olma|Съешь [яблоко].|Olma ye.
+груша|nok|Эта [груша] сладкая.|Bu nok shirin.
+виноград|uzum|Осенью созревает [виноград].|Kuzda uzum pishadi.
+апельсин|apelsin|Ребёнок ест [апельсин].|Bola apelsin yeyapti.
+банан|banan|[Бананы] ещё зелёные.|Bananlar hali ko'k.
+арбуз|tarvuz|Мы разрезали [арбуз].|Tarvuzni so'ydik.
+фрукты|meva|На столе свежие [фрукты].|Stolda yangi mevalar.
+конфета|konfet|Дети любят [конфеты].|Bolalar konfetni yaxshi ko'radi.
+торт|tort|Мама испекла [торт].|Oyim tort pishirdi.
+мороженое|muzqaymoq|Летом едят [мороженое].|Yozda muzqaymoq yeyishadi.
+мёд|asal|Чай с [мёдом].|Asalli choy.
+орех|yong'oq|В торте есть [орехи].|Tortda yong'oq bor.
+
+@p.table|За столом|Dasturxon atrofida|A2
+тарелка|likopcha, tarelka|Поставьте [тарелки] на стол.|Tarelkalarni stolga qo'ying.
+чашка|finjon, piyola|Это моя [чашка].|Bu mening piyolam.
+стакан|stakan|[Стакан] упал и разбился.|Stakan tushib sindi.
+ложка|qoshiq|Суп едят [ложкой].|Sho'rva qoshiqda ichiladi.
+вилка|sanchqi|Принесите ещё одну [вилку].|Yana bitta sanchqi keltiring.
+нож|pichoq|Осторожно, [нож] острый.|Ehtiyot bo'ling, pichoq o'tkir.
+бутылка|shisha (idish)|В сумке [бутылка] воды.|Sumkada bir shisha suv bor.
+кусок|bo'lak|Дайте мне [кусок] хлеба.|Menga bir bo'lak non bering.
+вкус|ta'm|Мне нравится этот [вкус].|Menga bu ta'm yoqadi.
+запах|hid|Какой приятный [запах]!|Qanday yoqimli hid!
+рецепт|retsept|Дайте [рецепт] этого супа.|Shu sho'rva retseptini bering.
+блюдо|taom|Это моё любимое [блюдо].|Bu mening sevimli taomim.
+меню|menyu|Можно [меню]?|Menyuni bersangiz?
+ресторан|restoran|Мы идём в [ресторан].|Restoranga boramiz.
+кафе|kafe|Напротив есть [кафе].|Ro'parada kafe bor.
+официант|ofitsiant|[Официант] принёс счёт.|Ofitsiant hisobni keltirdi.
+аппетит|ishtaha|Приятного [аппетита]!|Yoqimli ishtaha!
+завтракать / позавтракать|nonushta qilmoq|Мы [завтракаем] в восемь.|Sakkizda nonushta qilamiz.
+обедать / пообедать|tushlik qilmoq|Вы уже [обедали]?|Tushlik qildingizmi?
+ужинать / поужинать|kechki ovqat yemoq|Вечером мы [ужинаем] вместе.|Kechqurun birga ovqatlanamiz.
+варить / сварить|qaynatmoq, pishirmoq|Она [варит] суп.|U sho'rva pishiryapti.
+жарить / пожарить|qovurmoq|Он [жарит] рыбу.|U baliq qovuryapti.
+резать / порезать|kesmoq, to'g'ramoq|[Порежьте] хлеб.|Nonni to'g'rang.
+мыть / помыть|yuvmoq|Надо [помыть] фрукты.|Mevalarni yuvish kerak.
+наливать / налить|quymoq (suyuqlik)|[Налейте] мне чаю.|Menga choy quying.
+пробовать / попробовать|tatib ko'rmoq, sinab ko'rmoq|[Попробуйте] этот сыр.|Bu pishloqni tatib ko'ring.
+солёный|sho'r|Суп слишком [солёный].|Sho'rva juda sho'r.
+кислый|nordon|Лимон очень [кислый].|Limon juda nordon.
+горький|achchiq (taxir)|Лекарство [горькое].|Dori taxir.
+острый|achchiq, o'tkir|Я не ем [острое].|Achchiq yemayman.
+свежий|yangi (mahsulot)|Это [свежая] рыба?|Bu yangi baliqmi?
+жирный|yog'li|Мясо слишком [жирное].|Go'sht juda yog'li.
+сытый|to'q|Спасибо, я [сыт].|Rahmat, to'qman.
+
+@p.body|Тело человека|Inson tanasi|A1
+тело|tana|У него сильное [тело].|Uning tanasi baquvvat.
+лицо|yuz|У неё доброе [лицо].|Uning yuzi mehribon.
+глаз|ko'z|У ребёнка карие [глаза].|Bolaning ko'zi qo'ng'ir.
+ухо|quloq|У меня болит [ухо].|Qulog'im og'riyapti.
+нос|burun|На морозе [нос] красный.|Sovuqda burun qizaradi.
+рот|og'iz|Откройте [рот].|Og'zingizni oching.
+зуб|tish|У него болит [зуб].|Uning tishi og'riyapti.
+язык|til|Я учу новый [язык].|Yangi til o'rganyapman.
+губа|lab|Она улыбнулась одними [губами].|U faqat labi bilan jilmaydi.
+волосы|soch|У неё длинные [волосы].|Uning sochi uzun.
+шея|bo'yin|Замотай [шею] шарфом.|Bo'yningni sharf bilan o'ra.
+плечо|yelka|Он положил руку на [плечо].|U qo'lini yelkaga qo'ydi.
+рука|qo'l|Поднимите [руку].|Qo'lingizni ko'taring.
+палец|barmoq|Я порезал [палец].|Barmog'imni kesib oldim.
+спина|orqa, bel|Держите [спину] прямо.|Belingizni tik tuting.
+грудь|ko'krak|Боль в [груди].|Ko'krakda og'riq.
+живот|qorin|У сына болит [живот].|O'g'limning qorni og'riyapti.
+сердце|yurak|[Сердце] бьётся быстро.|Yurak tez uryapti.
+нога|oyoq|Он сломал [ногу].|U oyog'ini sindirdi.
+колено|tizza|У бабушки болят [колени].|Buvimning tizzalari og'riydi.
+кожа|teri|У неё светлая [кожа].|Uning terisi oq.
+кровь|qon|Сдайте [кровь] на анализ.|Tahlilga qon topshiring.
+кость|suyak|Рентген показал: [кость] цела.|Rentgen ko'rsatdi: suyak butun.
+мозг|miya|[Мозгу] нужен отдых.|Miyaga dam kerak.
+голос|ovoz|У вас приятный [голос].|Ovozingiz yoqimli.
+рост|bo'y, o'sish|Какой у вас [рост]?|Bo'yingiz qancha?
+вес|vazn|Мой [вес] не меняется.|Vaznim o'zgarmayapti.
+
+@p.adj1|Главные прилагательные|Asosiy sifatlar|A1
+большой|katta|Это [большой] город.|Bu katta shahar.
+маленький|kichkina|У меня [маленькая] сумка.|Sumkam kichkina.
+новый|yangi|Где твой [новый] телефон?|Yangi telefoning qani?
+хороший|yaxshi|Он [хороший] врач.|U yaxshi shifokor.
+плохой|yomon|Сегодня [плохая] погода.|Bugun havo yomon.
+красивый|chiroyli|Какой [красивый] вид!|Qanday chiroyli manzara!
+высокий|baland|Он очень [высокий].|Uning bo'yi juda baland.
+низкий|past|Здесь [низкие] цены.|Bu yerda narxlar past.
+длинный|uzun|Это [длинная] история.|Bu uzun hikoya.
+короткий|qisqa|Зимой дни [короткие].|Qishda kunlar qisqa.
+широкий|keng|Это [широкая] улица.|Bu keng ko'cha.
+узкий|tor|Коридор слишком [узкий].|Yo'lak juda tor.
+тяжёлый|og'ir|Чемодан очень [тяжёлый].|Chamadon juda og'ir.
+лёгкий|yengil, oson|Это [лёгкая] задача.|Bu oson masala.
+горячий|issiq (narsa)|Осторожно, [горячий] чай!|Ehtiyot bo'ling, choy issiq!
+холодный|sovuq|Вода в реке [холодная].|Daryo suvi sovuq.
+тёплый|iliq|Надень [тёплую] куртку.|Issiq kurtka kiy.
+чистый|toza|У нас [чистый] воздух.|Bizda havo toza.
+грязный|iflos|Твои ботинки [грязные].|Botinkang iflos.
+полный|to'la|Автобус [полный].|Avtobus to'la.
+пустой|bo'sh (ichi)|Холодильник [пустой].|Muzlatgich bo'm-bo'sh.
+быстрый|tez|Это [быстрый] поезд.|Bu tez yurar poyezd.
+медленный|sekin|Интернет очень [медленный].|Internet juda sekin.
+громкий|baland (ovoz)|У него [громкий] голос.|Uning ovozi baland.
+тихий|sokin, past (ovoz)|Это [тихий] район.|Bu sokin tuman.
+сильный|kuchli|Он очень [сильный].|U juda kuchli.
+слабый|kuchsiz|Сигнал [слабый].|Signal kuchsiz.
+простой|oddiy|Это [простой] вопрос.|Bu oddiy savol.
+трудный|qiyin|Был [трудный] день.|Qiyin kun bo'ldi.
+дорогой|qimmat, qadrli|Это [дорогой] ресторан.|Bu qimmat restoran.
+открытый|ochiq|Окно [открыто].|Deraza ochiq.
+закрытый|yopiq|Магазин уже [закрыт].|Do'kon yopilgan.
+
+@p.color|Цвета и форма|Ranglar va shakl|A1
+цвет|rang|Какой [цвет] вам нравится?|Sizga qaysi rang yoqadi?
+белый|oq|На нём [белая] рубашка.|Uning egnida oq ko'ylak.
+чёрный|qora|Я ищу [чёрную] сумку.|Qora sumka qidiryapman.
+красный|qizil|Горит [красный] свет.|Qizil chiroq yonyapti.
+синий|ko'k|Подпишите [синей] ручкой.|Ko'k ruchkada imzolang.
+голубой|havorang|Сегодня [голубое] небо.|Bugun osmon havorang.
+зелёный|yashil|Трава уже [зелёная].|O't allaqachon yashil.
+жёлтый|sariq|Осенью листья [жёлтые].|Kuzda barglar sariq.
+серый|kulrang|На улице [серое] небо.|Ko'chada osmon kulrang.
+коричневый|jigarrang|У него [коричневый] портфель.|Uning portfeli jigarrang.
+розовый|pushti|Дочь любит [розовый] цвет.|Qizim pushti rangni yaxshi ko'radi.
+оранжевый|to'q sariq|[Оранжевая] линия метро.|Metroning to'q sariq yo'nalishi.
+светлый|yorug', och|Это [светлая] комната.|Bu yorug' xona.
+тёмный|qorong'i, to'q|Какая [тёмная] улица!|Qanday qorong'i ko'cha!
+яркий|yorqin|Мне нравятся [яркие] цвета.|Menga yorqin ranglar yoqadi.
+круглый|dumaloq|В зале [круглый] стол.|Zalda dumaloq stol bor.
+квадратный|to'rtburchak|Это [квадратная] комната.|Bu to'rtburchak xona.
+форма|shakl, forma|У детей школьная [форма].|Bolalarda maktab formasi bor.
+линия|chiziq|Проведите прямую [линию].|To'g'ri chiziq o'tkazing.
+круг|doira, aylana|Нарисуйте [круг].|Aylana chizing.
+угол|burchak|Стол стои'т в [углу].|Stol burchakda turibdi.
+
+@p.adv1|Частые наречия|Ko'p uchraydigan ravishlar|A1
+здесь|bu yerda|Я живу [здесь].|Men shu yerda yashayman.
+там|u yerda|[Там] никого нет.|U yerda hech kim yo'q.
+сюда|bu yerga|Идите [сюда].|Bu yerga keling.
+туда|u yerga|Не ходите [туда].|U yerga bormang.
+сейчас|hozir|[Сейчас] я занят.|Hozir bandman.
+теперь|endi|[Теперь] всё понятно.|Endi hammasi tushunarli.
+потом|keyin|Сначала обед, [потом] кино.|Avval tushlik, keyin kino.
+сначала|avval|[Сначала] подумай.|Avval o'yla.
+уже|allaqachon|Поезд [уже] ушёл.|Poyezd ketib bo'ldi.
+ещё|hali, yana|Он [ещё] не пришёл.|U hali kelmadi.
+очень|juda|Мне [очень] приятно.|Juda xursandman.
+слишком|haddan tashqari|Это [слишком] дорого.|Bu haddan tashqari qimmat.
+много|ko'p|У нас [много] работы.|Ishimiz ko'p.
+мало|kam|Осталось [мало] времени.|Vaqt kam qoldi.
+немного|ozgina|Я [немного] устал.|Ozgina charchadim.
+хорошо|yaxshi|Вы [хорошо] говорите.|Yaxshi gapirasiz.
+плохо|yomon|Я [плохо] вижу.|Yomon ko'raman.
+быстро|tez|Дети растут [быстро].|Bolalar tez o'sadi.
+медленно|sekin|Говорите [медленно].|Sekin gapiring.
+часто|tez-tez|Мы [часто] гуляем.|Tez-tez sayr qilamiz.
+обычно|odatda|[Обычно] я обедаю дома.|Odatda uyda tushlik qilaman.
+никогда|hech qachon|Он [никогда] не врёт.|U hech qachon yolg'on gapirmaydi.
+рано|erta|Она встаёт [рано].|U erta turadi.
+поздно|kech|Уже [поздно].|Kech bo'ldi.
+скоро|tez orada|[Скоро] каникулы.|Tez orada ta'til.
+вместе|birga|Пойдём [вместе].|Birga boramiz.
+дома|uyda|Вечером я [дома].|Kechqurun uydaman.
+домой|uyga|Пора [домой].|Uyga vaqt bo'ldi.
+почти|deyarli|Работа [почти] готова.|Ish deyarli tayyor.
+только|faqat|Осталась [только] одна книга.|Faqat bitta kitob qoldi.
+тоже|ham|Я [тоже] согласен.|Men ham roziman.
+снова|yana, qaytadan|Он [снова] опоздал.|U yana kechikdi.
+
+@p.prep|Предлоги и союзы|Predloglar va bog'lovchilar|A1
+в|ichida, -da/-ga|Ключ [в] сумке.|Kalit sumkada.
+на|ustida, -da/-ga|Кот сидит [на] столе.|Mushuk stol ustida o'tiribdi.
+с|bilan, -dan|Я приду [с] другом.|Do'stim bilan kelaman.
+из|ichidan, -dan|Он вышел [из] дома.|U uydan chiqdi.
+от|-dan (kimdan)|Это письмо [от] брата.|Bu akamdan xat.
+к|tomon, oldiga|Подойдите [к] доске.|Doskaga yaqinlashing.
+у|oldida, -nikida|Я был [у] врача.|Shifokorda bo'ldim.
+для|uchun|Это подарок [для] вас.|Bu sizga sovg'a.
+без|-siz|Кофе [без] молока.|Sutsiz kofe.
+до|-gacha|Работаем [до] шести.|Oltigacha ishlaymiz.
+после|-dan keyin|Приходите [после] обеда.|Tushlikdan keyin keling.
+под|ostida|Мяч лежит [под] столом.|To'p stol ostida.
+над|tepasida|Лампа висит [над] столом.|Lampa stol tepasida osilgan.
+перед|oldida|Остановитесь [перед] домом.|Uy oldida to'xtang.
+между|orasida|Банк [между] школой и аптекой.|Bank maktab bilan dorixona orasida.
+через|orqali, -dan keyin|Я буду [через] час.|Bir soatdan keyin bo'laman.
+около|yaqinida, taxminan|Я живу [около] метро.|Metro yaqinida yashayman.
+о|haqida|Расскажите [о] себе.|O'zingiz haqingizda gapirib bering.
+и|va|Чай [и] кофе.|Choy va kofe.
+но|lekin|Дорого, [но] красиво.|Qimmat, lekin chiroyli.
+или|yoki|Чай [или] кофе?|Choymi yoki kofe?
+если|agar|Позвоните, [если] опоздаете.|Kechiksangiz, qo'ng'iroq qiling.
+потому что|chunki|Он молчит, [потому что] устал.|U jim, chunki charchagan.
+поэтому|shuning uchun|Дождь, [поэтому] мы дома.|Yomg'ir, shuning uchun uydamiz.
+чтобы|uchun (maqsad)|Я пришёл, [чтобы] помочь.|Yordam berish uchun keldim.
+
+@p.polite|Вежливые слова|Muomala so'zlari|A1
+здравствуйте|assalomu alaykum|[Здравствуйте], проходите!|Assalomu alaykum, kiring!
+привет|salom|[Привет], как дела?|Salom, ishlar qalay?
+до свидания|xayr|[До свидания], коллеги!|Xayr, hamkasblar!
+спасибо|rahmat|[Спасибо] за помощь.|Yordam uchun rahmat.
+пожалуйста|iltimos, marhamat|Садитесь, [пожалуйста].|Marhamat, o'tiring.
+извините|kechirasiz|[Извините] за опоздание.|Kechikkanim uchun uzr.
+простить|kechirmoq|[Простите], я не хотел.|Kechiring, ataylab qilmadim.
+да|ha|[Да], конечно.|Ha, albatta.
+нет|yo'q|[Нет], спасибо.|Yo'q, rahmat.
+конечно|albatta|[Конечно], я помогу.|Albatta, yordam beraman.
+ладно|mayli|[Ладно], пусть будет так.|Mayli, shunday bo'la qolsin.
+добро пожаловать|xush kelibsiz|[Добро пожаловать] в Ташкент!|Toshkentga xush kelibsiz!
+поздравлять / поздравить|tabriklamoq|[Поздравляю] с праздником!|Bayram bilan tabriklayman!
+желать / пожелать|tilamoq|[Желаю] вам здоровья.|Sizga sog'liq tilayman.
+благодарить / поблагодарить|minnatdorlik bildirmoq|[Благодарю] вас за внимание.|E'tiboringiz uchun rahmat.
+приглашать / пригласить|taklif qilmoq (mehmonga)|Мы [приглашаем] вас в гости.|Sizni mehmonga taklif qilamiz.
+знакомиться / познакомиться|tanishmoq|Давайте [познакомимся].|Keling, tanishaylik.
+просить / попросить|iltimos qilmoq|Я [прошу] вас помочь.|Yordam berishingizni so'rayman.
+разрешать / разрешить|ruxsat bermoq|[Разрешите] войти?|Kirishga ruxsat bering?
+улыбаться / улыбнуться|jilmaymoq|Она всегда [улыбается].|U doim jilmayib turadi.
+вежливый|xushmuomala|Какой [вежливый] мальчик!|Qanday odobli bola!
+приятный|yoqimli|Был [приятный] вечер.|Yoqimli oqshom bo'ldi.
+рад|xursand|Я [рад] вас видеть.|Sizni ko'rganimdan xursandman.

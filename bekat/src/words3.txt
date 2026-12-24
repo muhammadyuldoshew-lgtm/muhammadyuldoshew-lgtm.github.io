@@ -1,0 +1,354 @@
+@p.char|Характер человека|Insonning fe'l-atvori|B1
+характер|fe'l-atvor|У него трудный [характер].|Uning fe'li og'ir.
+личность|shaxs|Он интересная [личность].|U qiziq shaxs.
+добрый|mehribon|У бабушки [доброе] сердце.|Buvimning yuragi mehribon.
+злой|jahldor, yovuz|Почему он такой [злой]?|Nega u bunchalik jahldor?
+глупый|ahmoq|Это [глупый] вопрос.|Bu ahmoqona savol.
+смелый|jasur|[Смелый] мальчик спас кота.|Jasur bola mushukni qutqardi.
+скромный|kamtar|Она очень [скромная].|U juda kamtar.
+жадный|ochko'z, xasis|Не будь [жадным].|Xasis bo'lma.
+щедрый|saxiy|Он [щедрый] человек.|U saxiy odam.
+серьёзный|jiddiy|Это [серьёзный] разговор.|Bu jiddiy suhbat.
+строгий|qattiqqo'l|У нас [строгие] правила.|Bizda qat'iy qoidalar.
+надёжный|ishonchli|Нам нужен [надёжный] партнёр.|Bizga ishonchli hamkor kerak.
+уверенный|ishonchi komil|Говорите [уверенным] голосом.|Ishonchli ovozda gapiring.
+трудолюбивый|mehnatsevar|Он [трудолюбивый] сотрудник.|U mehnatsevar xodim.
+самостоятельный|mustaqil|Дочь уже [самостоятельная].|Qizim endi mustaqil.
+ответственный|mas'uliyatli|Нужен [ответственный] человек.|Mas'uliyatli odam kerak.
+осторожный|ehtiyotkor|Будьте [осторожны]!|Ehtiyot bo'ling!
+упрямый|qaysar|Какой ты [упрямый]!|Qanday qaysarsan!
+воспитанный|tarbiyali|Это [воспитанный] ребёнок.|Bu tarbiyali bola.
+справедливый|adolatli|Это [справедливое] решение.|Bu adolatli qaror.
+привычка|odat|Это плохая [привычка].|Bu yomon odat.
+достоинство|afzallik, qadr|Назовите ваши [достоинства].|Yaxshi tomonlaringizni ayting.
+недостаток|kamchilik|У всех есть [недостатки].|Hammada kamchilik bor.
+поведение|xulq|Мне не нравится его [поведение].|Uning xulqi menga yoqmaydi.
+воля|iroda|У неё сильная [воля].|Uning irodasi kuchli.
+доверие|ishonch|[Доверие] легко потерять.|Ishonchni yo'qotish oson.
+уважение|hurmat|Он заслужил [уважение].|U hurmatga sazovor bo'ldi.
+вести себя|o'zini tutmoq|[Ведите себя] тихо.|O'zingizni jim tuting.
+обижать / обидеть|xafa qilmoq|Я не хотел вас [обидеть].|Sizni xafa qilmoqchi emasdim.
+обижаться / обидеться|xafa bo'lmoq|Не [обижайся] на меня.|Mendan xafa bo'lma.
+хвалить / похвалить|maqtamoq|Учитель [похвалил] сына.|O'qituvchi o'g'limni maqtadi.
+ругать / поругать|urishmoq (so'z bilan)|Не [ругайте] ребёнка.|Bolani urishmang.
+врать / соврать|yolg'on gapirmoq|Он никогда не [врёт].|U hech yolg'on gapirmaydi.
+вести|olib bormoq|Она [ведёт] урок.|U dars o'tyapti.
+
+@p.feel2|Чувства: шире|His-tuyg'ular: kengroq|B1
+чувство|his|Это странное [чувство].|Bu g'alati his.
+любовь|sevgi|Это фильм о [любви].|Bu sevgi haqida film.
+счастье|baxt|Желаю вам [счастья].|Sizga baxt tilayman.
+страх|qo'rquv|У неё [страх] высоты.|U balandlikdan qo'rqadi.
+надежда|umid|Есть ещё [надежда].|Hali umid bor.
+горе|qayg'u|У них большое [горе].|Ularning boshiga qayg'u tushdi.
+стыд|uyat|Он покраснел от [стыда].|U uyatdan qizardi.
+скука|zerikish|Дети шумят от [скуки].|Bolalar zerikib shovqin qilyapti.
+удовольствие|zavq, mamnuniyat|Приду с [удовольствием].|Jon deb kelaman.
+настроение|kayfiyat|У меня хорошее [настроение].|Kayfiyatim yaxshi.
+удивление|hayrat|К моему [удивлению], он согласился.|Hayron qolarlisi, u rozi bo'ldi.
+интерес|qiziqish|Она слушала с [интересом].|U qiziqish bilan tingladi.
+счастливый|baxtli|Они [счастливая] семья.|Ular baxtli oila.
+одинокий|yolg'iz|Это [одинокий] старик.|Bu yolg'iz chol.
+довольный|mamnun|Клиент остался [доволен].|Mijoz mamnun bo'ldi.
+странный|g'alati|Какой [странный] звук!|Qanday g'alati tovush!
+страшный|qo'rqinchli|Мне приснился [страшный] сон.|Qo'rqinchli tush ko'rdim.
+ужасный|dahshatli|Какая [ужасная] новость!|Qanday dahshatli xabar!
+прекрасный|ajoyib, go'zal|[Прекрасная] идея!|Ajoyib g'oya!
+замечательный|ajoyib|Он [замечательный] друг.|U ajoyib do'st.
+чувствовать / почувствовать|his qilmoq|Я [чувствую] усталость.|Charchoqni his qilyapman.
+радоваться / обрадоваться|quvonmoq|Дети [радуются] снегу.|Bolalar qordan quvonyapti.
+скучать|sog'inmoq, zerikmoq|Я [скучаю] по дому.|Uyni sog'indim.
+плакать / заплакать|yig'lamoq|Почему ребёнок [плачет]?|Bola nega yig'layapti?
+кричать / крикнуть|baqirmoq|Не [кричите] на меня.|Menga baqirmang.
+жалеть / пожалеть|afsuslanmoq, achinmoq|Я не [жалею] об этом.|Bunga afsuslanmayman.
+ненавидеть|yomon ko'rmoq|Он [ненавидит] ложь.|U yolg'onni yomon ko'radi.
+верить / поверить|ishonmoq|Я вам [верю].|Sizga ishonaman.
+мечтать|orzu qilmoq|Она [мечтает] о море.|U dengizni orzu qiladi.
+мечта|orzu|Это моя [мечта].|Bu mening orzuim.
+испугаться|qo'rqib ketmoq|Ребёнок [испугался] собаки.|Bola itdan qo'rqib ketdi.
+успокаиваться / успокоиться|tinchlanmoq|[Успокойтесь], всё хорошо.|Tinchlaning, hammasi yaxshi.
+переживать|qayg'urmoq|Не [переживай] так.|Bunchalik qayg'urma.
+терпеть|chidamoq|Я не могу это [терпеть].|Bunga chiday olmayman.
+привыкать / привыкнуть|ko'nikmoq|Я уже [привык].|Ko'nikib qoldim.
+
+@p.think|Мышление|Fikrlash|B1
+мысль|fikr|Это хорошая [мысль].|Bu yaxshi fikr.
+идея|g'oya|У меня есть [идея].|Menda bir g'oya bor.
+память|xotira|У неё отличная [память].|Uning xotirasi a'lo.
+ум|aql|У него острый [ум].|Uning aqli o'tkir.
+разум|aql-idrok|[Разум] победил страх.|Aql qo'rquvni yengdi.
+решение|qaror, yechim|Это трудное [решение].|Bu qiyin qaror.
+выбор|tanlov|У нас нет [выбора].|Boshqa ilojimiz yo'q.
+вариант|variant|Есть другой [вариант]?|Boshqa variant bormi?
+факт|fakt|Это известный [факт].|Bu ma'lum fakt.
+правда|haqiqat|Скажите мне [правду].|Menga rostini ayting.
+ложь|yolg'on|Это чистая [ложь].|Bu g'irt yolg'on.
+истина|haqiqat (falsafiy)|Все ищут [истину].|Hamma haqiqatni izlaydi.
+сомнение|shubha|У меня есть [сомнения].|Shubhalarim bor.
+разница|farq|В чём [разница]?|Farqi nimada?
+сравнение|taqqoslash|Это неудачное [сравнение].|Bu o'rinsiz taqqoslash.
+представление|tasavvur|Я не имею [представления].|Tasavvurga ega emasman.
+воображение|xayol|У детей богатое [воображение].|Bolalarning xayoli boy.
+точка зрения|nuqtayi nazar|Это ваша [точка зрения].|Bu sizning nuqtayi nazaringiz.
+понятный|tushunarli|Дайте [понятный] ответ.|Tushunarli javob bering.
+ясный|aniq, ravshan|У нас [ясная] цель.|Maqsadimiz aniq.
+логичный|mantiqiy|Это [логичный] вывод.|Bu mantiqiy xulosa.
+сложный|murakkab|Это [сложная] тема.|Bu murakkab mavzu.
+возможный|ehtimoliy, mumkin|Это [возможный] вариант.|Bu mumkin bo'lgan variant.
+представлять / представить|tasavvur qilmoq, tanishtirmoq|[Представьте] себе!|Tasavvur qiling!
+предполагать / предположить|taxmin qilmoq|Я [предполагаю], что он занят.|Taxminimcha, u band.
+сравнивать / сравнить|solishtirmoq|[Сравните] две цены.|Ikki narxni solishtiring.
+вспоминать / вспомнить|eslamoq|Я не могу [вспомнить] имя.|Ismini eslay olmayapman.
+узнавать / узнать|bilib olmoq, tanimoq|Я [узнал] новость вчера.|Xabarni kecha bildim.
+замечать / заметить|payqamoq|Никто не [заметил] ошибку.|Hech kim xatoni payqamadi.
+догадываться / догадаться|topmoq, fahmlamoq|Я сразу [догадался].|Darrov fahmladim.
+сосредоточиться|diqqatni jamlamoq|Мне трудно [сосредоточиться].|Diqqatni jamlashim qiyin.
+анализировать|tahlil qilmoq|Мы [анализируем] данные.|Ma'lumotlarni tahlil qilyapmiz.
+ошибаться|xato qilmoq|Вы [ошибаетесь].|Xato qilyapsiz.
+зависеть|bog'liq bo'lmoq|Всё [зависит] от вас.|Hammasi sizga bog'liq.
+влиять / повлиять|ta'sir qilmoq|Погода [влияет] на настроение.|Ob-havo kayfiyatga ta'sir qiladi.
+влияние|ta'sir|Это плохое [влияние].|Bu yomon ta'sir.
+
+@p.comm|Общение|Muloqot|B1
+разговор|suhbat|Это был долгий [разговор].|Bu uzoq suhbat bo'ldi.
+беседа|suhbat (rasmiy)|[Беседа] прошла тепло.|Suhbat iliq o'tdi.
+общение|muloqot|Мне не хватает [общения].|Menga muloqot yetishmaydi.
+речь|nutq|Он произнёс [речь].|U nutq so'zladi.
+просьба|iltimos|У меня к вам [просьба].|Sizga iltimosim bor.
+совет|maslahat|Дайте мне [совет].|Menga maslahat bering.
+обещание|va'da|Он выполнил [обещание].|U va'dasini bajardi.
+предложение|taklif, gap|Это интересное [предложение].|Bu qiziq taklif.
+отказ|rad javobi|Мы получили [отказ].|Rad javobini oldik.
+спор|bahs|[Спор] был жарким.|Bahs qizg'in bo'ldi.
+шутка|hazil|Это просто [шутка].|Bu shunchaki hazil.
+новость|yangilik|Какие [новости]?|Nima yangiliklar?
+слух|mish-mish, eshitish|Это только [слухи].|Bu shunchaki mish-mish.
+секрет|sir|Это наш [секрет].|Bu bizning sirimiz.
+тайна|sir (chuqur)|Он хранит [тайну].|U sirni saqlaydi.
+объявление|e'lon|Прочитайте [объявление].|E'lonni o'qing.
+отношение|munosabat|У нас хорошие [отношения].|Munosabatlarimiz yaxshi.
+молчание|sukut|Наступило [молчание].|Sukut cho'kdi.
+разговаривать|suhbatlashmoq|Они [разговаривают] по телефону.|Ular telefonda gaplashyapti.
+поговорить|gaplashib olmoq|Нам нужно [поговорить].|Gaplashib olishimiz kerak.
+общаться|muloqot qilmoq|Мы часто [общаемся].|Tez-tez muloqot qilamiz.
+молчать / замолчать|jim turmoq|Почему вы [молчите]?|Nega jimsiz?
+советовать / посоветовать|maslahat bermoq|Что вы [посоветуете]?|Nima maslahat berasiz?
+обещать / пообещать|va'da bermoq|Он [обещал] прийти.|U kelishga va'da bergan.
+отказываться / отказаться|rad etmoq|Она [отказалась] от денег.|U puldan voz kechdi.
+сообщать / сообщить|xabar bermoq|[Сообщите] нам дату.|Bizga sanani xabar qiling.
+называть / назвать|atamoq, aytmoq|[Назовите] ваше имя.|Ismingizni ayting.
+называться|atalmoq|Как [называется] эта улица?|Bu ko'cha qanday ataladi?
+звать|chaqirmoq|Как вас [зовут]?|Ismingiz nima?
+кивать / кивнуть|bosh irg'amoq|Он молча [кивнул].|U indamay bosh irg'adi.
+повторяться|takrorlanmoq|История [повторяется].|Tarix takrorlanadi.
+возражать / возразить|e'tiroz bildirmoq|Вы не [возражаете]?|E'tirozingiz yo'qmi?
+напоминать / напомнить|eslatmoq|[Напомните] мне завтра.|Menga ertaga eslating.
+предупреждать / предупредить|ogohlantirmoq|Я вас [предупредил].|Sizni ogohlantirdim.
+жаловаться / пожаловаться|shikoyat qilmoq|Соседи [жалуются] на шум.|Qo'shnilar shovqindan shikoyat qilyapti.
+извиняться / извиниться|uzr so'ramoq|Он [извинился] за ошибку.|U xatosi uchun uzr so'radi.
+представляться / представиться|o'zini tanishtirmoq|Позвольте [представиться].|O'zimni tanishtirishga ijozat bering.
+выражать / выразить|ifodalamoq|Он ясно [выражает] мысли.|U fikrini aniq ifodalaydi.
+откровенный|ochiqchasiga|Это [откровенный] разговор.|Bu ochiqchasiga suhbat.
+
+@p.verb3|Действия руками и телом|Qo'l va tana harakatlari|B1
+поднимать / поднять|ko'tarmoq|[Поднимите] коробку.|Qutini ko'taring.
+опускать / опустить|tushirmoq|[Опустите] руки.|Qo'lingizni tushiring.
+тянуть / потянуть|tortmoq|[Тяните] дверь на себя.|Eshikni o'zingizga torting.
+толкать / толкнуть|itarmoq|Не [толкайте] меня!|Meni itarmang!
+вешать / повесить|osmoq|[Повесь] куртку в шкаф.|Kurtkani shkafga os.
+висеть|osilib turmoq|На стене [висят] часы.|Devorda soat osilgan.
+собирать / собрать|yig'moq|Дети [собирают] яблоки.|Bolalar olma yig'yapti.
+прятать / спрятать|yashirmoq|Он [спрятал] подарок.|U sovg'ani yashirdi.
+ловить / поймать|tutmoq|Кот [поймал] мышь.|Mushuk sichqon tutdi.
+рвать / порвать|yirtmoq|Он [порвал] письмо.|U xatni yirtdi.
+бить / ударить|urmoq|Нельзя [бить] животных.|Hayvonlarni urish mumkin emas.
+трогать / тронуть|tegmoq|Не [трогайте] экспонаты!|Eksponatlarga tegmang!
+касаться / коснуться|tegib ketmoq, taalluqli bo'lmoq|Это вас не [касается].|Bu sizga taalluqli emas.
+вставлять / вставить|kiritmoq, qo'ymoq|[Вставьте] карту.|Kartani kiriting.
+нажимать / нажать|bosmoq|[Нажмите] на кнопку.|Tugmani bosing.
+кнопка|tugma|Где красная [кнопка]?|Qizil tugma qayerda?
+чистить / почистить|tozalamoq|Я [чищу] зубы.|Tishimni yuvyapman.
+стирать / постирать|kir yuvmoq|Она [стирает] одежду.|U kir yuvyapti.
+гладить / погладить|dazmollamoq, silamoq|Кто [погладит] рубашку?|Ko'ylakni kim dazmollaydi?
+шить / сшить|tikmoq|Бабушка [сшила] платье.|Buvim ko'ylak tikdi.
+везти|olib bormoq (transportda)|Он [везёт] нас домой.|U bizni uyga olib ketyapti.
+нести|ko'tarib bormoq|Она [несёт] тяжёлую сумку.|U og'ir sumka ko'tarib ketyapti.
+прыгать / прыгнуть|sakramoq|Кошка [прыгнула] на стол.|Mushuk stolga sakradi.
+ползать|emaklamoq|Малыш уже [ползает].|Chaqaloq emaklayapti.
+двигаться|harakatlanmoq|Машины [движутся] медленно.|Mashinalar sekin harakatlanyapti.
+поворачиваться / повернуться|o'girilmoq|Он [повернулся] ко мне.|U menga o'girildi.
+наклоняться / наклониться|egilmoq|[Наклонитесь] вперёд.|Oldinga egiling.
+дышать|nafas olmoq|[Дышите] глубоко.|Chuqur nafas oling.
+просыпаться / проснуться|uyg'onmoq|Я [проснулся] в пять.|Beshda uyg'ondim.
+засыпать / заснуть|uxlab qolmoq|Ребёнок [заснул].|Bola uxlab qoldi.
+умываться / умыться|yuvinmoq|Дети [умываются].|Bolalar yuvinyapti.
+раздеваться / раздеться|yechinmoq|[Раздевайтесь], проходите.|Yechinib, ichkariga kiring.
+торопиться|shoshilmoq|Не [торопитесь].|Shoshilmang.
+движение|harakat|На дороге сильное [движение].|Yo'lda harakat qizg'in.
+шаг|qadam|Сделайте первый [шаг].|Birinchi qadamni qo'ying.
+сила|kuch|У меня нет [сил].|Kuchim qolmadi.
+
+@p.health2|Здоровье: шире|Sog'liq: kengroq|B1
+болезнь|kasallik|Это опасная [болезнь].|Bu xavfli kasallik.
+заболевание|xastalik|Это редкое [заболевание].|Bu kam uchraydigan xastalik.
+лечение|davolash|[Лечение] займёт месяц.|Davolash bir oy davom etadi.
+пациент|bemor|[Пациент] ждёт врача.|Bemor shifokorni kutyapti.
+рана|yara|[Рана] быстро зажила.|Yara tez bitdi.
+кашель|yo'tal|У него сильный [кашель].|U qattiq yo'talyapti.
+насморк|tumov|У меня [насморк].|Tumov bo'lib qoldim.
+грипп|gripp|У сына [грипп].|O'g'lim gripp bo'ldi.
+таблетка|tabletka|Примите одну [таблетку].|Bitta tabletka iching.
+укол|ukol|[Укол] совсем не больно.|Ukol umuman og'rimaydi.
+анализ|tahlil|[Анализ] готов.|Tahlil tayyor.
+операция|operatsiya|[Операция] прошла успешно.|Operatsiya muvaffaqiyatli o'tdi.
+скорая помощь|tez yordam|Вызовите [скорую помощь]!|Tez yordam chaqiring!
+поликлиника|poliklinika|Запишитесь в [поликлинику].|Poliklinikaga yoziling.
+зрение|ko'rish qobiliyati|У меня слабое [зрение].|Ko'zim zaif.
+давление|bosim|У отца высокое [давление].|Otamning bosimi baland.
+сон|uyqu, tush|Мне снился [сон].|Tush ko'rdim.
+усталость|charchoq|Это обычная [усталость].|Bu oddiy charchoq.
+стресс|stress|У неё [стресс] на работе.|Uning ishida stress bor.
+диета|parhez|Он сидит на [диете].|U parhezda.
+вред|zarar|Сигареты приносят [вред].|Sigaret zarar keltiradi.
+польза|foyda|В этом большая [польза].|Buning foydasi katta.
+здоровый|sog'lom|Дети [здоровы].|Bolalar sog'lom.
+больной|kasal|[Больной] ребёнок дома.|Kasal bola uyda.
+вредный|zararli|Курить [вредно].|Chekish zararli.
+слепой|ko'r|Он [слепой] с рождения.|U tug'ma ko'r.
+глухой|kar|Дедушка почти [глухой].|Bobom deyarli eshitmaydi.
+лечить / вылечить|davolamoq|Этот врач [лечит] детей.|Bu shifokor bolalarni davolaydi.
+выздороветь|sog'aymoq|Она уже [выздоровела].|U sog'ayib ketdi.
+принимать / принять|qabul qilmoq|Врач [принимает] до пяти.|Shifokor beshgacha qabul qiladi.
+курить|chekmoq|Здесь нельзя [курить].|Bu yerda chekish mumkin emas.
+худеть / похудеть|ozmoq|Он сильно [похудел].|U ancha ozibdi.
+умирать / умереть|vafot etmoq|Писатель [умер] молодым.|Yozuvchi yosh vafot etgan.
+смерть|o'lim|Это вопрос жизни и [смерти].|Bu hayot-mamot masalasi.
+жизнь|hayot|[Жизнь] продолжается.|Hayot davom etadi.
+беременная|homilador|Уступите место [беременной].|Homilador ayolga joy bering.
+рождение|tug'ilish|Дата [рождения]?|Tug'ilgan sana?
+
+@p.time2|Время: шире|Vaqt: kengroq|B1
+век|asr|Сейчас двадцать первый [век].|Hozir yigirma birinchi asr.
+эпоха|davr, zamon|Началась новая [эпоха].|Yangi davr boshlandi.
+период|davr|Это трудный [период].|Bu qiyin davr.
+прошлое|o'tmish|Забудьте о [прошлом].|O'tmishni unuting.
+будущее|kelajak|Дети — наше [будущее].|Bolalar — kelajagimiz.
+настоящее|hozirgi zamon|Живите в [настоящем].|Bugungi kun bilan yashang.
+начало|boshlanish|Это только [начало].|Bu faqat boshlanishi.
+конец|oxir|В [конце] месяца отчёт.|Oy oxirida hisobot.
+середина|o'rta|Встретимся в [середине] мая.|Mayning o'rtasida uchrashamiz.
+момент|payt|В этот [момент] он вошёл.|Shu payt u kirdi.
+раз|marta|Скажите ещё [раз].|Yana bir marta ayting.
+дата|sana|Уточните [дату].|Sanani aniqlang.
+календарь|kalendar|Отметьте в [календаре].|Kalendarda belgilang.
+следующий|keyingi|На [следующей] неделе.|Kelasi hafta.
+прошлый|o'tgan|В [прошлом] месяце было тепло.|O'tgan oy iliq edi.
+будущий|kelgusi|Это [будущий] директор.|Bu bo'lajak direktor.
+современный|zamonaviy|Это [современное] здание.|Bu zamonaviy bino.
+древний|qadimiy|Самарканд — [древний] город.|Samarqand qadimiy shahar.
+постоянный|doimiy|Это [постоянный] клиент.|Bu doimiy mijoz.
+временный|vaqtinchalik|Это [временная] работа.|Bu vaqtinchalik ish.
+поздний|kechki|Был [поздний] вечер.|Kech oqshom edi.
+ранний|erta|Мы сели на [ранний] поезд.|Ertalabki poyezdga chiqdik.
+однажды|bir kuni|[Однажды] он пришёл ко мне.|Bir kuni u oldimga keldi.
+вдруг|to'satdan|[Вдруг] погас свет.|To'satdan chiroq o'chdi.
+наконец|nihoyat|[Наконец] ты пришёл!|Nihoyat kelding!
+сразу|darhol|Он [сразу] ответил.|U darhol javob berdi.
+недавно|yaqinda|Мы [недавно] переехали.|Yaqinda ko'chdik.
+давно|ancha oldin, anchadan beri|Я [давно] вас знаю.|Sizni anchadan beri bilaman.
+долго|uzoq (vaqt)|Мы [долго] ждали.|Uzoq kutdik.
+пока|hozircha, -guncha|[Пока] всё хорошо.|Hozircha hammasi yaxshi.
+раньше|ilgari|[Раньше] здесь был сад.|Ilgari bu yerda bog' bo'lgan.
+заранее|oldindan|Купите билеты [заранее].|Chiptani oldindan oling.
+вовремя|o'z vaqtida|Вы пришли [вовремя].|O'z vaqtida keldingiz.
+постепенно|asta-sekin|Он [постепенно] привык.|U asta-sekin ko'nikdi.
+навсегда|abadiy|Они уехали [навсегда].|Ular butunlay ketishdi.
+проходить / пройти|o'tmoq|Время [прошло] быстро.|Vaqt tez o'tdi.
+длиться|davom etmoq|Фильм [длится] два часа.|Film ikki soat davom etadi.
+
+@p.adv2|Наречия и частицы: шире|Ravish va yuklamalar: kengroq|B1
+совсем|butunlay, umuman|Я [совсем] забыл.|Butunlay unutibman.
+довольно|ancha, yetarlicha|Это [довольно] трудно.|Bu ancha qiyin.
+достаточно|yetarli|У нас [достаточно] времени.|Vaqtimiz yetarli.
+примерно|taxminan|Нас [примерно] сто.|Biz taxminan yuztamiz.
+точно|aniq|Он [точно] придёт.|U aniq keladi.
+просто|shunchaki|Я [просто] спросил.|Shunchaki so'radim.
+особенно|ayniqsa|Мне [особенно] нравится финал.|Ayniqsa oxiri menga yoqadi.
+вообще|umuman|Я [вообще] не курю.|Umuman chekmayman.
+хотя бы|hech bo'lmasa|Позвони [хотя бы] раз.|Hech bo'lmasa bir marta qo'ng'iroq qil.
+даже|hatto|[Даже] дети это знают.|Buni hatto bolalar ham biladi.
+именно|aynan|[Именно] это я и хотел.|Aynan shuni xohlagandim.
+может быть|balki|[Может быть], завтра.|Balki ertaga.
+наверное|ehtimol|Он, [наверное], спит.|U, ehtimol, uxlayapti.
+обязательно|albatta, shart|[Обязательно] позвоните.|Albatta qo'ng'iroq qiling.
+действительно|haqiqatan|Это [действительно] важно.|Bu haqiqatan muhim.
+случайно|tasodifan|Мы встретились [случайно].|Tasodifan uchrashdik.
+специально|ataylab, maxsus|Я пришёл [специально] к вам.|Ataylab sizning oldingizga keldim.
+легко|osongina|Он [легко] решил задачу.|U masalani osongina yechdi.
+тихо|sekin, jim|Говорите [тихо].|Sekin gapiring.
+иначе|aks holda, boshqacha|Спешите, [иначе] опоздаем.|Shoshiling, aks holda kechikamiz.
+отдельно|alohida|Заверните [отдельно].|Alohida o'rab bering.
+вниз|pastga|Не смотри [вниз].|Pastga qarama.
+вверх|yuqoriga|Лифт едет [вверх].|Lift yuqoriga ketyapti.
+внизу|pastda|Он ждёт [внизу].|U pastda kutyapti.
+вперёд|oldinga|Идите [вперёд].|Oldinga yuring.
+назад|orqaga|Отойдите [назад].|Orqaga chekining.
+внутри|ichkarida|[Внутри] никого нет.|Ichkarida hech kim yo'q.
+снаружи|tashqarida|[Снаружи] холодно.|Tashqarida sovuq.
+везде|hamma joyda|Я искал [везде].|Hamma joydan qidirdim.
+нигде|hech qayerda|Его [нигде] нет.|U hech qayerda yo'q.
+отсюда|bu yerdan|[Отсюда] виден город.|Bu yerdan shahar ko'rinadi.
+вместо|o'rniga|[Вместо] чая возьму кофе.|Choy o'rniga kofe olaman.
+кроме|-dan tashqari|Пришли все, [кроме] Анны.|Annadan tashqari hamma keldi.
+среди|orasida|[Среди] нас есть врач.|Oramizda shifokor bor.
+против|qarshi|Я [против] этого.|Men bunga qarshiman.
+из-за|tufayli (salbiy)|Опоздали [из-за] пробок.|Tirbandlik tufayli kechikdik.
+благодаря|tufayli (ijobiy)|[Благодаря] вам мы успели.|Siz tufayli ulgurdik.
+хотя|garchi|Он пришёл, [хотя] болел.|Kasal bo'lsa ham keldi.
+однако|biroq|Цена низкая, [однако] качество плохое.|Narxi past, biroq sifati yomon.
+
+@p.adj2|Прилагательные: шире|Sifatlar: kengroq|B1
+известный|taniqli, ma'lum|Это [известный] врач.|Bu taniqli shifokor.
+любимый|sevimli|Это моя [любимая] книга.|Bu sevimli kitobim.
+нужный|kerakli|Это [нужная] вещь.|Bu kerakli narsa.
+необходимый|zarur|Возьмите [необходимые] вещи.|Zarur narsalarni oling.
+общий|umumiy|У нас [общая] цель.|Maqsadimiz umumiy.
+разный|har xil, turli|У нас [разные] вкусы.|Didimiz har xil.
+другой|boshqa|Дайте [другую] книгу.|Boshqa kitob bering.
+похожий|o'xshash|Они очень [похожи].|Ular juda o'xshash.
+одинаковый|bir xil|У них [одинаковые] сумки.|Ularning sumkasi bir xil.
+обычный|oddiy, odatiy|Был [обычный] день.|Oddiy kun edi.
+настоящий|haqiqiy|Он [настоящий] друг.|U haqiqiy do'st.
+особый|alohida, maxsus|Это [особый] случай.|Bu alohida holat.
+единственный|yagona|Это [единственный] выход.|Bu yagona yo'l.
+собственный|shaxsiy, o'z|У него [собственный] бизнес.|Uning o'z biznesi bor.
+личный|shaxsiy|Это [личный] вопрос.|Bu shaxsiy savol.
+частный|xususiy|Это [частная] школа.|Bu xususiy maktab.
+государственный|davlatga oid|Это [государственный] банк.|Bu davlat banki.
+международный|xalqaro|Это [международный] конкурс.|Bu xalqaro tanlov.
+иностранный|chet el|Он знает два [иностранных] языка.|U ikki chet tilini biladi.
+национальный|milliy|Плов — [национальное] блюдо.|Palov milliy taom.
+народный|xalq|Это [народная] песня.|Bu xalq qo'shig'i.
+старший|katta (yoshi)|Мой [старший] брат — врач.|Akam shifokor.
+младший|kichik (yoshi)|[Младшая] сестра учится.|Singlim o'qiydi.
+левый|chap|Поднимите [левую] руку.|Chap qo'lingizni ko'taring.
+правый|o'ng|Мой дом на [правой] стороне.|Uyim o'ng tomonda.
+верхний|yuqori|На [верхней] полке книги.|Yuqori tokchada kitoblar.
+нижний|pastki|Он живёт на [нижнем] этаже.|U pastki qavatda yashaydi.
+прямой|to'g'ri|Это [прямая] дорога.|Bu to'g'ri yo'l.
+тонкий|yupqa, ingichka|Лёд ещё [тонкий].|Muz hali yupqa.
+толстый|qalin, semiz|Это [толстая] книга.|Bu qalin kitob.
+мягкий|yumshoq|Хлеб свежий и [мягкий].|Non yangi va yumshoq.
+твёрдый|qattiq|Диван слишком [твёрдый].|Divan juda qattiq.
+крепкий|mustahkam, achchiq (choy)|Я люблю [крепкий] чай.|Achchiq choyni yaxshi ko'raman.
+огромный|ulkan|Это [огромный] завод.|Bu ulkan zavod.
+небольшой|uncha katta emas|Это [небольшая] сумма.|Bu uncha katta summa emas.
+богатый|boy|Он вырос в [богатой] семье.|U boy oilada o'sgan.
+бедный|kambag'al, bechora|[Бедный] кот замёрз.|Bechora mushuk muzlab qoldi.
+живой|tirik, jonli|Рыба ещё [живая].|Baliq hali tirik.
+мёртвый|o'lik|Это [мёртвый] язык.|Bu o'lik til.
+редкий|kam uchraydigan|Это [редкая] книга.|Bu noyob kitob.
+точный|aniq|Мне нужна [точная] цифра.|Menga aniq raqam kerak.
+лишний|ortiqcha|У вас есть [лишний] билет?|Ortiqcha chiptangiz bormi?
+отличный|a'lo|Это [отличный] результат!|Bu a'lo natija!
+новейший|eng yangi|Это [новейшая] модель.|Bu eng yangi model.

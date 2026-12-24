@@ -9,12 +9,12 @@ const SK = { choice: 'gram', type: 'gram', order: 'gram', trans: 'write', dict: 
 export function logErr(e) { const S = A.S; S.err = S.err.filter(x => !(x.r === e.r && x.w === e.w)); S.err.unshift({ d: A.day, ...e }); S.err.length = Math.min(S.err.length, 200); }
 
 // steps: massiv yoki navbat; onEnd({score, right, total, mins}) => natija ekranining bolalari
-export function run({ title, ln = 'K', steps, quiet = false, onStep, onEnd, exit }) {
+export function run({ title, ln = 'K', steps, quiet = false, keep = false, onStep, onEnd, exit }) {
   sp.stop();
   const Q = [...steps], root = h('div.player.l' + ln), body = h('div.pbody', { tabindex: '-1' }), bar = h('div.pbar', { role: 'progressbar', 'aria-label': 'Jarayon' }), foot = h('div.pfoot');
   let at = 0, right = 0, total = 0, t0 = Date.now(), closed = false; const res = [];
   const close = () => { closed = true; sp.stop(); removeEventListener('keydown', key); root.remove(); document.body.classList.remove('lock'); exit && exit(); };
-  add(root, [h('header.ptop', h('button.ib', { type: 'button', 'aria-label': 'Yopish', onclick: () => { if (at > 1 && at < Q.length && !root.dataset.ask) { root.dataset.ask = 1; foot.replaceChildren(h('div.fb.ask', h('p', "Chiqsangiz, bu mashg'ulot natijasi saqlanmaydi."), h('button.btn.main', { type: 'button', onclick: () => { delete root.dataset.ask; foot.replaceChildren(); } }, 'Davom etish'), h('button.lnk', { type: 'button', onclick: close }, 'Chiqish'))); } else close(); } }, icon('x')), bar, h('span.ptitle', title)), body, foot]);
+  add(root, [h('header.ptop', h('button.ib', { type: 'button', 'aria-label': 'Yopish', onclick: () => { if (!keep && at > 1 && at < Q.length && !root.dataset.ask) { root.dataset.ask = 1; foot.replaceChildren(h('div.fb.ask', h('p', "Chiqsangiz, bu mashg'ulot natijasi saqlanmaydi."), h('button.btn.main', { type: 'button', onclick: () => { delete root.dataset.ask; foot.replaceChildren(); } }, 'Davom etish'), h('button.lnk', { type: 'button', onclick: close }, 'Chiqish'))); } else close(); } }, icon('x')), bar, h('span.ptitle', title)), body, foot]);
   document.body.append(root); document.body.classList.add('lock');
   const drawBar = () => { bar.replaceChildren(h('i', { style: `width:${Q.length > 1 ? at / Q.length * 100 : 0}%` }), h('b', { style: `left:${at / Q.length * 100}%` })); bar.setAttribute('aria-valuenow', Math.round(at / Q.length * 100)); };
   function next() {
@@ -23,7 +23,7 @@ export function run({ title, ln = 'K', steps, quiet = false, onStep, onEnd, exit
     const x = A.cur = Q[at++]; let fin = false; const t1 = Date.now();
     const el = T[x.t](x, r => {
       if (fin || closed) return; fin = true;
-      if (r.info) return next();
+      if (r.info) { x.after && x.after(r, Q, at); A.save(); return next(); }
       const ok = r.score >= .8; r.ms = Date.now() - t1;
       if (!x.again) { total++; right += r.score; res.push({ x, r }); E.skill(A.S, x.sk || SK[x.t], r.score); }
       if (r.score < .8 && !r.skip && x.q && x.t !== 'speak' && x.t !== 'quest') { const q = x.q; logErr({ n: x.id, w: r.given || '', r: bare(q.x), s: bare(q.a + q.x + q.b), z: q.z, m: r.msg || q.y || '', src: x.t }); }
@@ -103,11 +103,20 @@ export function reviewSteps(ids, per = 4) {
   });
   return out;
 }
+// Yangi so'zlar: beshtadan tanishtiriladi, darrov so'raladi, oxirida gap ichida ishlatiladi
+export function newWordSteps(list) {
+  const out = [], P = w => A.WI[w.id][1].w;
+  for (let i = 0; i < list.length; i += 5) {
+    const g = list.slice(i, i + 5); g.forEach(w => out.push({ t: 'card', w }));
+    shuffle(g).forEach((w, j) => out.push({ t: 'mean', w, wid: w.id, pool: P(w), rev: j % 2 === 1, add: 1 }));
+  }
+  const W = shuffle(list); W.slice(0, 4).forEach(w => out.push({ t: 'type', q: vq(w), wid: w.id, sk: 'vocab' })); W.slice(4, 6).forEach(w => out.push({ t: 'dict', q: w, wid: w.id })); W.slice(6, 9).forEach(w => out.push({ t: 'speak', q: w, wid: w.id }));
+  return out;
+}
 export const byTopic = res => { const m = {}; res.forEach(({ x, r }) => { if (x.id) (m[x.id] = m[x.id] || []).push(r.score); }); return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length])); };
 export function wordSteps(cards) {
-  const all = Object.fromEntries(A.G.nodes.filter(n => n.t === 'v').flatMap(n => n.w.map(w => [w.id, [w, n]])));
-  return cards.filter(c => all[c]).map(c => {
-    const [w, n] = all[c], i = A.S.w[c].i, base = { w, wid: c, pool: n.w };
+  return cards.filter(c => A.WI[c]).map(c => {
+    const [w, n] = A.WI[c], i = A.S.w[c].i, base = { w, wid: c, pool: n.w };
     if (i < 3) return { t: 'mean', ...base, rev: Math.random() < .4 };
     if (i < 8) return Math.random() < .35 ? { t: 'mean', ...base, aud: true, sk: 'listen' } : { t: 'mean', ...base, rev: true };
     return { t: 'type', wid: c, sk: 'vocab', q: vq(w) };
