@@ -1,6 +1,6 @@
-const C='odatlar-v65';const F=["./", "index.html", "tajvid/worker.js", "manifest-burgundy.webmanifest", "manifest-glacier.webmanifest", "manifest-pink.webmanifest", "icons/icon-burgundy-180.png", "icons/icon-burgundy-192.png", "icons/icon-burgundy-512.png", "icons/icon-glacier-180.png", "icons/icon-glacier-192.png", "icons/icon-glacier-512.png", "icons/icon-pink-180.png", "icons/icon-pink-192.png", "icons/icon-pink-512.png"];
+const C='odatlar-v66';const F=["./", "index.html", "tajvid/worker.js", "manifest-burgundy.webmanifest", "manifest-glacier.webmanifest", "manifest-pink.webmanifest", "icons/icon-burgundy-180.png", "icons/icon-burgundy-192.png", "icons/icon-burgundy-512.png", "icons/icon-glacier-180.png", "icons/icon-glacier-192.png", "icons/icon-glacier-512.png", "icons/icon-pink-180.png", "icons/icon-pink-192.png", "icons/icon-pink-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('quran')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('odatlar-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const AUD='quran-audio-v1';
 async function audioResp(req,src){let hit=null;try{hit=await (await caches.open(AUD)).match(src)}catch(e){}if(!hit)return fetch(src);
   const blob=await hit.blob(),type=hit.headers.get('content-type')||'audio/mpeg',size=blob.size,rng=req.headers.get('range');
