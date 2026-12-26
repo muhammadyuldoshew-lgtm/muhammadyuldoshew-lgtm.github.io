@@ -1,0 +1,101 @@
+// Gemini Live API bilan to'g'ridan-to'g'ri ovozli suhbat.
+// Kalit shu brauzerdan olinadi va faqat Google'ga yuboriladi; sahifa kodida kalit yo'q.
+const BANK = {
+  1: [["Ayting: «молоко». Urg'u qayerda?", "молоко́, oxirgi o"], ["«за́мок» va «замо́к» farqi nima?", "qal'a / qulf"], ["«мука́» va «му́ка» farqi nima?", "un / azob"], ["«хлеб» so'zini to'g'ri ayting", "xlep"], ["«друг» so'zini to'g'ri ayting", "druk"], ["«год» so'zini to'g'ri ayting", "got"], ["«его» so'zini to'g'ri ayting", "yivo"], ["«сегодня» so'zini to'g'ri ayting", "sivodnya"], ["«что» so'zini to'g'ri ayting", "shto"], ["«в школе» deb ayting", "fshkole"], ["ж, ш dan keyin ы yoziladimi yoki и?", "и"], ["Qaysi unli har doim urg'uli?", "ё"], ["«а» unlisining yumshoq jufti qaysi?", "я"], ["«учиться» so'zini to'g'ri ayting", "uchittsa"]],
+  2: [["Где тетрадь? Он, она или оно?", "она"], ["Где словарь? Он, она или оно?", "он"], ["Где окно?", "вот оно"], ["Мой, моя или моё: имя?", "моё имя"], ["Мой, моя или моё: семья?", "моя семья"], ["Мой, моя или моё: папа?", "мой папа"], ["Чёрный или чёрное кофе?", "чёрный кофе"], ["Время — он, она или оно?", "оно"], ["Какой или какая: день?", "какой день"], ["Какой или какая: ночь?", "какая ночь"], ["Новый, новая или новое: такси?", "новое такси"], ["Большой или большая: площадь?", "большая площадь"], ["Мой или моя: учитель?", "мой учитель"], ["Что такое «семя», а что такое «семья»?", "urug' / oila"]],
+  3: [["Один стол, а много…?", "столы"], ["Одна книга, а много…?", "книги"], ["Один город, а много…?", "города́"], ["Одно окно, а много…?", "о́кна"], ["Один друг, а много…?", "друзья́"], ["Один брат, а много…?", "бра́тья"], ["Один человек, а много…?", "люди"], ["Один ребёнок, а много…?", "дети"], ["Один отец, а много…?", "отцы́"], ["Один день, а много…?", "дни"], ["Одно имя, а много…?", "имена́"], ["Один словарь, а много…?", "словари́"], ["Одно яблоко, а много…?", "я́блоки"], ["Очки, часы, деньги: есть единственное число?", "нет, faqat ko'plik"]],
+};
+const COVER = {
+  1: "letters and sounds: stress (за́мок/замо́к), unstressed о→a, final devoicing, г→v in его/сегодня, что=shto, -ться, spelling after г к х ж ч ш щ",
+  2: "noun gender: он/она/оно, мой/моя/моё, какой/какая/какое, adjective endings in the nominative, nouns in -ь, exceptions папа, кофе, такси, and the -мя nouns such as время, имя",
+  3: "nominative plural: -ы/-и, -а/-я, stressed -а (города́), irregulars (друзья, люди, дети), fleeting vowels, plural-only and singular-only nouns",
+};
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export function prompt({ mode, chapters, lang }) {
+  const L = lang === "uz" ? "Uzbek (as spoken in Tashkent)" : "very simple Russian", per = Math.ceil(12 / chapters.length);
+  const base = `You are a warm, patient Russian tutor in a live voice call with an adult Uzbek speaker who is a beginner in Russian.
+He has studied ONLY: ${chapters.map(c => COVER[c]).join("; ")}. Do not test anything else, and do not use cases, aspect or long sentences.
+Voice rules: speak Russian slowly and clearly with correct stress. Give explanations and instructions in ${L}. At most two or three short sentences per turn, then stop and wait for him. Never read symbols, lists or markdown aloud. If you could not hear him well, ask him to repeat instead of marking it wrong. Be honest: never praise a wrong answer.`;
+  if (mode === "suhbat") return base + `
+Task: a relaxed conversation in simple Russian about his room, his family, his city or the market. Ask one easy question at a time (Что это? Где…? Какой…?). When he makes a mistake in gender, plural or stress, say the correct form, ask him to repeat it once, then continue. Begin by greeting him and asking the first question.`;
+  const qs = chapters.flatMap(c => shuffle(BANK[c]).slice(0, per)).slice(0, 12);
+  return base + `
+Task: an oral exam of exactly 10 questions, one at a time. Choose from this list (question → expected answer); questions may be rephrased slightly, but never reveal the answer before he replies:
+${shuffle(qs).map(q => `- ${q[0]} → ${q[1]}`).join("\n")}
+Say the number of each question. After each reply: say whether it is right; if wrong, give the correct form with a one-sentence reason and have him repeat it once; then ask the next question. After question 10 give the score out of 10 and name the one topic he should review. Begin with a one-sentence greeting and question 1.`;
+}
+
+const API = "generativelanguage.googleapis.com";
+const RANK = ["gemini-live-1", "gemini-4-live", "gemini-3.8-live", "gemini-3.1-flash-live", "gemini-2.5-flash-native-audio"];
+export async function liveModels(key) {
+  let r; try { r = await fetch(`https://${API}/v1beta/models?pageSize=1000`, { headers: { "x-goog-api-key": key } }); } catch { throw new Error("Google xizmatiga ulanib bo'lmadi. Internetni tekshiring."); }
+  if (!r.ok) throw new Error(r.status === 429 ? "Bepul limit tugadi. Birozdan keyin urinib ko'ring." : r.status < 500 ? "Google kalitni qabul qilmadi. Kalitni qayta kiriting." : "Google xizmati hozir javob bermayapti.");
+  const all = (await r.json()).models.filter(m => (m.supportedGenerationMethods || []).includes("bidiGenerateContent")).map(m => m.name.replace("models/", "")).filter(n => !/translate|duplex|thinking|robot/i.test(n));
+  const rank = n => { const i = RANK.findIndex(x => n === x || n.startsWith(x)); return i < 0 ? 99 : i; };
+  const l = all.sort((a, b) => rank(a) - rank(b)); if (!l.length) throw new Error("Bu kalitda jonli ovoz modeli topilmadi."); return l;
+}
+const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
+const setupMsg = (model, sys, flat) => { const g = { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } }; return { setup: { model: "models/" + model, ...(flat ? g : { generationConfig: g }), systemInstruction: { parts: [{ text: sys }] }, inputAudioTranscription: {}, outputAudioTranscription: {}, realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: 800 } } } }; };
+
+function connect(key, model, sys, flat, onMsg, dead) {
+  return new Promise((ok, no) => {
+    const ws = new WebSocket(`wss://${API}/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(key)}`); ws.binaryType = "arraybuffer";
+    let ready = false; const t = setTimeout(() => { ws.close(); no(new Error("timeout")); }, 12000);
+    ws.onopen = () => ws.send(JSON.stringify(setupMsg(model, sys, flat)));
+    ws.onmessage = e => { let m; try { m = JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data)); } catch { return; } if (m.setupComplete && !ready) { ready = true; clearTimeout(t); ok(ws); } else onMsg(m); };
+    ws.onclose = e => { clearTimeout(t); if (ready) dead(e); else no(Object.assign(new Error(e.reason || "yopildi " + e.code), { code: e.code })); };
+  });
+}
+// ctx: foydalanuvchi tugmani bosganda ochilgan AudioContext
+export async function start({ key, ctx, opts, bargeIn, on }) {
+  let ws, stopped = false, mic, node, src, next = 0, playing = new Set(), carry = new Float32Array(0), out = [], outN = 0, muted = false, warned = false;
+  const stop = msg => {
+    if (stopped) return; stopped = true;
+    playing.forEach(s => { try { s.stop(); } catch { } }); playing.clear();
+    try { node && node.disconnect(); src && src.disconnect(); } catch { } mic && mic.getTracks().forEach(t => t.stop());
+    try { ws && ws.close(); } catch { } on.end(msg || "");
+  };
+  const speaking = () => ctx.currentTime < next + .25;
+  const playPcm = d => {
+    const bin = atob(d), n = bin.length >> 1; if (!n) return; const b = ctx.createBuffer(1, n, 24000), f = b.getChannelData(0);
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | bin.charCodeAt(2 * i + 1) << 8; if (v > 32767) v -= 65536; f[i] = v / 32768; }
+    const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); next = Math.max(next, ctx.currentTime + .06); s.start(next); next += b.duration; playing.add(s); s.onended = () => playing.delete(s);
+  };
+  const onMsg = m => {
+    const c = m.serverContent;
+    if (c) {
+      if (c.interrupted) { playing.forEach(s => { try { s.stop(); } catch { } }); playing.clear(); next = 0; }
+      for (const p of c.modelTurn?.parts || []) if (p.inlineData?.data) playPcm(p.inlineData.data);
+      if (c.inputTranscription?.text) on.text("men", c.inputTranscription.text);
+      if (c.outputTranscription?.text) on.text("ai", c.outputTranscription.text);
+      if (c.turnComplete || c.interrupted) on.turn();
+    }
+    if (m.goAway && !warned) { warned = true; on.note("Google bu suhbatni tez orada yakunlaydi (bitta suhbat 15 daqiqagacha). Tugagach, qayta boshlasangiz bo'ladi."); }
+  };
+  try {
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }); }
+    catch (e) { throw new Error(e.name === "NotFoundError" ? "Mikrofon topilmadi." : "Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida shu sayt uchun mikrofonni yoqing."); }
+    await ctx.audioWorklet.addModule("worklet.js");
+    on.state("ulanmoqda"); const sys = prompt(opts), models = (await liveModels(key)).slice(0, 3); let last;
+    const dead = e => stop(e.code === 1000 ? "Suhbat yakunlandi." : /quota|exhaust|limit/i.test(e.reason) ? "Bepul limit tugadi. Birozdan keyin urinib ko'ring." : "Aloqa uzildi. Qayta boshlang.");
+    outer: for (const model of models) for (const flat of [false, true]) {
+      if (stopped) return { stop };
+      try { ws = await connect(key, model, sys, flat, onMsg, dead); on.model(model); break outer; }
+      catch (e) { last = e; if (/quota|exhaust/i.test(e.message)) break; if (e.code !== 1007) break; }
+    }
+    if (!ws) throw new Error(/quota|exhaust|limit/i.test(last?.message) ? "Bepul limit tugadi. Birozdan keyin urinib ko'ring." : `Ovozli modelga ulanib bo'lmadi: ${String(last?.message || "noma'lum xato").slice(0, 160)}`);
+    if (stopped) { ws.close(); return { stop }; }
+    src = ctx.createMediaStreamSource(mic); node = new AudioWorkletNode(ctx, "mic", { numberOfInputs: 1, numberOfOutputs: 0 }); src.connect(node);
+    const step = ctx.sampleRate / 16000;
+    node.port.onmessage = e => {
+      if (stopped || ws.readyState !== 1) return;
+      const all = new Float32Array(carry.length + e.data.length); all.set(carry); all.set(e.data, carry.length);
+      const quiet = muted || (!bargeIn && speaking()); let i = 0, rms = 0, k = 0;
+      for (; Math.floor((i + 1) * step) <= all.length; i++) { const a = Math.floor(i * step), z = Math.max(a + 1, Math.floor((i + 1) * step)); let s = 0; for (let j = a; j < z; j++) s += all[j]; s /= z - a; rms += s * s; k++; out.push(quiet ? 0 : Math.max(-1, Math.min(1, s))); }
+      carry = all.slice(Math.floor(i * step)); on.level(quiet || !k ? 0 : Math.sqrt(rms / k), speaking());
+      if (out.length >= 1600) { const p = new Int16Array(out.length); out.forEach((v, j) => p[j] = v * 32767); out = []; ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(new Uint8Array(p.buffer)), mimeType: "audio/pcm;rate=16000" } } })); }
+    };
+    ws.send(JSON.stringify({ realtimeInput: { text: "Salom! Boshlaymiz." } })); on.state("jonli");
+  } catch (e) { stop(e.message); }
+  return { stop, mute: v => { muted = v; } };
+}

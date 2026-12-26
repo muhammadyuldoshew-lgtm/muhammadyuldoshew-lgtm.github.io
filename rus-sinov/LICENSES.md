@@ -1,0 +1,3 @@
+- **Ovoz** (`audio/`): Piper dasturi va «dmitri» ovozi bilan oldindan yaratilgan. Ovoz ma'lumotlari CC0.
+- **Shriftlar**: Golos Text va PT Serif (SIL Open Font License), Google Fonts orqali.
+- **Jonli suhbat**: Google Gemini Live API. Kalit repoda yo'q, foydalanuvchi brauzerida saqlanadi.
