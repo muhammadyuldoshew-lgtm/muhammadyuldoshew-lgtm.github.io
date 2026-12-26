@@ -1,0 +1,28 @@
+{
+ "name": "Moliya — Odatlar",
+ "short_name": "Moliya",
+ "id": "/ilova/moliya/",
+ "start_url": "/ilova/moliya/",
+ "scope": "/ilova/moliya/",
+ "display": "standalone",
+ "background_color": "#F5E9EC",
+ "theme_color": "#1F5FBF",
+ "icons": [
+  {
+   "src": "/ilova/i/moliya-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/moliya-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/moliya-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

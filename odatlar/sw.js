@@ -1,4 +1,4 @@
-const C='odatlar-v67';const F=["./", "index.html", "tajvid/worker.js", "manifest-burgundy.webmanifest", "manifest-glacier.webmanifest", "manifest-pink.webmanifest", "icons/icon-burgundy-180.png", "icons/icon-burgundy-192.png", "icons/icon-burgundy-512.png", "icons/icon-glacier-180.png", "icons/icon-glacier-192.png", "icons/icon-glacier-512.png", "icons/icon-pink-180.png", "icons/icon-pink-192.png", "icons/icon-pink-512.png"];
+const C='odatlar-v68';const F=["./", "index.html", "tajvid/worker.js", "manifest-burgundy.webmanifest", "manifest-glacier.webmanifest", "manifest-pink.webmanifest", "icons/icon-burgundy-180.png", "icons/icon-burgundy-192.png", "icons/icon-burgundy-512.png", "icons/icon-glacier-180.png", "icons/icon-glacier-192.png", "icons/icon-glacier-512.png", "icons/icon-pink-180.png", "icons/icon-pink-192.png", "icons/icon-pink-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('odatlar-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const AUD='quran-audio-v1';
@@ -26,11 +26,11 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(_)
       actions:[{action:'stop',title:"⏹ To'xtatish"},{action:'snz',title:'😴 9 daqiqa'}],
       data:{url:self.registration.scope+'?alarm=1',g:d.g,dev:d.d,alarm:1}};
     e.waitUntil(self.registration.showNotification(d.t||'Budilnik',o));return}
-  e.waitUntil(self.registration.showNotification(d.t||'Odatlar',{body:d.b||'',tag:d.g||undefined,renotify:!!d.g,icon:'icons/icon-burgundy-192.png',badge:'icons/icon-burgundy-192.png',data:{url:self.registration.scope}}))});
+  e.waitUntil(self.registration.showNotification(d.t||'Odatlar',{body:d.b||'',tag:d.g||undefined,renotify:!!d.g,icon:'icons/icon-burgundy-192.png',badge:'icons/icon-burgundy-192.png',data:{url:self.registration.scope+(/^[FCIYtn]/.test(d.g||'')?'?n='+encodeURIComponent(d.g):''),n:/^[FCIYtn]/.test(d.g||'')?d.g:''}}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const D=e.notification.data||{};const url=D.url||self.registration.scope;
   if(D.alarm){const snz=e.action==='snz'?9:0;
     const w=Promise.all([ack(D.dev,D.g,snz),closeGroup(D.g)]);
     if(e.action==='stop'||e.action==='snz'){e.waitUntil(w);return}
     e.waitUntil(w.then(()=>openApp(url)));return}
-  e.waitUntil(openApp(url))});
-function openApp(url){return self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if(c.url.startsWith(self.registration.scope)&&'focus' in c)return c.focus()}return self.clients.openWindow(url)})}
+  e.waitUntil(openApp(url,D.n))});
+function openApp(url,n){return self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if(c.url.startsWith(self.registration.scope)&&'focus' in c){if(n)c.postMessage({odn:n});return c.focus()}}return self.clients.openWindow(url)})}

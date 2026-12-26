@@ -1,0 +1,28 @@
+{
+ "name": "Qur’on — Odatlar",
+ "short_name": "Qur’on",
+ "id": "/ilova/quran/",
+ "start_url": "/ilova/quran/",
+ "scope": "/ilova/quran/",
+ "display": "standalone",
+ "background_color": "#F5E9EC",
+ "theme_color": "#0E5A48",
+ "icons": [
+  {
+   "src": "/ilova/i/quran-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/quran-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/quran-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

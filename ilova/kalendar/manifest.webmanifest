@@ -1,0 +1,28 @@
+{
+ "name": "Kalendar — Odatlar",
+ "short_name": "Kalendar",
+ "id": "/ilova/kalendar/",
+ "start_url": "/ilova/kalendar/",
+ "scope": "/ilova/kalendar/",
+ "display": "standalone",
+ "background_color": "#F5E9EC",
+ "theme_color": "#8C1C3A",
+ "icons": [
+  {
+   "src": "/ilova/i/kalendar-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/kalendar-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/kalendar-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

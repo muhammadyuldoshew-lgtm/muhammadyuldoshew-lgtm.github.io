@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Qibla</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Qibla"><meta name="theme-color" content="#1D1D22">
+<link rel="apple-touch-icon" href="/ilova/i/qibla-180.png"><link rel="icon" type="image/png" href="/ilova/i/qibla-192.png">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5E9EC;font:700 16px system-ui,sans-serif;color:#2B1117;text-align:center}@media(prefers-color-scheme:dark){body{background:#160B0E;color:#F6E6EA}}img{width:96px;border-radius:24px;display:block;margin:0 auto 14px}</style></head>
+<body><div><img src="/ilova/i/qibla-180.png" alt=""><span id="t">Qibla</span></div>
+<script>(function(){var K='qibla',N='Qibla',ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+/* iPhone keeps the page address (and its link to your data) only when there is no manifest */
+var head='<base href="/odatlar/"><link rel="apple-touch-icon" href="/ilova/i/'+K+'-180.png"><link rel="icon" type="image/png" href="/ilova/i/'+K+'-192.png">'+(ios?'':'<link rel="manifest" href="/ilova/'+K+'/manifest.webmanifest">')+'<script>window.__SUB={k:"'+K+'",sw:"/ilova/sw.js"}<\/script>';
+function go(h){h=h.replace(/<title>[^<]*<\/title>/,'<title>'+N+'</title>').replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*"/,'$1'+N+'"').replace('<head>','<head>'+head);document.open();document.write(h);document.close()}
+fetch('/odatlar/index.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(go).catch(function(){document.getElementById('t').textContent="Internet yo'q. Ulanib, qayta oching."})})()</script></body></html>

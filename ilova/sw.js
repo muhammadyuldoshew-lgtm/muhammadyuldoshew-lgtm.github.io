@@ -1,0 +1,10 @@
+/* sections of Odatlar opened as separate apps: network first, saved copy when offline */
+const C='ilova-v1';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/odatlar/index.html'].map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('ilova-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+async function audio(req,src){let hit=null;try{hit=await (await caches.open('quran-audio-v1')).match(src)}catch(e){}if(!hit)return fetch(src);const blob=await hit.blob(),type=hit.headers.get('content-type')||'audio/mpeg',size=blob.size,m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');
+  if(!m)return new Response(blob,{status:200,headers:{'Content-Type':type,'Content-Length':String(size),'Accept-Ranges':'bytes'}});let a=m[1]?+m[1]:0,b=m[2]?+m[2]:size-1;if(!m[1]&&m[2]){a=Math.max(0,size-(+m[2]));b=size-1}b=Math.min(b,size-1);if(a>b)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${size}`}});
+  return new Response(blob.slice(a,b+1,type),{status:206,headers:{'Content-Type':type,'Content-Range':`bytes ${a}-${b}/${size}`,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}})}
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||/\/tajvid\/.*\.(wasm|json|txt|bin)$/.test(u.pathname))return;if(u.pathname.endsWith('/__aud')){const s=u.searchParams.get('u');if(s){e.respondWith(audio(r,s));return}}
+  const net=fetch(r,{cache:'no-cache'}).then(x=>{if(x.ok){const c=x.clone();caches.open(C).then(k=>k.put(r,c)).catch(()=>{})}return x});e.waitUntil(net.then(()=>{},()=>{}));
+  e.respondWith(new Promise(ok=>{const old=()=>caches.match(r,{ignoreSearch:true});const t=setTimeout(()=>old().then(x=>x&&ok(x)),2500);net.then(x=>{clearTimeout(t);ok(x)}).catch(()=>{clearTimeout(t);old().then(x=>ok(x||Response.error()))})}))});

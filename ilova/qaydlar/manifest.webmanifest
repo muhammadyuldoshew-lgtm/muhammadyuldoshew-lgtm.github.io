@@ -1,0 +1,28 @@
+{
+ "name": "Qaydlar — Odatlar",
+ "short_name": "Qaydlar",
+ "id": "/ilova/qaydlar/",
+ "start_url": "/ilova/qaydlar/",
+ "scope": "/ilova/qaydlar/",
+ "display": "standalone",
+ "background_color": "#F5E9EC",
+ "theme_color": "#B07A08",
+ "icons": [
+  {
+   "src": "/ilova/i/qaydlar-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/qaydlar-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/qaydlar-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

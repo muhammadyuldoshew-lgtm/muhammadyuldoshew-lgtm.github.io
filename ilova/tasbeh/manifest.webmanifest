@@ -1,0 +1,28 @@
+{
+ "name": "Tasbeh — Odatlar",
+ "short_name": "Tasbeh",
+ "id": "/ilova/tasbeh/",
+ "start_url": "/ilova/tasbeh/",
+ "scope": "/ilova/tasbeh/",
+ "display": "standalone",
+ "background_color": "#F5E9EC",
+ "theme_color": "#7A3E12",
+ "icons": [
+  {
+   "src": "/ilova/i/tasbeh-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/tasbeh-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/tasbeh-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

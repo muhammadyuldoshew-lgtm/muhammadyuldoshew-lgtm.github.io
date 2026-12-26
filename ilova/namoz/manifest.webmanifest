@@ -1,0 +1,28 @@
+{
+ "name": "Namoz — Odatlar",
+ "short_name": "Namoz",
+ "id": "/ilova/namoz/",
+ "start_url": "/ilova/namoz/",
+ "scope": "/ilova/namoz/",
+ "display": "standalone",
+ "background_color": "#F5E9EC",
+ "theme_color": "#0F6E63",
+ "icons": [
+  {
+   "src": "/ilova/i/namoz-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/namoz-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ilova/i/namoz-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
