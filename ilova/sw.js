@@ -1,5 +1,5 @@
 /* sections of Odatlar opened as separate apps: network first, saved copy when offline */
-const C='ilova-v1';
+const C='ilova-v2';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/odatlar/index.html'].map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('ilova-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 async function audio(req,src){let hit=null;try{hit=await (await caches.open('quran-audio-v1')).match(src)}catch(e){}if(!hit)return fetch(src);const blob=await hit.blob(),type=hit.headers.get('content-type')||'audio/mpeg',size=blob.size,m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');
