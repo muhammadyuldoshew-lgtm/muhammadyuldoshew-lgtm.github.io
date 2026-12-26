@@ -1,3 +1,3 @@
-- **Ovoz** (`audio/`): Piper dasturi va «dmitri» ovozi bilan oldindan yaratilgan. Ovoz ma'lumotlari CC0.
+- **Ovoz** (`audio/`): Silero v5_cis_base (MIT), ONNX to'plami github.com/Gandalf-Rus/reader-voices (MIT) bilan oldindan yaratilgan. Ovozlar: ru_alexandr (m), ru_oksana (f).
 - **Shriftlar**: Golos Text va PT Serif (SIL Open Font License), Google Fonts orqali.
 - **Jonli suhbat**: Google Gemini Live API. Kalit repoda yo'q, foydalanuvchi brauzerida saqlanadi.

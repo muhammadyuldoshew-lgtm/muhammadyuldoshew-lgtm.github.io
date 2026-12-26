@@ -27,12 +27,13 @@ header{background:var(--blue);color:#fff;padding-top:22px}header p{color:#e3e9ff
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:12px 16px;color:#fff;text-decoration:none;border-radius:10px 10px 0 0;font-weight:600}nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 @media(max-width:480px){nav{gap:0}nav a{padding:12px 10px;font-size:15.5px}}
+.hd{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin:6px 0 14px}.hd p{margin:0}.vx{display:flex;border:1.5px solid #ffffff80;border-radius:10px;overflow:hidden}.vx button{border:0;background:none;color:#fff;padding:6px 14px;font-size:15.5px}.vx button[aria-pressed=true]{background:#fff;color:#17349a;font-weight:600}.vx button:disabled{opacity:.5}
 main{padding-block:28px 64px}
 .btn{border:0;background:#ffd83d;color:#151a33;border-radius:10px;padding:10px 22px;font-weight:700}.btn.k{background:var(--ink);color:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:7px 15px}.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .say{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}.say svg{width:19px;fill:var(--link)}.say.big{width:76px;height:76px;background:#ffd83d;border:0}.say.big svg{width:32px;fill:#151a33}.say.on{background:var(--hl)}
 </style>
-<header class="band"><div class="in"><h1>1–3-bob: bilimingizni sinang</h1><p>Tovush va urg‘u, otning jinsi, ko‘plik.</p>
+<header class="band"><div class="in"><h1>1–3-bob: bilimingizni sinang</h1><div class="hd"><p>Tovush va urg‘u, otning jinsi, ko‘plik.</p><div class="vx" id="vx" role="group" aria-label="Ovoz"><button data-v="m">Erkak ovozi</button><button data-v="f">Ayol ovozi</button></div></div>
 <nav aria-label="Bo‘limlar"><a href="#test">Test</a><a href="#matnlar">Matnlar</a><a href="#hikoyalar">Hikoyalar</a><a href="#suhbat">AI suhbat</a></nav></div></header>
 <main class="band"><div class="in">
 
@@ -78,6 +79,7 @@ main{padding-block:28px 64px}
 <fieldset><legend>Mavzu</legend><div class="chips" id="lc"></div></fieldset>
 <fieldset><legend>Tushuntirish tili</legend><div class="chips" id="ll"><button data-v="uz">O‘zbekcha</button><button data-v="ru">Sodda ruscha</button></div></fieldset>
 <label><input type="checkbox" id="barge"> Quloqchindaman: AI gapini bo‘lib gapirsam bo‘ladi</label>
+<p style="margin:10px 0 0;font-size:16px;color:#e3e9ff;max-width:none">AI ovozi yuqoridagi «Erkak / Ayol ovozi» tanloviga qarab gapiradi. Bluetooth quloqchin mikrofoni yoqilganda tovush sifati pasayadi, simli quloqchin yoki telefonning o‘zi tiniqroq.</p>
 <div class="go"><button id="mic" aria-label="Suhbatni boshlash"></button><p id="lst" role="status">Boshlash uchun mikrofonni bosing.</p></div></div>
 <div id="log" aria-live="polite"></div>
 <div class="kbox" id="kbox"><b id="kst"></b><p style="font-size:16px;margin:6px 0 12px">Kalit faqat shu brauzerda turadi va faqat Google’ga yuboriladi. Bepul tarifda Google suhbatlardan xizmatini yaxshilash uchun foydalanadi, shuning uchun maxfiy narsalarni aytmang.</p><div id="kform"><input id="key" type="password" autocomplete="off" placeholder="Google AI kaliti" aria-label="Google AI kaliti"><button class="btn k" id="ksave">Saqlash</button></div></div></div>
@@ -86,7 +88,7 @@ main{padding-block:28px 64px}
 <script type="module">
 const $=i=>document.getElementById(i),KEY="rus-sinov:v1",C=await(await fetch("content.json")).json();
 const BOB={1:"1-bob: tovush, urg‘u",2:"2-bob: jins",3:"3-bob: ko‘plik"};
-let st={r:{},ch:0};try{st={...st,...JSON.parse(localStorage.getItem(KEY))}}catch{}
+let st={r:{},ch:0,v:"m"};try{st={...st,...JSON.parse(localStorage.getItem(KEY))}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ru=s=>esc(s).replace(/[А-Яа-яЁё_][А-Яа-яЁё\u0301_ ,.!?—–-]*/g,m=>/[А-Яа-яЁё]/.test(m)?`<span lang="ru">${m}</span>`:m);
@@ -96,11 +98,14 @@ const PLAY=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7v6h4l5 4V3L
 
 /* Ovoz: tayyor yozuvlar. iPhone’da mikrofon bilan to‘qnashmasligi uchun Web Audio ishlatiladi */
 let ctx,cur,tok=0,pack;const buf=new Map();
-const bytes=async k=>{if(window.PACK){pack=pack||fetch(window.PACK).then(r=>r.json());const s=(await pack)[k];return s&&Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer}const r=await fetch(`audio/${k}.mp3`);return r.ok?r.arrayBuffer():null};
+const bytes=async k=>{if(window.PACK){pack=pack||Promise.all(["m","f"].map(v=>fetch(`audio-${v}.json`).then(r=>r.json()).then(j=>[v,j]))).then(Object.fromEntries);const s=(await pack)[k[0]][k.slice(2)];return s&&Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer}const r=await fetch(`audio/${k}.mp3`);return r.ok?r.arrayBuffer():null};
 const audio=()=>{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state!=="running")ctx.resume().catch(()=>{});return ctx};
 const hush=()=>{tok++;try{cur&&cur.stop()}catch{}cur=null;document.querySelectorAll(".on:not(#mic)").forEach(x=>x.classList.remove("on"))};
-const play=async(id,slow)=>{const c=audio(),k=id+(slow?"-s":""),t=tok;let b=buf.get(k);if(!b){const d=await bytes(k);if(!d)return;b=await new Promise((y,n)=>c.decodeAudioData(d,y,n));buf.set(k,b)}
+const play=async(id,slow)=>{const c=audio(),k=st.v+"/"+id+(slow?"-s":""),t=tok;let b=buf.get(k);if(!b){const d=await bytes(k);if(!d)return;b=await new Promise((y,n)=>c.decodeAudioData(d,y,n));buf.set(k,b)}
   if(t!==tok)return;return new Promise(r=>{cur=c.createBufferSource();cur.buffer=b;cur.connect(c.destination);cur.onended=r;cur.start()})};
+
+const vox=()=>$("vx").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.v));vox();
+$("vx").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.v=b.dataset.v;save();vox();hush();document.querySelectorAll("[data-all]").forEach(x=>{x.setAttribute("aria-pressed","false");x.textContent="Tinglash"});play(C.t[0].s[0].a)};
 
 /* Test */
 let run=null;
@@ -157,12 +162,13 @@ const kshow=()=>{const o=own(),b=bekat();$("kst").textContent=o?"Kalit ulangan."
 $("ksave").onclick=()=>{const v=$("key").value.trim();try{v?localStorage.setItem("rus-sinov:key",v):localStorage.removeItem("rus-sinov:key")}catch{}$("key").value="";kshow()};
 let sess=null,busy=false,line=null,wl=null;
 const say=(w,t)=>{if(!line||line.className!==w){line=document.createElement("p");line.className=w;$("log").append(line)}line.textContent+=t;line.scrollIntoView({block:"nearest"})};
-const idle=m=>{sess=null;busy=false;line=null;$("mic").innerHTML=MIC;$("mic").classList.remove("on");$("mic").style.setProperty("--l",0);$("mic").setAttribute("aria-label","Suhbatni boshlash");$("lst").textContent=m||"Suhbat to‘xtatildi.";try{wl&&wl.release()}catch{}wl=null};
+const idle=m=>{$("vx").querySelectorAll("button").forEach(b=>b.disabled=false);sess=null;busy=false;line=null;$("mic").innerHTML=MIC;$("mic").classList.remove("on");$("mic").style.setProperty("--l",0);$("mic").setAttribute("aria-label","Suhbatni boshlash");$("lst").textContent=m||"Suhbat to‘xtatildi.";try{wl&&wl.release()}catch{}wl=null};
 $("mic").onclick=async()=>{if(sess){sess.stop();return}if(busy)return;const key=keyNow();if(!key){$("lst").textContent="Avval pastga Google kalitini qo‘ying.";$("key").focus();return}
   busy=true;hush();const c=audio();$("log").textContent="";$("mic").innerHTML=STOP;$("mic").classList.add("on");$("mic").setAttribute("aria-label","To‘xtatish");$("lst").textContent="Mikrofon ochilmoqda…";let live=false,ended=false;
   try{wl=await navigator.wakeLock?.request("screen")}catch{}
   const{start}=await import("./live.js");
-  const s=await start({key,ctx:c,bargeIn:$("barge").checked,opts:{mode:LV.m,chapters:LV.c?[LV.c]:[1,2,3],lang:LV.l},on:{
+  $("vx").querySelectorAll("button").forEach(b=>b.disabled=true);let spk=c;try{spk=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000});spk.resume().catch(()=>{})}catch{}
+  const s=await start({key,ctx:c,spk,voice:st.v,bargeIn:$("barge").checked,opts:{mode:LV.m,chapters:LV.c?[LV.c]:[1,2,3],lang:LV.l},on:{
     state:x=>{live=x==="jonli";$("lst").textContent=live?"Ulandi. AI hozir gapira boshlaydi.":"Ulanmoqda…"},model:n=>{$("lst").dataset.m=n},text:say,turn:()=>{line=null},note:t=>{$("lst").textContent=t},
     level:(l,ai)=>{if(!live)return;$("mic").style.setProperty("--l",Math.min(1,l*7).toFixed(2));const t=ai?"AI gapiryapti…":"Sizni eshityapman, gapiring.";if($("lst").textContent!==t&&!/15 daqiqa/.test($("lst").textContent))$("lst").textContent=t},end:m=>{ended=true;idle(m)}}});
   if(!ended){sess=s;busy=false}};

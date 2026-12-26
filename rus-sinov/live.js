@@ -15,6 +15,7 @@ export function prompt({ mode, chapters, lang }) {
   const L = lang === "uz" ? "Uzbek (as spoken in Tashkent)" : "very simple Russian", per = Math.ceil(12 / chapters.length);
   const base = `You are a warm, patient Russian tutor in a live voice call with an adult Uzbek speaker who is a beginner in Russian.
 He has studied ONLY: ${chapters.map(c => COVER[c]).join("; ")}. Do not test anything else, and do not use cases, aspect or long sentences.
+Voice: calm, warm and natural, with crisp diction, like a professional audiobook narrator with a standard Moscow accent; never sing-song, whispery or theatrical.
 Voice rules: speak Russian slowly and clearly with correct stress. Give explanations and instructions in ${L}. At most two or three short sentences per turn, then stop and wait for him. Never read symbols, lists or markdown aloud. If you could not hear him well, ask him to repeat instead of marking it wrong. Be honest: never praise a wrong answer.`;
   if (mode === "suhbat") return base + `
 Task: a relaxed conversation in simple Russian about his room, his family, his city or the market. Ask one easy question at a time (Что это? Где…? Какой…?). When he makes a mistake in gender, plural or stress, say the correct form, ask him to repeat it once, then continue. Begin by greeting him and asking the first question.`;
@@ -35,31 +36,33 @@ export async function liveModels(key) {
   const l = all.sort((a, b) => rank(a) - rank(b)); if (!l.length) throw new Error("Bu kalitda jonli ovoz modeli topilmadi."); return l;
 }
 const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
-const setupMsg = (model, sys, flat) => { const g = { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } } }; return { setup: { model: "models/" + model, ...(flat ? g : { generationConfig: g }), systemInstruction: { parts: [{ text: sys }] }, inputAudioTranscription: {}, outputAudioTranscription: {}, realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: 800 } } } }; };
+// Google tavsifida ikkalasi ham "Clear" (tiniq): Iapetus — erkak, Erinome — ayol
+const VOICE = { m: "Iapetus", f: "Erinome" };
+const setupMsg = (model, sys, flat, voice) => { const g = { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE[voice] || VOICE.m } } } }; return { setup: { model: "models/" + model, ...(flat ? g : { generationConfig: g }), systemInstruction: { parts: [{ text: sys }] }, inputAudioTranscription: {}, outputAudioTranscription: {}, realtimeInputConfig: { automaticActivityDetection: { silenceDurationMs: 800 } } } }; };
 
-function connect(key, model, sys, flat, onMsg, dead) {
+function connect(key, model, sys, flat, voice, onMsg, dead) {
   return new Promise((ok, no) => {
     const ws = new WebSocket(`wss://${API}/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(key)}`); ws.binaryType = "arraybuffer";
     let ready = false; const t = setTimeout(() => { ws.close(); no(new Error("timeout")); }, 12000);
-    ws.onopen = () => ws.send(JSON.stringify(setupMsg(model, sys, flat)));
+    ws.onopen = () => ws.send(JSON.stringify(setupMsg(model, sys, flat, voice)));
     ws.onmessage = e => { let m; try { m = JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data)); } catch { return; } if (m.setupComplete && !ready) { ready = true; clearTimeout(t); ok(ws); } else onMsg(m); };
     ws.onclose = e => { clearTimeout(t); if (ready) dead(e); else no(Object.assign(new Error(e.reason || "yopildi " + e.code), { code: e.code })); };
   });
 }
-// ctx: foydalanuvchi tugmani bosganda ochilgan AudioContext
-export async function start({ key, ctx, opts, bargeIn, on }) {
+// ctx: mikrofon uchun, spk: AI ovozi uchun 24 kHz AudioContext (bo'laklar qayta o'lchanmaydi, chirsillash bo'lmaydi)
+export async function start({ key, ctx, spk = ctx, voice = "m", opts, bargeIn, on }) {
   let ws, stopped = false, mic, node, src, next = 0, playing = new Set(), carry = new Float32Array(0), out = [], outN = 0, muted = false, warned = false;
   const stop = msg => {
     if (stopped) return; stopped = true;
     playing.forEach(s => { try { s.stop(); } catch { } }); playing.clear();
     try { node && node.disconnect(); src && src.disconnect(); } catch { } mic && mic.getTracks().forEach(t => t.stop());
-    try { ws && ws.close(); } catch { } on.end(msg || "");
+    try { ws && ws.close(); } catch { } if (spk !== ctx) spk.close().catch(() => { }); on.end(msg || "");
   };
-  const speaking = () => ctx.currentTime < next + .25;
+  const speaking = () => spk.currentTime < next + .25;
   const playPcm = d => {
-    const bin = atob(d), n = bin.length >> 1; if (!n) return; const b = ctx.createBuffer(1, n, 24000), f = b.getChannelData(0);
+    const bin = atob(d), n = bin.length >> 1; if (!n) return; const b = spk.createBuffer(1, n, 24000), f = b.getChannelData(0);
     for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | bin.charCodeAt(2 * i + 1) << 8; if (v > 32767) v -= 65536; f[i] = v / 32768; }
-    const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); next = Math.max(next, ctx.currentTime + .06); s.start(next); next += b.duration; playing.add(s); s.onended = () => playing.delete(s);
+    const s = spk.createBufferSource(); s.buffer = b; s.connect(spk.destination); if (next < spk.currentTime + .02) next = spk.currentTime + .22; s.start(next); next += b.duration; playing.add(s); s.onended = () => playing.delete(s);
   };
   const onMsg = m => {
     const c = m.serverContent;
@@ -80,7 +83,7 @@ export async function start({ key, ctx, opts, bargeIn, on }) {
     const dead = e => stop(e.code === 1000 ? "Suhbat yakunlandi." : /quota|exhaust|limit/i.test(e.reason) ? "Bepul limit tugadi. Birozdan keyin urinib ko'ring." : "Aloqa uzildi. Qayta boshlang.");
     outer: for (const model of models) for (const flat of [false, true]) {
       if (stopped) return { stop };
-      try { ws = await connect(key, model, sys, flat, onMsg, dead); on.model(model); break outer; }
+      try { ws = await connect(key, model, sys, flat, voice, onMsg, dead); on.model(model); break outer; }
       catch (e) { last = e; if (/quota|exhaust/i.test(e.message)) break; if (e.code !== 1007) break; }
     }
     if (!ws) throw new Error(/quota|exhaust|limit/i.test(last?.message) ? "Bepul limit tugadi. Birozdan keyin urinib ko'ring." : `Ovozli modelga ulanib bo'lmadi: ${String(last?.message || "noma'lum xato").slice(0, 160)}`);
