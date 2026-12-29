@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap">
+<script>/* Tun-kun: tanlov saqlanadi, tanlanmagan bo‘lsa qurilma sozlamasi */
+{const g=()=>{try{return localStorage.getItem("rus-tema")}catch{return null}},R=document.documentElement;let n=0;const ap=()=>{const t=g();if(t&&R.dataset.theme!==t)R.dataset.theme=t};ap();
+window.tema={dark:()=>R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,flip(){const t=this.dark()?"light":"dark";try{localStorage.setItem("rus-tema",t)}catch{}R.dataset.theme=t}};
+new MutationObserver(()=>{if(n++<20)ap();window.temaDraw&&temaDraw()}).observe(R,{attributes:true,attributeFilter:["data-theme"]})}</script>
 <style>
 /* Qo‘llanma bilan bitta oila: ko‘k doska, oq kartochka, sariq harakat tugmasi. Ruscha PT Serif, o‘zbekcha Golos Text. */
 :root{--bg:#fff;--ink:#151a33;--soft:#525a7a;--line:#d5daea;--blue:#1f45c4;--deep:#17349a;--link:#1f45c4;--red:#d1231b;--card:#fff;--tint:#edf1ff;--ok:#0b6b3a;--okb:#d3f3df;--nob:#ffdcd9;--hl:#ffe08a;color-scheme:light dark}
@@ -27,27 +31,28 @@ header{background:var(--blue);color:#fff;padding-top:22px}header p{color:#e3e9ff
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:12px 16px;color:#fff;text-decoration:none;border-radius:10px 10px 0 0;font-weight:600}nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 @media(max-width:480px){nav{gap:0}nav a{padding:12px 10px;font-size:15.5px}}
-.hd{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin:6px 0 14px}.hd p{margin:0}.vx{display:flex;border:1.5px solid #ffffff80;border-radius:10px;overflow:hidden}.vx button{border:0;background:none;color:#fff;padding:6px 14px;font-size:15.5px}.vx button[aria-pressed=true]{background:#fff;color:#17349a;font-weight:600}.vx button:disabled{opacity:.5}
+.hd{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin:6px 0 14px}.hd p{margin:0}.vx{display:flex;border:1.5px solid #ffffff80;border-radius:10px;overflow:hidden}.vx button{border:0;background:none;color:#fff;padding:6px 14px;font-size:15.5px}.vx button[aria-pressed=true]{background:#fff;color:#17349a;font-weight:600}.vx button:disabled{opacity:.5}.tm{display:flex;gap:8px;align-items:center;border:1.5px solid #ffffff80;border-radius:10px;background:none;color:#fff;padding:6px 14px;font-size:15.5px}.tm svg{width:19px;fill:currentColor}.hd p{flex:1 1 300px}
 main{padding-block:28px 64px}
 .btn{border:0;background:#ffd83d;color:#151a33;border-radius:10px;padding:10px 22px;font-weight:700}.btn.k{background:var(--ink);color:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:7px 15px}.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .say{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}.say svg{width:19px;fill:var(--link)}.say.big{width:76px;height:76px;background:#ffd83d;border:0}.say.big svg{width:32px;fill:#151a33}.say.on{background:var(--hl)}
 </style>
-<header class="band"><div class="in"><h1>1–5-bob: bilimingizni sinang</h1><div class="hd"><p>Tovush va urg‘u, jins, ko‘plik, olmoshlar, olti kelishik.</p><div class="vx" id="vx" role="group" aria-label="Ovoz"><button data-v="m">Erkak ovozi</button><button data-v="f">Ayol ovozi</button></div></div>
+<header class="band"><div class="in"><h1>1–5-bob: bilimingizni sinang</h1><div class="hd"><p>Tovush va urg‘u, jins, ko‘plik, olmoshlar, olti kelishik.</p><div class="vx" id="vx" role="group" aria-label="Ovoz"><button data-v="m">Erkak ovozi</button><button data-v="f">Ayol ovozi</button></div><button id="tema" class="tm"></button></div>
 <nav aria-label="Bo‘limlar"><a href="#test">Test</a><a href="#matnlar">Matnlar</a><a href="#hikoyalar">Hikoyalar</a><a href="#suhbat">AI suhbat</a></nav></div></header>
 <main class="band"><div class="in">
 
 <style>
 .run{background:var(--tint);border-radius:16px;padding:clamp(18px,4vw,36px);max-width:760px}
-.bar{height:8px;background:var(--line);border-radius:4px;margin:4px 0 22px}.bar i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .25s}
-.top{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:4px 0 22px}.bar i{display:block;height:100%;background:var(--link);border-radius:4px;transition:width .25s}
+.top{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;justify-content:space-between;color:var(--soft);font-size:15px}
 .qq{font-size:clamp(21px,3.4vw,27px);line-height:1.35;margin:0 0 18px;max-width:none}.au{display:flex;gap:16px;align-items:center;margin-bottom:18px}
 .op{display:grid;gap:10px}.op button{text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:12px 18px;font-size:18px}.op button:not(:disabled):hover{border-color:var(--link)}
 .op button.good,.srt button.good{background:var(--okb);border-color:var(--ok);color:var(--ink)}.op button.bad,.srt button.bad{background:var(--nob);border-color:var(--red);color:var(--ink)}button:disabled{cursor:default;opacity:1}
 .tx{display:flex;flex-wrap:wrap;gap:10px}.tx input{flex:1 1 200px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;min-height:50px;font:700 21px "PT Serif",Georgia,serif}
 .srt{display:grid;gap:8px;margin-bottom:16px}.srt div{display:grid;grid-template-columns:1fr repeat(3,minmax(52px,72px));gap:6px;align-items:center}.srt button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px 0}.srt button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.srt span{font-size:20px}
+.nv{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.bk{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px 18px;font-weight:600}.lnk{border:0;background:none;color:var(--link);text-decoration:underline;padding:0;font-size:15px}
 .fb{margin:18px 0 0;padding-top:16px;border-top:1.5px solid var(--line);max-width:none}.fb b.y{color:var(--ok)}.fb b.n{color:var(--red)}
-.big{font-size:clamp(54px,11vw,92px);font-weight:700;line-height:1}.sc{margin:22px 0;display:grid;gap:12px}.sc div{display:grid;grid-template-columns:1fr auto;gap:4px}.sc i{grid-column:1/3;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--blue) var(--w),var(--line) var(--w))}
+.big{font-size:clamp(54px,11vw,92px);font-weight:700;line-height:1}.sc{margin:22px 0;display:grid;gap:12px}.sc div{display:grid;grid-template-columns:1fr auto;gap:4px}.sc i{grid-column:1/3;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--link) var(--w),var(--line) var(--w))}
 </style>
 <section id="v-test" hidden>
 <div id="pick"><h2>Test</h2><p>Savollarning bir qismi audio: eshitib tanlaysiz yoki yozasiz. Har javobdan keyin sababi chiqadi.</p>
@@ -96,6 +101,9 @@ const norm=s=>s.normalize("NFD").replace(/\u0301/g,"").normalize("NFC").toLowerC
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const PLAY=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7v6h4l5 4V3L7 7zM14 6q3 4 0 8l1.3 1q4-5 0-10z"/></svg>`;
 
+/* Tun-kun */
+window.temaDraw=()=>{const d=tema.dark();$("tema").innerHTML=(d?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 2.8l2.9 2.9-1.4 1.4-2.9-2.9zM18.3 16.9l2.9 2.9-1.4 1.4-2.9-2.9zM2.8 19.8l2.9-2.9 1.4 1.4-2.9 2.9zM16.9 5.7l2.9-2.9 1.4 1.4-2.9 2.9z"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1z"/></svg>`)+(d?"Kun":"Tun");$("tema").setAttribute("aria-label",d?"Kunduzgi rejimga o‘tish":"Tungi rejimga o‘tish")};temaDraw();$("tema").onclick=()=>{tema.flip();temaDraw()};matchMedia("(prefers-color-scheme:dark)").addEventListener("change",temaDraw);
+
 /* Ovoz: tayyor yozuvlar. iPhone’da mikrofon bilan to‘qnashmasligi uchun Web Audio ishlatiladi */
 let ctx,cur,tok=0,pack;const buf=new Map();
 const bytes=async k=>{if(window.PACK){pack=pack||Promise.all(["m","f"].map(v=>fetch(`audio-${v}.json`).then(r=>r.json()).then(j=>[v,j]))).then(Object.fromEntries);const s=(await pack)[k[0]][k.slice(2)];return s&&Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer}const r=await fetch(`audio/${k}.mp3`);return r.ok?r.arrayBuffer():null};
@@ -113,29 +121,47 @@ const chips=()=>{$("tch").innerHTML=[0,...ALL].map(c=>`<button data-c="${c}" ari
 $("tch").onclick=e=>{const b=e.target.closest("button");if(b){st.ch=+b.dataset.c;save();chips()}};
 /* Avval hali to‘g‘ri javob berilmagan savollar keladi */
 const qid=q=>q.q+"|"+(q.a||"")+"|"+(q.t==="so"?"":q.o[0]),take=(c,n)=>mix(C.q.filter(q=>q.c===c)).sort((a,b)=>(st.d[qid(a)]||0)-(st.d[qid(b)]||0)).slice(0,n);
-const begin=(qs,ch)=>{run={qs,i:0,ok:[],ch};$("pick").hidden=true;$("run").hidden=false;ask()};
+/* Boshlangan test saqlanadi: sahifa yangilansa ham o‘sha savoldan davom etadi */
+const keep=()=>{st.run=run&&{k:run.qs.map(qid),i:run.i,ch:run.ch,a:run.a,ok:run.ok,ord:run.ord};save()};
+const front=()=>{const n=run.qs.findIndex((q,i)=>run.a[i]==null);return n<0?run.qs.length:n};
+const begin=(qs,ch)=>{run={qs,i:0,ch,a:[],ok:[],ord:qs.map(q=>q.t==="in"?null:mix(q.o.map((x,i)=>i)))};$("pick").hidden=true;$("run").hidden=false;keep();ask(true)};
 $("tgo").onclick=()=>{audio();const c=st.ch;begin(mix(c?take(c,20):ALL.flatMap(k=>take(k,4))),c)};
-const ask=()=>{const q=run.qs[run.i];run.done=false;let b;
-  if(q.t==="mc")b=`<div class="op">${mix(q.o).map(o=>`<button data-o="${esc(o)}">${ru(o)}</button>`).join("")}</div>`;
-  else if(q.t==="in")b=`<form class="tx"><input id="ans" lang="ru" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ruscha yozing" aria-label="Javob"><button class="btn k">Tekshirish</button></form>`;
-  else b=`<div class="srt">${mix(q.o).map(w=>`<div data-w="${w[0]}" data-r="${w[1]}" style="grid-template-columns:1fr repeat(${q.g.length},minmax(52px,72px))"><span lang="ru">${w[0]}</span>${q.g.map(g=>`<button data-g="${g}" lang="ru" aria-pressed="false">${g}</button>`).join("")}</div>`).join("")}</div><button class="btn k" data-chk>Tekshirish</button>`;
-  $("run").innerHTML=`<div class="top"><span>${run.i+1} / ${run.qs.length}</span><span>${BOB[q.c]}</span></div><div class="bar"><i style="width:${run.i/run.qs.length*100}%"></i></div><p class="qq">${ru(q.q)}</p>${q.a?`<div class="au"><button class="say big" data-a="${q.a}" aria-label="Eshitish">${PLAY}</button><button class="say" data-a="${q.a}" data-s style="width:auto;border-radius:23px;padding:0 18px">Sekin</button></div>`:""}${b}<div id="fb"></div>`;
-  if(q.a){hush();play(q.a)}else if(q.t==="in"&&matchMedia("(hover:hover)").matches)$("ans").focus()};
-const judge=(ok,q)=>{run.done=true;run.ok[run.i]=ok;st.d[qid(q)]=ok?1:0;save();$("fb").innerHTML=`<p class="fb" role="status"><b class="${ok?"y":"n"}">${ok?"To‘g‘ri.":q.t==="so"?"Xato bor, to‘g‘risi yashil.":"To‘g‘ri javob: "+ru(q.o[0])+"."}</b> ${ru(q.w)}</p><button class="btn" id="nx" style="margin-top:12px">${run.i+1<run.qs.length?"Keyingisi":"Natija"}</button>`;$("nx").focus({preventScroll:true});$("nx").scrollIntoView({block:"nearest"})};
+
+/* Yozma javob: so‘zning o‘zi yoki butun gap. Butun gapda kerakli so‘z to‘g‘ri bo‘lsa, javob to‘g‘ri */
+const words=x=>norm(x).replace(/[«»():;"_—–-]/g," ").split(/\s+/).filter(Boolean);
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q.push(Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1])));p=q}return p[b.length]};
+const check=(v,q)=>{const w=words(v),ans=q.o.map(norm);if(w.length===1||ans.includes(norm(v)))return{ok:ans.includes(w.join(" ")),n:""};
+  const k=w.findLastIndex?w.findLastIndex(x=>ans.includes(x)):w.map(x=>ans.includes(x)).lastIndexOf(true);if(k<0)return{ok:false,n:""};
+  const ctx=words((q.s||"")+" "+q.q).filter(x=>/[а-я]/.test(x)),bad=[];for(const x of w.filter((x,i)=>i!==k)){if(ctx.includes(x))continue;const m=ctx.map(y=>[dist(x,y),y]).sort((a,b)=>a[0]-b[0])[0];if(m&&m[0]<=(m[1].length>4?2:1))bad.push([x,m[1]]);else return{ok:false,n:""}}
+  return{ok:true,n:bad.length?"Imloga e’tibor bering: "+bad.map(([x,y])=>`${y} yoziladi, siz «${x}» yozdingiz`).join("; ")+".":""}};
+
+const ask=fresh=>{const q=run.qs[run.i],a=run.a[run.i],d=a!=null,ok=run.ok[run.i],last=run.i+1===run.qs.length,f=front();let b;
+  const o=run.ord[run.i]&&run.ord[run.i].map(i=>q.o[i]);
+  if(q.t==="mc")b=`<div class="op">${o.map(x=>`<button data-o="${esc(x)}" ${d?"disabled":""} class="${d?x===q.o[0]?"good":x===a?"bad":"":""}">${ru(x)}</button>`).join("")}</div>`;
+  else if(q.t==="in")b=`<form class="tx"><input id="ans" lang="ru" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ruscha yozing" aria-label="Javob" value="${d?esc(a):""}" ${d?`readonly style="border-color:var(--${ok?"ok":"red"})"`:""}>${d?"":`<button class="btn k">Tekshirish</button>`}</form>`;
+  else b=`<div class="srt">${o.map(w=>`<div data-w="${w[0]}" data-r="${w[1]}" style="grid-template-columns:1fr repeat(${q.g.length},minmax(52px,72px))"><span lang="ru">${w[0]}</span>${q.g.map(g=>`<button data-g="${g}" lang="ru" aria-pressed="false" ${d?"disabled":""} class="${d?g===w[1]?"good":g===a[w[0]]?"bad":"":""}">${g}</button>`).join("")}</div>`).join("")}</div>${d?"":`<button class="btn k" data-chk>Tekshirish</button>`}`;
+  const fb=d?`<p class="fb" role="status"><b class="${ok?"y":"n"}">${ok?"To‘g‘ri.":q.t==="so"?"Xato bor, to‘g‘risi yashil.":"To‘g‘ri javob: "+ru(q.o[0])+"."}</b> ${ru(q.w)}${q.s&&/ /.test(q.s)?`<br>Aytilgan gap: <span lang="ru">${q.s}</span>`:""}${q.t==="in"&&ok&&check(a,q).n?`<br>${ru(check(a,q).n)}`:""}</p>`:"";
+  $("run").innerHTML=`<div class="top"><span>${run.i+1} / ${run.qs.length}</span><span>${BOB[q.c]}</span><button data-re="m" class="lnk">Testdan chiqish</button></div><div class="bar"><i style="width:${run.a.filter(x=>x!=null).length/run.qs.length*100}%"></i></div><p class="qq">${ru(q.q)}</p>${q.a?`<div class="au"><button class="say big" data-a="${q.a}" aria-label="Eshitish">${PLAY}</button><button class="say" data-a="${q.a}" data-s style="width:auto;border-radius:23px;padding:0 18px">Sekin</button></div>`:""}${b}<div id="fb">${fb}</div><div class="nv">${run.i?`<button class="bk" data-go="${run.i-1}">Oldingi savol</button>`:""}${d?`<button class="btn" id="nx">${last?"Natija":"Keyingisi"}</button>`:""}${f<run.qs.length&&run.i<f-1?`<button class="bk" data-go="${f}">${f+1}-savolga o‘tish</button>`:""}</div>`;
+  if(d){$("nx").focus({preventScroll:true});if(!fresh)$("nx").scrollIntoView({block:"nearest"})}
+  else if(fresh){if(q.a){hush();play(q.a)}else if(q.t==="in"&&matchMedia("(hover:hover)").matches)$("ans").focus()}};
+const judge=(a,ok)=>{const q=run.qs[run.i];run.a[run.i]=a;run.ok[run.i]=ok;st.d[qid(q)]=ok?1:0;keep();ask()};
+const go=i=>{hush();run.i=i;keep();i<run.qs.length?ask(true):end()};
 $("run").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=run&&run.qs[run.i];
   if(b.dataset.a){hush();play(b.dataset.a,"s" in b.dataset);return}
-  if(b.id==="nx"){run.i++;run.i<run.qs.length?ask():end();return}
-  if(b.dataset.re){const w=run.qs.filter((x,i)=>!run.ok[i]);b.dataset.re==="w"?begin(mix(w),-1):(run=null,$("run").hidden=true,$("pick").hidden=false,chips());return}
-  if(!run||run.done)return;
-  if(b.dataset.o!==undefined){const ok=b.dataset.o===q.o[0];$("run").querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;if(x.dataset.o===q.o[0])x.classList.add("good");else if(x===b)x.classList.add("bad")});judge(ok,q)}
-  else if(b.dataset.g){b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
-  else if("chk" in b.dataset){const rows=[...$("run").querySelectorAll(".srt div")];if(rows.some(r=>!r.querySelector("[aria-pressed=true]"))){$("fb").innerHTML=`<p class="fb">Avval hamma so‘zga javob bering.</p>`;return}
-    let ok=true;rows.forEach(r=>r.querySelectorAll("button").forEach(x=>{const p=x.getAttribute("aria-pressed")==="true",g=x.dataset.g===r.dataset.r;x.disabled=true;x.setAttribute("aria-pressed","false");if(g)x.classList.add("good");else if(p){x.classList.add("bad");ok=false}}));b.remove();judge(ok,q)}});
-$("run").addEventListener("submit",e=>{e.preventDefault();if(run.done)return;const v=$("ans").value.trim();if(!v)return;const q=run.qs[run.i],ok=q.o.some(x=>norm(x)===norm(v));$("ans").readOnly=true;e.target.querySelector("button").remove();$("ans").style.borderColor=ok?"var(--ok)":"var(--red)";judge(ok,q)});
-const end=()=>{const n=run.ok.filter(Boolean).length,t=run.qs.length,p=n/t;if(run.ch>=0){st.r[run.ch]=[n,t];save()}
+  if(b.id==="nx")return go(run.i+1);
+  if(b.dataset.go)return go(+b.dataset.go);
+  if(b.dataset.re){hush();const w=run.qs.filter((x,i)=>!run.ok[i]);if(b.dataset.re==="w")begin(mix(w),-1);else{run=null;keep();$("run").hidden=true;$("pick").hidden=false;chips()}return}
+  if(!run||!q||run.a[run.i]!=null)return;
+  if(b.dataset.o!==undefined)judge(b.dataset.o,b.dataset.o===q.o[0]);
+  else if(b.dataset.g)b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  else if("chk" in b.dataset){const a={};let ok=true;$("run").querySelectorAll(".srt div").forEach(r=>{const x=r.querySelector("[aria-pressed=true]");if(x){a[r.dataset.w]=x.dataset.g;if(x.dataset.g!==r.dataset.r)ok=false}});
+    if(Object.keys(a).length<q.o.length){$("fb").innerHTML=`<p class="fb">Avval hamma so‘zga javob bering.</p>`;return}judge(a,ok)}});
+$("run").addEventListener("submit",e=>{e.preventDefault();if(run.a[run.i]!=null)return;const v=$("ans").value.trim();if(v)judge(v,check(v,run.qs[run.i]).ok)});
+const end=()=>{const n=run.ok.filter(Boolean).length,t=run.qs.length,p=n/t;if(run.ch>=0)st.r[run.ch]=[n,t];st.run=null;save();
   const by=ALL.map(c=>{const l=run.qs.map((q,i)=>[q,run.ok[i]]).filter(x=>x[0].c===c);return[c,l.filter(x=>x[1]).length,l.length]}).filter(x=>x[2]);const weak=by.filter(x=>x[1]/x[2]<.7).map(x=>x[0]);
-  $("run").innerHTML=`<div class="big">${n} / ${t}</div><p>${p>=.9?run.ch===5||run.ch===0?"A’lo. 6-bobga o‘tsangiz bo‘ladi.":"A’lo. Bu mavzu mustahkam.":weak.length?`Qaytarish kerak: ${weak.map(c=>BOB[c]).join("; ")}.`:"Yaxshi. Xatolarni bir marta qayta ishlab, oldinga yuring."}</p><div class="sc">${by.map(([c,o,k])=>`<div><span>${BOB[c]}</span><b>${o}/${k}</b><i style="--w:${o/k*100}%"></i></div>`).join("")}</div><div class="chips">${n<t?`<button class="btn" data-re="w" style="background:#ffd83d;border:0;color:#151a33">Xatolarni qayta ishlash</button>`:""}<button data-re="m">Boshqa test</button></div>`};
+  $("run").innerHTML=`<div class="big">${n} / ${t}</div><p>${p>=.9?run.ch===5||run.ch===0?"A’lo. 6-bobga o‘tsangiz bo‘ladi.":"A’lo. Bu mavzu mustahkam.":weak.length?`Qaytarish kerak: ${weak.map(c=>BOB[c]).join("; ")}.`:"Yaxshi. Xatolarni bir marta qayta ishlab, oldinga yuring."}</p><div class="sc">${by.map(([c,o,k])=>`<div><span>${BOB[c]}</span><b>${o}/${k}</b><i style="--w:${o/k*100}%"></i></div>`).join("")}</div><div class="nv">${n<t?`<button class="btn" data-re="w">Xatolarni qayta ishlash</button>`:""}<button class="bk" data-go="0">Javoblarni ko‘rish</button><button class="bk" data-re="m">Boshqa test</button></div>`};
 chips();
+if(st.run){const x=st.run,qs=x.k.map(k=>C.q.find(q=>qid(q)===k));if(qs.every(Boolean)&&x.i<qs.length){run={qs,i:x.i,ch:x.ch,a:x.a,ok:x.ok,ord:x.ord};$("pick").hidden=true;$("run").hidden=false;ask()}else{st.run=null;save()}}
 
 /* Matn va hikoyalar */
 const draw=(el,list,p)=>{el.innerHTML=list.map((s,k)=>`<article class="st" data-k="${k}"><h3 lang="ru">${s.t}</h3><p>${s.u}</p><div class="chips"><button data-all aria-pressed="false">Tinglash</button><button data-slow aria-pressed="false">Sekin</button><button data-hid aria-pressed="false">Matnni yashirish</button><button data-tr aria-pressed="false">Tarjima</button></div><ol>${s.s.map(x=>`<li><button class="say" data-a="${x.a}" aria-label="Eshitish">${PLAY}</button><q lang="ru">${x.r.replace(/\[([^\]]+)\]\{([^}]+)\}/g,(z,a,b)=>`<b tabindex="0" role="button" data-n="${esc(b)}">${a}</b>`)}</q><span hidden>${x.u}</span></li>`).join("")}</ol><div class="sq">${s.q.map((q,i)=>`<div data-i="${i}"><p>${ru(q.q)}</p><div class="op">${mix(q.o).map(o=>`<button data-o="${esc(o)}">${ru(o)}</button>`).join("")}</div></div>`).join("")}</div></article>`).join("");
