@@ -33,7 +33,7 @@ main{padding-block:28px 64px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:7px 15px}.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .say{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}.say svg{width:19px;fill:var(--link)}.say.big{width:76px;height:76px;background:#ffd83d;border:0}.say.big svg{width:32px;fill:#151a33}.say.on{background:var(--hl)}
 </style>
-<header class="band"><div class="in"><h1>1–3-bob: bilimingizni sinang</h1><div class="hd"><p>Tovush va urg‘u, otning jinsi, ko‘plik.</p><div class="vx" id="vx" role="group" aria-label="Ovoz"><button data-v="m">Erkak ovozi</button><button data-v="f">Ayol ovozi</button></div></div>
+<header class="band"><div class="in"><h1>1–5-bob: bilimingizni sinang</h1><div class="hd"><p>Tovush va urg‘u, jins, ko‘plik, olmoshlar, olti kelishik.</p><div class="vx" id="vx" role="group" aria-label="Ovoz"><button data-v="m">Erkak ovozi</button><button data-v="f">Ayol ovozi</button></div></div>
 <nav aria-label="Bo‘limlar"><a href="#test">Test</a><a href="#matnlar">Matnlar</a><a href="#hikoyalar">Hikoyalar</a><a href="#suhbat">AI suhbat</a></nav></div></header>
 <main class="band"><div class="in">
 
@@ -61,8 +61,8 @@ main{padding-block:28px 64px}
 .st q{quotes:none;font-size:20px;line-height:1.6;font-weight:400;padding-top:6px}.st q b{font-weight:700;border-bottom:3px solid #ffc400;cursor:help}.st li>span,.st li>em{grid-column:2;font-size:16px}.st li>span{color:var(--soft)}.st li>em{font-style:normal;background:var(--hl);border-radius:8px;padding:7px 12px}
 .st.hid q{filter:blur(7px);user-select:none}.sq{background:var(--tint);border-radius:14px;padding:18px 20px;margin-top:14px;display:grid;gap:18px}.sq p{margin:0 0 8px;font-weight:600}.sq .op{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.sq .fb{margin-top:10px;padding-top:0;border:0;font-weight:400}
 </style>
-<section id="v-matnlar" hidden><h2>Matnlar</h2><p>Har bobga bittadan. Tagi chizilgan so‘zni bossangiz, qaysi qoida ishlagani chiqadi.</p><div id="tl"></div></section>
-<section id="v-hikoyalar" hidden><h2>Hikoyalar</h2><p>Har biri 10 gap. Avval matnni yashirib tinglang, keyin ochib o‘qing.</p><div id="hl"></div></section>
+<section id="v-matnlar" hidden><h2>Matnlar</h2><p>Tagi chizilgan so‘zni bossangiz, qaysi qoida ishlagani chiqadi.</p><div class="chips" id="tlc"></div><div id="tl"></div></section>
+<section id="v-hikoyalar" hidden><h2>Hikoyalar</h2><p>Har biri 10 gap. Avval matnni yashirib tinglang, keyin ochib o‘qing.</p><div class="chips" id="hlc"></div><div id="hl"></div></section>
 
 <style>
 .live{background:var(--blue);color:#fff;border-radius:18px;padding:clamp(20px,4vw,38px)}.live .chips button{background:none;border-color:#ffffff70;color:#fff}.live .chips button[aria-pressed=true]{background:#fff;color:#17349a}
@@ -87,8 +87,8 @@ main{padding-block:28px 64px}
 </div></main>
 <script type="module">
 const $=i=>document.getElementById(i),KEY="rus-sinov:v1",C=await(await fetch("content.json")).json();
-const BOB={1:"1-bob: tovush, urg‘u",2:"2-bob: jins",3:"3-bob: ko‘plik"};
-let st={r:{},ch:0,v:"m"};try{st={...st,...JSON.parse(localStorage.getItem(KEY))}}catch{}
+const BOB={1:"1-bob: tovush, urg‘u",2:"2-bob: jins",3:"3-bob: ko‘plik",4:"4-bob: olmoshlar",5:"5-bob: kelishiklar"},ALL=[1,2,3,4,5];
+let st={r:{},ch:0,v:"m",d:{}};try{st={...st,...JSON.parse(localStorage.getItem(KEY))}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ru=s=>esc(s).replace(/[А-Яа-яЁё_][А-Яа-яЁё\u0301_ ,.!?—–-]*/g,m=>/[А-Яа-яЁё]/.test(m)?`<span lang="ru">${m}</span>`:m);
@@ -109,17 +109,19 @@ $("vx").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.v=b.datas
 
 /* Test */
 let run=null;
-const chips=()=>{$("tch").innerHTML=[0,1,2,3].map(c=>`<button data-c="${c}" aria-pressed="${st.ch===c}">${c?BOB[c]:"Hammasi aralash, 20 savol"}</button>`).join("");const l=Object.entries(st.r);$("tlast").textContent=l.length?"Oxirgi natijalar: "+l.map(([k,v])=>`${k==="0"?"aralash":k+"-bob"} ${v[0]}/${v[1]}`).join(", "):""};
+const chips=()=>{$("tch").innerHTML=[0,...ALL].map(c=>`<button data-c="${c}" aria-pressed="${st.ch===c}">${c?BOB[c]:"Hammasi aralash, 20 savol"}</button>`).join("");const l=Object.entries(st.r);$("tlast").textContent=l.length?"Oxirgi natijalar: "+l.map(([k,v])=>`${k==="0"?"aralash":k+"-bob"} ${v[0]}/${v[1]}`).join(", "):""};
 $("tch").onclick=e=>{const b=e.target.closest("button");if(b){st.ch=+b.dataset.c;save();chips()}};
+/* Avval hali to‘g‘ri javob berilmagan savollar keladi */
+const qid=q=>q.q+"|"+(q.a||"")+"|"+(q.t==="so"?"":q.o[0]),take=(c,n)=>mix(C.q.filter(q=>q.c===c)).sort((a,b)=>(st.d[qid(a)]||0)-(st.d[qid(b)]||0)).slice(0,n);
 const begin=(qs,ch)=>{run={qs,i:0,ok:[],ch};$("pick").hidden=true;$("run").hidden=false;ask()};
-$("tgo").onclick=()=>{audio();const c=st.ch;begin(c?mix(C.q.filter(q=>q.c===c)):mix([1,2,3].flatMap(k=>mix(C.q.filter(q=>q.c===k)).slice(0,k===1?6:7))),c)};
+$("tgo").onclick=()=>{audio();const c=st.ch;begin(mix(c?take(c,20):ALL.flatMap(k=>take(k,4))),c)};
 const ask=()=>{const q=run.qs[run.i];run.done=false;let b;
   if(q.t==="mc")b=`<div class="op">${mix(q.o).map(o=>`<button data-o="${esc(o)}">${ru(o)}</button>`).join("")}</div>`;
   else if(q.t==="in")b=`<form class="tx"><input id="ans" lang="ru" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ruscha yozing" aria-label="Javob"><button class="btn k">Tekshirish</button></form>`;
-  else b=`<div class="srt">${mix(q.o).map(w=>`<div data-w="${w[0]}" data-r="${w[1]}"><span lang="ru">${w[0]}</span>${["он","она","оно"].map(g=>`<button data-g="${g}" lang="ru" aria-pressed="false">${g}</button>`).join("")}</div>`).join("")}</div><button class="btn k" data-chk>Tekshirish</button>`;
+  else b=`<div class="srt">${mix(q.o).map(w=>`<div data-w="${w[0]}" data-r="${w[1]}" style="grid-template-columns:1fr repeat(${q.g.length},minmax(52px,72px))"><span lang="ru">${w[0]}</span>${q.g.map(g=>`<button data-g="${g}" lang="ru" aria-pressed="false">${g}</button>`).join("")}</div>`).join("")}</div><button class="btn k" data-chk>Tekshirish</button>`;
   $("run").innerHTML=`<div class="top"><span>${run.i+1} / ${run.qs.length}</span><span>${BOB[q.c]}</span></div><div class="bar"><i style="width:${run.i/run.qs.length*100}%"></i></div><p class="qq">${ru(q.q)}</p>${q.a?`<div class="au"><button class="say big" data-a="${q.a}" aria-label="Eshitish">${PLAY}</button><button class="say" data-a="${q.a}" data-s style="width:auto;border-radius:23px;padding:0 18px">Sekin</button></div>`:""}${b}<div id="fb"></div>`;
   if(q.a){hush();play(q.a)}else if(q.t==="in"&&matchMedia("(hover:hover)").matches)$("ans").focus()};
-const judge=(ok,q)=>{run.done=true;run.ok[run.i]=ok;$("fb").innerHTML=`<p class="fb" role="status"><b class="${ok?"y":"n"}">${ok?"To‘g‘ri.":q.t==="so"?"Xato bor, to‘g‘risi yashil.":"To‘g‘ri javob: "+ru(q.o[0])+"."}</b> ${ru(q.w)}</p><button class="btn" id="nx" style="margin-top:12px">${run.i+1<run.qs.length?"Keyingisi":"Natija"}</button>`;$("nx").focus({preventScroll:true});$("nx").scrollIntoView({block:"nearest"})};
+const judge=(ok,q)=>{run.done=true;run.ok[run.i]=ok;st.d[qid(q)]=ok?1:0;save();$("fb").innerHTML=`<p class="fb" role="status"><b class="${ok?"y":"n"}">${ok?"To‘g‘ri.":q.t==="so"?"Xato bor, to‘g‘risi yashil.":"To‘g‘ri javob: "+ru(q.o[0])+"."}</b> ${ru(q.w)}</p><button class="btn" id="nx" style="margin-top:12px">${run.i+1<run.qs.length?"Keyingisi":"Natija"}</button>`;$("nx").focus({preventScroll:true});$("nx").scrollIntoView({block:"nearest"})};
 $("run").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=run&&run.qs[run.i];
   if(b.dataset.a){hush();play(b.dataset.a,"s" in b.dataset);return}
   if(b.id==="nx"){run.i++;run.i<run.qs.length?ask():end();return}
@@ -131,8 +133,8 @@ $("run").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
     let ok=true;rows.forEach(r=>r.querySelectorAll("button").forEach(x=>{const p=x.getAttribute("aria-pressed")==="true",g=x.dataset.g===r.dataset.r;x.disabled=true;x.setAttribute("aria-pressed","false");if(g)x.classList.add("good");else if(p){x.classList.add("bad");ok=false}}));b.remove();judge(ok,q)}});
 $("run").addEventListener("submit",e=>{e.preventDefault();if(run.done)return;const v=$("ans").value.trim();if(!v)return;const q=run.qs[run.i],ok=q.o.some(x=>norm(x)===norm(v));$("ans").readOnly=true;e.target.querySelector("button").remove();$("ans").style.borderColor=ok?"var(--ok)":"var(--red)";judge(ok,q)});
 const end=()=>{const n=run.ok.filter(Boolean).length,t=run.qs.length,p=n/t;if(run.ch>=0){st.r[run.ch]=[n,t];save()}
-  const by=[1,2,3].map(c=>{const l=run.qs.map((q,i)=>[q,run.ok[i]]).filter(x=>x[0].c===c);return[c,l.filter(x=>x[1]).length,l.length]}).filter(x=>x[2]);const weak=by.filter(x=>x[1]/x[2]<.7).map(x=>x[0]);
-  $("run").innerHTML=`<div class="big">${n} / ${t}</div><p>${p>=.9?"A’lo. 4-bobga o‘tsangiz bo‘ladi.":weak.length?`Qaytarish kerak: ${weak.map(c=>BOB[c]).join("; ")}.`:"Yaxshi. Xatolarni bir marta qayta ishlab, oldinga yuring."}</p><div class="sc">${by.map(([c,o,k])=>`<div><span>${BOB[c]}</span><b>${o}/${k}</b><i style="--w:${o/k*100}%"></i></div>`).join("")}</div><div class="chips">${n<t?`<button class="btn" data-re="w" style="background:#ffd83d;border:0;color:#151a33">Xatolarni qayta ishlash</button>`:""}<button data-re="m">Boshqa test</button></div>`};
+  const by=ALL.map(c=>{const l=run.qs.map((q,i)=>[q,run.ok[i]]).filter(x=>x[0].c===c);return[c,l.filter(x=>x[1]).length,l.length]}).filter(x=>x[2]);const weak=by.filter(x=>x[1]/x[2]<.7).map(x=>x[0]);
+  $("run").innerHTML=`<div class="big">${n} / ${t}</div><p>${p>=.9?run.ch===5||run.ch===0?"A’lo. 6-bobga o‘tsangiz bo‘ladi.":"A’lo. Bu mavzu mustahkam.":weak.length?`Qaytarish kerak: ${weak.map(c=>BOB[c]).join("; ")}.`:"Yaxshi. Xatolarni bir marta qayta ishlab, oldinga yuring."}</p><div class="sc">${by.map(([c,o,k])=>`<div><span>${BOB[c]}</span><b>${o}/${k}</b><i style="--w:${o/k*100}%"></i></div>`).join("")}</div><div class="chips">${n<t?`<button class="btn" data-re="w" style="background:#ffd83d;border:0;color:#151a33">Xatolarni qayta ishlash</button>`:""}<button data-re="m">Boshqa test</button></div>`};
 chips();
 
 /* Matn va hikoyalar */
@@ -148,11 +150,14 @@ const draw=(el,list,p)=>{el.innerHTML=list.map((s,k)=>`<article class="st" data-
     else if(b.dataset.o!==undefined){const d=b.closest("[data-i]"),q=s.q[d.dataset.i],ok=b.dataset.o===q.o[0];d.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;if(x.dataset.o===q.o[0])x.classList.add("good");else if(x===b)x.classList.add("bad")});d.insertAdjacentHTML("beforeend",`<p class="fb" role="status"><b class="${ok?"y":"n"}">${ok?"To‘g‘ri.":"Xato."}</b> ${ru(q.w)}</p>`)}});
   el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-n]")){e.preventDefault();note(e.target)}})};
 draw($("tl"),C.t);draw($("hl"),C.h);
+const filt=(box,el,list)=>{const cs=[...new Set(list.map(x=>x.c))],set=v=>{hush();box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===v));el.querySelectorAll(".st").forEach((a,i)=>{a.hidden=v>0&&list[i].c!==v;a.querySelectorAll("li.on").forEach(x=>x.classList.remove("on"));const b=a.querySelector("[data-all]");b.setAttribute("aria-pressed","false");b.textContent="Tinglash"})};
+  box.innerHTML=[0,...cs].map(c=>`<button data-c="${c}">${c?BOB[c]:"Hammasi"}</button>`).join("");box.onclick=e=>{const b=e.target.closest("button");if(b)set(+b.dataset.c)};set(0)};
+filt($("tlc"),$("tl"),C.t);filt($("hlc"),$("hl"),C.h);
 
 /* AI suhbat */
 const LV={m:"imtihon",c:0,l:"uz"},HOST=/github\.io$|^localhost$|^127\./.test(location.hostname);$("nohost").hidden=HOST;$("livebox").hidden=!HOST;
 const MIC=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm7-4a7 7 0 0 1-6 6.9V21h-2v-3.1A7 7 0 0 1 5 11h2a5 5 0 0 0 10 0z"/></svg>`,STOP=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>`;
-$("mic").innerHTML=MIC;$("lc").innerHTML=[0,1,2,3].map(c=>`<button data-v="${c}">${c?c+"-bob":"Uchala bob"}</button>`).join("");
+$("mic").innerHTML=MIC;$("lc").innerHTML=[0,...ALL].map(c=>`<button data-v="${c}">${c?c+"-bob":"Barcha boblar"}</button>`).join("");
 const sync=()=>{for(const[i,k]of[["lm","m"],["lc","c"],["ll","l"]])$(i).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(LV[k])))};
 for(const[i,k]of[["lm","m"],["lc","c"],["ll","l"]])$(i).onclick=e=>{const b=e.target.closest("button");if(b&&!sess){LV[k]=k==="c"?+b.dataset.v:b.dataset.v;sync()}};
 const own=()=>{try{return localStorage.getItem("rus-sinov:key")||""}catch{return""}};
@@ -168,7 +173,7 @@ $("mic").onclick=async()=>{if(sess){sess.stop();return}if(busy)return;const key=
   try{wl=await navigator.wakeLock?.request("screen")}catch{}
   const{start}=await import("./live.js");
   $("vx").querySelectorAll("button").forEach(b=>b.disabled=true);let spk=c;try{spk=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000});spk.resume().catch(()=>{})}catch{}
-  const s=await start({key,ctx:c,spk,voice:st.v,bargeIn:$("barge").checked,opts:{mode:LV.m,chapters:LV.c?[LV.c]:[1,2,3],lang:LV.l},on:{
+  const s=await start({key,ctx:c,spk,voice:st.v,bargeIn:$("barge").checked,opts:{mode:LV.m,chapters:LV.c?[LV.c]:ALL,lang:LV.l},on:{
     state:x=>{live=x==="jonli";$("lst").textContent=live?"Ulandi. AI hozir gapira boshlaydi.":"Ulanmoqda…"},model:n=>{$("lst").dataset.m=n},text:say,turn:()=>{line=null},note:t=>{$("lst").textContent=t},
     level:(l,ai)=>{if(!live)return;$("mic").style.setProperty("--l",Math.min(1,l*7).toFixed(2));const t=ai?"AI gapiryapti…":"Sizni eshityapman, gapiring.";if($("lst").textContent!==t&&!/15 daqiqa/.test($("lst").textContent))$("lst").textContent=t},end:m=>{ended=true;idle(m)}}});
   if(!ended){sess=s;busy=false}};
