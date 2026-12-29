@@ -25,6 +25,7 @@ Voice rules: speak Russian slowly and clearly with correct stress. Give explanat
 Task: a relaxed conversation in simple Russian about ${chapters.some(c => c > 3) ? "his day, work, family, friends, home and weekend plans. Ask one easy question at a time that naturally needs the forms above (Где вы работаете? Кому вы звоните? С кем…? О чём…?)" : "his room, his family, his city or the market. Ask one easy question at a time (Что это? Где…? Какой…?)"}. When he makes a mistake in the forms above or in stress, say the correct form, ask him to repeat it once, then continue. Begin by greeting him and asking the first question.`;
   const qs = shuffle(chapters.flatMap(c => shuffle(BANK[c]).slice(0, per)));
   return base + `
+Uzbek words and sentences inside a question are what he must translate: say them in Uzbek exactly as written, even when explanations are in Russian. Never say the Russian answer inside the question.
 Task: an oral exam of exactly 10 questions, one at a time. Choose from this list (question → expected answer); questions may be rephrased slightly, but never reveal the answer before he replies:
 ${shuffle(qs).map(q => `- ${q[0]} → ${q[1]}`).join("\n")}
 Say the number of each question. After each reply: say whether it is right; if wrong, give the correct form with a one-sentence reason and have him repeat it once; then ask the next question. After question 10 give the score out of 10 and name the one topic he should review. Begin with a one-sentence greeting and question 1.`;
@@ -53,9 +54,15 @@ function connect(key, model, sys, flat, voice, onMsg, dead) {
     ws.onclose = e => { clearTimeout(t); if (ready) dead(e); else no(Object.assign(new Error(e.reason || "yopildi " + e.code), { code: e.code })); };
   });
 }
+// Mikrofonni ochish. raw: brauzer ishlovisiz (ba'zi kompyuterlarda ishlov ovozni butunlay o'chirib qo'yadi)
+export async function openMic(id, raw) {
+  const o = { echoCancellation: !raw, noiseSuppression: !raw, autoGainControl: true, channelCount: 1 }, get = x => navigator.mediaDevices.getUserMedia({ audio: x });
+  try { try { return await get(id ? { ...o, deviceId: { exact: id } } : o); } catch (e) { if (id && /NotFound|Overconstrained/.test(e.name)) return await get(o); throw e; } }
+  catch (e) { throw new Error(e.name === "NotFoundError" ? "Mikrofon topilmadi." : e.name === "NotReadableError" ? "Mikrofon band: uni boshqa dastur ishlatyapti. O'sha dasturni yoping." : "Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida shu sayt uchun mikrofonni yoqing."); }
+}
 // ctx: mikrofon uchun, spk: AI ovozi uchun 24 kHz AudioContext (bo'laklar qayta o'lchanmaydi, chirsillash bo'lmaydi)
-export async function start({ key, ctx, spk = ctx, voice = "m", opts, bargeIn, on }) {
-  let ws, stopped = false, mic, node, src, next = 0, playing = new Set(), carry = new Float32Array(0), out = [], outN = 0, muted = false, warned = false;
+export async function start({ key, ctx, spk = ctx, voice = "m", micId = "", opts, bargeIn, on }) {
+  let swap, ws, stopped = false, mic, node, src, next = 0, playing = new Set(), carry = new Float32Array(0), out = [], outN = 0, muted = false, warned = false, raw = false, heard = false, flushed = false, tSpeech = 0, tListen = 0, tAlive = 0, loud = 0, tHint = 0;
   const stop = msg => {
     if (stopped) return; stopped = true;
     playing.forEach(s => { try { s.stop(); } catch { } }); playing.clear();
@@ -71,6 +78,7 @@ export async function start({ key, ctx, spk = ctx, voice = "m", opts, bargeIn, o
   const onMsg = m => {
     const c = m.serverContent;
     if (c) {
+      if (c.modelTurn || c.outputTranscription) heard = flushed = false;
       if (c.interrupted) { playing.forEach(s => { try { s.stop(); } catch { } }); playing.clear(); next = 0; }
       for (const p of c.modelTurn?.parts || []) if (p.inlineData?.data) playPcm(p.inlineData.data);
       if (c.inputTranscription?.text) on.text("men", c.inputTranscription.text);
@@ -80,8 +88,7 @@ export async function start({ key, ctx, spk = ctx, voice = "m", opts, bargeIn, o
     if (m.goAway && !warned) { warned = true; on.note("Google bu suhbatni tez orada yakunlaydi (bitta suhbat 15 daqiqagacha). Tugagach, qayta boshlasangiz bo'ladi."); }
   };
   try {
-    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }); }
-    catch (e) { throw new Error(e.name === "NotFoundError" ? "Mikrofon topilmadi." : "Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida shu sayt uchun mikrofonni yoqing."); }
+    mic = await openMic(micId, false); on.mic(mic);
     await ctx.audioWorklet.addModule("worklet.js");
     on.state("ulanmoqda"); const sys = prompt(opts), models = (await liveModels(key)).slice(0, 3); let last;
     const dead = e => stop(e.code === 1000 ? "Suhbat yakunlandi." : /quota|exhaust|limit/i.test(e.reason) ? "Bepul limit tugadi. Birozdan keyin urinib ko'ring." : "Aloqa uzildi. Qayta boshlang.");
@@ -92,17 +99,30 @@ export async function start({ key, ctx, spk = ctx, voice = "m", opts, bargeIn, o
     }
     if (!ws) throw new Error(/quota|exhaust|limit/i.test(last?.message) ? "Bepul limit tugadi. Birozdan keyin urinib ko'ring." : `Ovozli modelga ulanib bo'lmadi: ${String(last?.message || "noma'lum xato").slice(0, 160)}`);
     if (stopped) { ws.close(); return { stop }; }
-    src = ctx.createMediaStreamSource(mic); node = new AudioWorkletNode(ctx, "mic", { numberOfInputs: 1, numberOfOutputs: 0 }); src.connect(node);
+    node = new AudioWorkletNode(ctx, "mic", { numberOfInputs: 1, numberOfOutputs: 0 });
+    const plug = () => { try { src && src.disconnect(); } catch { } src = ctx.createMediaStreamSource(mic); src.connect(node); tAlive = tListen = performance.now(); };
+    swap = async (id, r2) => { const m = await openMic(id, r2); if (stopped) { m.getTracks().forEach(t => t.stop()); return; } mic.getTracks().forEach(t => t.stop()); mic = m; micId = id; raw = r2; heard = false; plug(); on.mic(mic); };
+    plug();
+    // Holatni halol ko'rsatish: ovoz haqiqatan kelyaptimi, Google javob beryaptimi
+    const watch = (rms, peak) => {
+      const t = performance.now(), ai = speaking(); if (peak > 1e-5) tAlive = t;
+      if (ai) { heard = false; loud = 0; tListen = t; } else { loud = rms > .012 ? loud + 1 : 0; if (loud > 12) { heard = true; flushed = false; tSpeech = t; } }
+      if (t - tHint < 120) return; tHint = t; let h = "listen";
+      if (ai) h = "ai"; else if (t - tAlive > 5000) { h = "dead"; if (!raw) { raw = true; swap(micId, true).catch(() => { }); } }
+      else if (heard) { const d = t - tSpeech; h = d < 1000 ? "speech" : d < 11000 ? "wait" : "noreply"; if (d > 4000 && !flushed) { flushed = true; ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } })); } }
+      else if (t - tListen > 12000) h = "quiet";
+      on.level(rms, h);
+    };
     const step = ctx.sampleRate / 16000;
     node.port.onmessage = e => {
       if (stopped || ws.readyState !== 1) return;
       const all = new Float32Array(carry.length + e.data.length); all.set(carry); all.set(e.data, carry.length);
-      const quiet = muted || (!bargeIn && speaking()); let i = 0, rms = 0, k = 0;
-      for (; Math.floor((i + 1) * step) <= all.length; i++) { const a = Math.floor(i * step), z = Math.max(a + 1, Math.floor((i + 1) * step)); let s = 0; for (let j = a; j < z; j++) s += all[j]; s /= z - a; rms += s * s; k++; out.push(quiet ? 0 : Math.max(-1, Math.min(1, s))); }
-      carry = all.slice(Math.floor(i * step)); on.level(quiet || !k ? 0 : Math.sqrt(rms / k), speaking());
+      const quiet = muted || (!bargeIn && speaking()); let i = 0, rms = 0, k = 0, peak = 0;
+      for (; Math.floor((i + 1) * step) <= all.length; i++) { const a = Math.floor(i * step), z = Math.max(a + 1, Math.floor((i + 1) * step)); let s = 0; for (let j = a; j < z; j++) s += all[j]; s /= z - a; rms += s * s; peak = Math.max(peak, Math.abs(s)); k++; out.push(quiet ? 0 : Math.max(-1, Math.min(1, s))); }
+      carry = all.slice(Math.floor(i * step)); if (k) watch(Math.sqrt(rms / k), peak);
       if (out.length >= 1600) { const p = new Int16Array(out.length); out.forEach((v, j) => p[j] = v * 32767); out = []; ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(new Uint8Array(p.buffer)), mimeType: "audio/pcm;rate=16000" } } })); }
     };
     ws.send(JSON.stringify({ realtimeInput: { text: "Salom! Boshlaymiz." } })); on.state("jonli");
   } catch (e) { stop(e.message); }
-  return { stop, mute: v => { muted = v; } };
+  return { stop, mute: v => { muted = v; }, setMic: id => swap && swap(id, false) };
 }
